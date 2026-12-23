@@ -119,6 +119,7 @@ footer b{color:#fff;font-size:19px}
  .part{padding:16px}.dl{padding:10px 14px}
 }
 </style>
+<!-- phonibee-download-v2 premium -->
 </head>
 <body>
 
@@ -235,7 +236,7 @@ footer b{color:#fff;font-size:19px}
 
 <script>
 (function(){
-  if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); }); }
+  if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('/sw.js').then(function(r){r.update();}).catch(function(){}); }); }
   var deferred=null, help=document.getElementById('install-help'), btn=document.getElementById('install-btn');
   var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
   if(standalone){ btn.textContent='التطبيق مثبت على موبايلك ✓'; btn.disabled=true; }
