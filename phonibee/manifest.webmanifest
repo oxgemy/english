@@ -1,0 +1,33 @@
+{
+  "name": "Phonibee فوني بي — تأسيس إنجليزي للأطفال",
+  "short_name": "Phonibee",
+  "description": "تأسيس إنجليزي للأطفال من الصفر: حروف وأصوات وكلمات وجمل باللعب والنجوم. Mr. Mohamed Gamal",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#2563eb",
+  "background_color": "#e0f2fe",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

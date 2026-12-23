@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#2563eb">
+<meta name="description" content="Phonibee فوني بي — تأسيس إنجليزي للأطفال من الصفر باللعب والنجوم · Mr. Mohamed Gamal">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Phonibee">
+<meta property="og:title" content="Phonibee فوني بي">
+<meta property="og:description" content="تأسيس إنجليزي للأطفال من الصفر باللعب والنجوم">
+<meta property="og:image" content="https://phonibee-app.vercel.app/icons/icon-512.png">
+
 <title>Phonibee فوني بي — تأسيس إنجليزي للأطفال من الصفر · Mr. Mohamed Gamal</title>
 <!-- Cairo — الخط الرسمي للتطبيق (قرار محمد 2026-12-22)، مضمّن بالكامل للعمل دون اتصال -->
 <style>
@@ -5896,6 +5908,7 @@ route();
     });
   }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
   document.addEventListener('DOMContentLoaded',function(){scan(document);});
+  if(window.__IMG) Object.keys(window.__IMG).forEach(function(k){ fixImg(window.__IMG[k]); });
 
   /* lazy audio: AUDIO values are "@<chunk>" placeholders in web build */
   var origPlaySeq=null;
@@ -5920,17 +5933,37 @@ route();
     };
   }
 
+  /* talk/vocab play-all read AUDIO directly: preload chunks first (web placeholders "@n") */
+  if(typeof xPlayLines==='function'){
+    var origLines=xPlayLines;
+    xPlayLines=function(ids,onLine,onDone,gapMs){
+      Promise.all((ids||[]).map(ensureAudio)).then(function(){ origLines(ids,onLine,onDone,gapMs); });
+    };
+  }
+  if(typeof xPlayTalk==='function'){
+    var origTalk=xPlayTalk;
+    xPlayTalk=function(id,role){
+      var ids=[]; try{ ids=xTalk(id).lines.map(function(l){return xLineId(l[1]);}); }catch(e){}
+      Promise.all(ids.map(ensureAudio)).then(function(){ origTalk(id,role); });
+    };
+  }
+
   /* QR landing: ?l=1-1 lesson, ?n=1 numbers, ?v=colors vocab, ?t=meet talk */
   function qrTarget(){
     var q=new URLSearchParams(location.search);
+    var counts=[32,18,16,20,16,24];
+    var vocab=['colors','shapes','days','months','weather','body','family','food'];
+    var talks=['meet','class','market','doctor','home','play'];
     if(q.get('l')){
       var p=q.get('l').split('-'); if(p.length!==2) return null;
-      return {deep:'phonibee://lesson/'+p[0]+'/'+p[1],
-              hash:(p[0]==='1'?'#lesson/'+p[1]+'/step/0':'#lesson/'+p[0]+'/'+p[1]+'/step/0')};
+      var lv=parseInt(p[0],10), num=parseInt(p[1],10);
+      if(!(lv>=1&&lv<=6&&num>=1&&num<=counts[lv-1])) return null;
+      return {deep:'phonibee://lesson/'+lv+'/'+num,
+              hash:(lv===1?'#lesson/'+num+'/step/0':'#lesson/'+lv+'/'+num+'/step/0')};
     }
     if(q.get('n')) return {deep:'phonibee://numbers',hash:'#numbers'};
-    if(q.get('v')) return {deep:'phonibee://vocab/'+q.get('v'),hash:'#vocab/'+q.get('v')};
-    if(q.get('t')) return {deep:'phonibee://talk/'+q.get('t'),hash:'#talk/'+q.get('t')};
+    if(q.get('v')&&vocab.indexOf(q.get('v'))>=0) return {deep:'phonibee://vocab/'+q.get('v'),hash:'#vocab/'+q.get('v')};
+    if(q.get('t')&&talks.indexOf(q.get('t'))>=0) return {deep:'phonibee://talk/'+q.get('t'),hash:'#talk/'+q.get('t')};
     return null;
   }
   var t=qrTarget();
@@ -5952,6 +5985,50 @@ route();
       goWeb();
     }
   }
+})();
+</script>
+
+<script>
+/* ===== Phonibee PWA + first-visit install card ===== */
+(function(){
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });
+  }
+  var deferred=null;
+  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  var KEY='phonibee_install_dismissed_at';
+  function dismissed(){ try{ var v=+localStorage.getItem(KEY)||0; return v && (Date.now()-v < 30*24*3600*1000); }catch(e){ return false; } }
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; show(); });
+  window.addEventListener('appinstalled',function(){ hide(); try{localStorage.setItem(KEY,String(Date.now()));}catch(e){} });
+  var card=null;
+  function hide(){ if(card&&card.parentNode) card.parentNode.removeChild(card); card=null; }
+  function isIOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent); }
+  function show(){
+    if(standalone||dismissed()||card||!document.body) return;
+    card=document.createElement('div');
+    card.id='pb-install-card'; card.setAttribute('dir','rtl');
+    card.style.cssText='position:fixed;right:12px;left:12px;bottom:12px;z-index:9999;background:#fff;border:3px solid #2563eb;border-radius:24px;box-shadow:0 18px 45px rgba(30,58,138,.35);padding:14px;font-family:Cairo,sans-serif;color:#1e3a8a;max-width:520px;margin:auto';
+    var help=isIOS()?'على آيفون: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».'
+      :(deferred?'ثبّته مرة واحدة ويفتح بعد كده زي أي تطبيق.':'من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».');
+    card.innerHTML='<div style="display:flex;gap:12px;align-items:center">'
+      +'<img src="/icons/icon-192.png" alt="Phonibee" style="width:64px;height:64px;border-radius:16px;flex:0 0 64px">'
+      +'<div><b style="font-size:20px">ثبّت تطبيق Phonibee 🐝</b>'
+      +'<div style="font-size:15px;line-height:1.6">يفتح من الشاشة الرئيسية، ويشتغل بدون إنترنت بعد أول تحميل.</div>'
+      +'<div style="font-size:14px;line-height:1.6;color:#475569">'+help+'</div></div></div>'
+      +'<div style="display:flex;gap:10px;margin-top:12px">'
+      +'<button id="pb-install-btn" style="flex:1;background:#2563eb;color:#fff;border:0;border-radius:16px;padding:13px;font-family:Cairo,sans-serif;font-size:18px;font-weight:800;cursor:pointer">ثبّت التطبيق</button>'
+      +'<button id="pb-install-later" style="background:#e0f2fe;color:#1e3a8a;border:0;border-radius:16px;padding:13px 20px;font-family:Cairo,sans-serif;font-size:16px;font-weight:700;cursor:pointer">لاحقًا</button></div>'
+      +'<div style="text-align:center;margin-top:9px;font-size:13px"><a href="https://drive.google.com/file/d/1vgy60alwdpYPM11iQWNWmts-U88aFgSC/view?usp=drivesdk" target="_blank" rel="noopener" style="color:#2563eb">أو حمّل نسخة أندرويد APK</a></div>';
+    document.body.appendChild(card);
+    document.getElementById('pb-install-later').onclick=function(){ try{localStorage.setItem(KEY,String(Date.now()));}catch(e){} hide(); };
+    document.getElementById('pb-install-btn').onclick=function(){
+      if(deferred){ deferred.prompt(); deferred.userChoice.then(function(c){ if(c&&c.outcome==='accepted') hide(); deferred=null; }); }
+      else if(typeof toast==='function'){ toast(isIOS()?'اضغط مشاركة ⬆️ ثم إضافة إلى الشاشة الرئيسية':'من قائمة المتصفح ⋮ اختر تثبيت التطبيق'); }
+    };
+  }
+  /* first visit: show even before beforeinstallprompt fires */
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(show,900); });
+  else setTimeout(show,900);
 })();
 </script>
 </body>
