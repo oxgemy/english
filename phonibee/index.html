@@ -6018,7 +6018,7 @@ route();
       +'<div style="display:flex;gap:10px;margin-top:12px">'
       +'<button id="pb-install-btn" style="flex:1;background:#2563eb;color:#fff;border:0;border-radius:16px;padding:13px;font-family:Cairo,sans-serif;font-size:18px;font-weight:800;cursor:pointer">ثبّت التطبيق</button>'
       +'<button id="pb-install-later" style="background:#e0f2fe;color:#1e3a8a;border:0;border-radius:16px;padding:13px 20px;font-family:Cairo,sans-serif;font-size:16px;font-weight:700;cursor:pointer">لاحقًا</button></div>'
-      +'<div style="text-align:center;margin-top:9px;font-size:13px"><a href="https://drive.google.com/file/d/1vgy60alwdpYPM11iQWNWmts-U88aFgSC/view?usp=drivesdk" target="_blank" rel="noopener" style="color:#2563eb">أو حمّل نسخة أندرويد APK</a></div>';
+      +'<div style="text-align:center;margin-top:9px;font-size:13px"><a href="/Phonibee.apk" download style="display:block;background:#f59e0b;color:#fff;text-decoration:none;border-radius:14px;padding:11px;font-size:16px;font-weight:800">⬇️ تحميل APK للتشغيل بدون إنترنت (Offline)</a><div style="margin-top:7px"><a href="/download" style="color:#2563eb">صفحة تحميل التطبيق والمذكرة</a></div></div>';
     document.body.appendChild(card);
     document.getElementById('pb-install-later').onclick=function(){ try{localStorage.setItem(KEY,String(Date.now()));}catch(e){} hide(); };
     document.getElementById('pb-install-btn').onclick=function(){
