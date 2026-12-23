@@ -1269,6 +1269,8 @@ img.journey-img{width:32px;height:32px;object-fit:contain;display:block;pointer-
 img.world-img-sm{width:1.5em;height:1.5em;object-fit:contain;vertical-align:-0.35em;pointer-events:none}
 /* ---- header redesign 1.14 (Mohamed screenshot): clean, real mascot, bidi ---- */
 .top{gap:9px;padding:8px 10px;flex-wrap:nowrap}
+.brand-home{display:flex;align-items:center;gap:9px;flex:1 1 auto;min-width:0;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.brand-home:active{opacity:.75}
 .logo{width:54px;height:54px;flex:0 0 54px;border-radius:18px;font-size:0;overflow:hidden;
   background:radial-gradient(circle at 50% 38%,#fff3b0 0 52%,#ffd34d 54% 72%,#ffb703 100%);
   box-shadow:0 5px 0 #d97706,inset 0 0 0 3px rgba(255,255,255,.75);display:grid;place-items:center}
@@ -1599,8 +1601,10 @@ function starsStr(n){ return "★".repeat(n) + "☆".repeat(Math.max(0,3-n)); }
 const app = document.getElementById("app");
 function headerHTML(){
   return `<header class="top">
+    <button class="brand-home" type="button" onclick="go('#home')" aria-label="الرئيسية" title="الرئيسية">
     <div class="logo"><img src="img/mascot-wave.webp" alt="Phonibee"></div>
     <div class="brand"><b dir="ltr"><span class="en">Phonibee</span><i class="brand-dot">·</i><span>فوني بي</span></b><span class="brand-sub">تأسيس إنجليزي من الصفر</span></div>
+    </button>
     <button class="icon-btn en" title="لوحة الحروف" aria-label="لوحة الحروف" onclick="go('#alphabet')">Aa</button>
     <button class="star-pill" title="نجومي" onclick="toast('عندك ${totalStars()} نجمة ⭐ كمّل عشان تجمع أكتر!')"><img class="emo-img" src="img/e001.webp" alt="">${totalStars()}</button>
   </header>`;
