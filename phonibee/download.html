@@ -1,248 +1,81 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phonibee — منهج تأسيس الإنجليزية للأطفال</title>
-<meta name="description" content="Phonibee: منهج تأسيس إنجليزي متكامل للأطفال 4–6 سنوات. 6 مستويات، 126 درسًا، تطبيق ومذكرة 732 صفحة. Mr. Mohamed Gamal">
-<link rel="icon" href="/icons/favicon-32.png">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0a1628">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phonibee — تأسيس الإنجليزية للأطفال</title><meta name="description" content="Phonibee: 6 مستويات، 126 درسًا، تطبيق ومذكرة 732 صفحة للأطفال 4–6 سنوات. Mr. Mohamed Gamal">
+<link rel="icon" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#071426">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0a1628;--body:#2b3444;--mut:#6b7280;--bg:#fafaf8;--paper:#fff;--line:#e3e1da;--gold:#a16207;--gold-soft:#f7f0dd}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--body);line-height:1.9;font-size:17px;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1140px;margin:auto;padding:0 28px}
-.eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-/* header */
-header{border-bottom:1px solid var(--line);background:rgba(250,250,248,.94);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:20px}
-.brand{display:flex;align-items:center;gap:14px}
-.brand img{width:38px;height:38px;border-radius:8px}
-.brand b{color:var(--ink);font-size:19px;font-weight:800;letter-spacing:.01em;line-height:1.3;display:block}
-.brand small{color:var(--mut);font-size:12.5px;font-weight:600}
-.nav-links{display:flex;align-items:center;gap:34px;font-size:15px;font-weight:600;color:var(--mut)}
-.nav-links a:hover{color:var(--ink)}
-.nav-cta{color:var(--ink)!important;border:1px solid #d8d2c4;background:#fff;padding:9px 24px;border-radius:999px;box-shadow:0 4px 14px rgba(10,22,40,.06);transition:all .2s ease}
-.nav-cta:hover{background:var(--ink);border-color:var(--ink);color:#fff!important;transform:translateY(-1px);box-shadow:0 8px 20px rgba(10,22,40,.16)}
-/* hero */
-.hero{padding:104px 0 96px}
-.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:80px;align-items:center}
-h1{color:var(--ink);font-size:clamp(40px,5.4vw,64px);font-weight:800;line-height:1.32;margin:22px 0 24px;letter-spacing:-.01em}
-h1 em{font-style:normal;color:var(--gold)}
-.lead{font-size:19px;color:var(--mut);max-width:30em;font-weight:500}
-.lead b{color:var(--ink);font-weight:700}
-.cta{display:flex;flex-wrap:wrap;gap:14px;margin:42px 0 56px}
-.cta .btn{flex:1 1 270px}
-.btn{position:relative;display:inline-flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;min-height:60px;padding:13px 30px;border-radius:999px;font-family:inherit;font-size:16.5px;font-weight:700;line-height:1.45;cursor:pointer;border:1px solid transparent;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease;text-align:center;white-space:normal}
-.btn::after{content:"\2039";font-size:26px;font-weight:600;line-height:1;opacity:.85;transition:transform .2s ease}
-.btn:hover{transform:translateY(-2px)}
-.btn:hover::after{transform:translateX(-3px)}
-.btn:active{transform:translateY(0)}
-.btn:focus-visible,.dl:focus-visible,.nav-cta:focus-visible{outline:3px solid rgba(161,98,7,.35);outline-offset:3px}
-.btn small{font-size:12.5px;font-weight:600;opacity:.72}
-.btn small::before{content:"\00B7\00A0"}
-.btn-dark{background:linear-gradient(180deg,#162c49,#0a1628);color:#fff;box-shadow:0 12px 26px rgba(10,22,40,.22),inset 0 1px 0 rgba(255,255,255,.14)}
-.btn-dark:hover{box-shadow:0 16px 32px rgba(10,22,40,.27),inset 0 1px 0 rgba(255,255,255,.14)}
-.btn-ghost{background:#fff;border-color:#d8d2c4;color:var(--ink);box-shadow:0 6px 18px rgba(10,22,40,.07)}
-.btn-ghost:hover{border-color:#b8ae97;box-shadow:0 12px 26px rgba(10,22,40,.12)}
-.btn-gold{background:linear-gradient(180deg,#b7791f,#96600d);color:#fff;box-shadow:0 12px 26px rgba(150,96,13,.28),inset 0 1px 0 rgba(255,255,255,.22)}
-.btn-gold:hover{box-shadow:0 16px 32px rgba(150,96,13,.34),inset 0 1px 0 rgba(255,255,255,.22)}
-.stats{display:flex;border-top:1px solid var(--line)}
-.stat{flex:1;padding:22px 0 0}
-.stat+.stat{border-right:1px solid var(--line);padding-right:26px}
-.stat b{display:block;color:var(--ink);font-size:30px;font-weight:800;line-height:1.3}
-.stat span{color:var(--mut);font-size:13.5px;font-weight:600}
-.hero-fig{border:1px solid var(--line);background:var(--paper);padding:14px}
-.hero-fig img{width:100%}
-.hero-fig figcaption{display:flex;justify-content:space-between;gap:12px;padding:16px 6px 4px;font-size:14px}
-.hero-fig figcaption b{color:var(--ink)}
-.hero-fig figcaption span{color:var(--mut);font-weight:600}
-/* sections */
-section{padding:104px 0;border-top:1px solid var(--line)}
-.sec-head{max-width:640px;margin-bottom:64px}
-.sec-head .num{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.2em}
-h2{color:var(--ink);font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.4;margin:14px 0 12px}
-.sec-head p{color:var(--mut);font-size:17.5px;font-weight:500}
-/* app columns */
-.cols{display:grid;grid-template-columns:repeat(3,1fr)}
-.col{padding:8px 36px 8px 0;display:flex;flex-direction:column}
-.col+.col{border-right:1px solid var(--line);padding-right:36px}
-.col .k{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.18em;margin-bottom:18px}
-.col h3{color:var(--ink);font-size:21px;font-weight:800;margin-bottom:10px}
-.col p{color:var(--mut);font-size:15.5px;font-weight:500;flex:1;margin-bottom:28px}
-.col .btn{width:100%}
-#install-help{display:none;border:1px solid var(--line);background:var(--paper);padding:18px 24px;margin-top:36px;font-weight:600;text-align:center}
-/* booklet */
-.book{max-width:760px;margin-bottom:72px}
-.book-imgs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.book-imgs img{border:1px solid var(--line);width:100%}
-.book h3{color:var(--ink);font-size:clamp(26px,3.4vw,34px);font-weight:800;line-height:1.45;margin-bottom:16px}
-.book p{color:var(--mut);font-weight:500;margin-bottom:26px;max-width:32em}
-.meta{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:34px}
-.meta span{padding:10px 0;font-size:14px;font-weight:700;color:var(--ink)}
-.meta span+span{border-right:1px solid var(--line);padding-right:20px;margin-right:20px}
-.parts{border-top:1px solid var(--ink)}
-.part{display:flex;align-items:center;gap:28px;padding:26px 4px;border-bottom:1px solid var(--line)}
-.part .n{font-size:15px;font-weight:800;color:var(--gold);width:34px;flex:0 0 34px;letter-spacing:.08em}
-.part .info{flex:1;min-width:0}
-.part h3{color:var(--ink);font-size:18px;font-weight:800;line-height:1.55}
-.part p{color:var(--mut);font-size:14.5px;font-weight:500}
-.dl{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:142px;min-height:52px;text-align:center;background:#fff;border:1px solid #d8d2c4;border-radius:999px;padding:10px 24px;font-weight:700;font-size:15.5px;line-height:1.4;color:var(--ink);box-shadow:0 5px 16px rgba(10,22,40,.06);transition:all .2s ease}
-.dl::after{content:"\2039";font-size:24px;font-weight:600;line-height:1;color:var(--gold);transform:rotate(-90deg);transition:transform .2s ease}
-.dl small{font-size:12px;color:var(--mut);font-weight:600}
-.dl:hover{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateY(-2px);box-shadow:0 12px 24px rgba(10,22,40,.2)}
-.dl:hover::after{color:#e7c46a;transform:rotate(-90deg) translateX(-2px)}
-.dl:hover small{color:#cbd5e1}
-.note{color:var(--mut);font-size:14.5px;font-weight:500;margin-top:26px}
-/* features */
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:0 72px}
-.f{padding:34px 0;border-top:1px solid var(--line)}
-.f .k{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.15em}
-.f h3{color:var(--ink);font-size:19px;font-weight:800;margin:10px 0 6px}
-.f p{color:var(--mut);font-size:15.5px;font-weight:500}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
-.step{border-top:2px solid var(--ink);padding-top:26px}
-.step .n{font-size:14px;font-weight:800;color:var(--gold);letter-spacing:.15em}
-.step h3{color:var(--ink);font-size:20px;font-weight:800;margin:12px 0 8px}
-.step p{color:var(--mut);font-size:15.5px;font-weight:500}
-/* final */
-.final{background:var(--ink);color:#e8ecf3;padding:96px 0;border-top:0}
-.final .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
-.final h2{color:#fff;margin:0 0 14px}
-.final p{color:#aeb9cb;font-weight:500;max-width:30em}
-.final .cta{margin:0;justify-content:flex-start}
-.final .btn-ghost{background:rgba(255,255,255,.06);border-color:#46586f;color:#fff;box-shadow:none}
-.final .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#71839c}
-footer{padding:44px 0 52px;border-top:1px solid var(--line)}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mut);font-size:14.5px;font-weight:600}
-footer b{color:var(--ink)}
-@media(max-width:900px){
- .nav-links a:not(.nav-cta){display:none}
- .hero{padding:64px 0 72px}.hero-grid{grid-template-columns:1fr;gap:52px}
- section{padding:72px 0}.sec-head{margin-bottom:48px}
- .cols{grid-template-columns:1fr;gap:44px}
- .col{padding:0}.col+.col{border-right:0;border-top:1px solid var(--line);padding:40px 0 0}
- .book{grid-template-columns:1fr;gap:44px}
- .feat{grid-template-columns:1fr}
- .steps{grid-template-columns:1fr;gap:36px}
- .final .wrap{grid-template-columns:1fr;gap:40px}
- .part{gap:16px;padding:22px 0}.dl{min-width:124px;padding:9px 18px}
- .stat b{font-size:24px}.stat+.stat{padding-right:16px}
-}
-</style>
-<!-- phonibee-download-v5 premium buttons -->
-</head>
-<body>
-<header><div class="wrap nav">
- <div class="brand"><img src="/icons/icon-192.png" alt="Phonibee"><div><b>Phonibee</b><small>منهج تأسيس الإنجليزية للأطفال</small></div></div>
- <nav class="nav-links"><a href="#app">التطبيق</a><a href="#booklets">المذكرة</a><a href="#why">المنهج</a><a class="nav-cta" href="/">افتح التطبيق</a></nav>
-</div></header>
-
-<div class="hero"><div class="wrap hero-grid">
- <div>
-  <div class="eyebrow">English Foundation · Ages 4–6</div>
-  <h1>تأسيس الإنجليزية<br>من الصوت الأول<br>إلى <em>قراءة الجملة</em></h1>
-  <p class="lead">منهج متكامل يجمع بين تطبيق تفاعلي ومذكرة مطبوعة بمسار واحد: <b>ستة مستويات و126 درسًا</b>، بصوت أمريكي حقيقي، ورمز QR في كل درس يفتح الدرس نفسه في التطبيق.</p>
-  <div class="cta">
-   <a class="btn btn-dark" href="#booklets">تحميل المذكرة<small>النسخة الكاملة أو أجزاء المستويات — PDF</small></a>
-   <a class="btn btn-ghost" href="/">فتح التطبيق<small>يعمل مباشرة من المتصفح</small></a>
-  </div>
-  <div class="stats">
-   <div class="stat"><b>6</b><span>مستويات</span></div>
-   <div class="stat"><b>126</b><span>درسًا</span></div>
-   <div class="stat"><b>732</b><span>صفحة</span></div>
-   <div class="stat"><b>QR</b><span>لكل درس</span></div>
-  </div>
- </div>
- <figure class="hero-fig"><div class="book-imgs"><img src="/landing/cover.webp" alt="غلاف مذكرة Phonibee"><img src="/landing/lesson.webp" alt="صفحة درس من مذكرة Phonibee"></div><figcaption><b>المذكرة والتطبيق</b><span>منهج واحد، مسار واحد</span></figcaption></figure>
-</div></div>
-
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Cairo,system-ui,sans-serif;background:#f6f3ec;color:#263248;line-height:1.85;overflow-x:hidden}
+a{text-decoration:none;color:inherit}img{display:block;max-width:100%}.wrap{max-width:1180px;margin:auto;padding:0 26px}
+header{position:sticky;top:0;z-index:50;background:rgba(7,20,38,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.1)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;color:#fff}.brand{display:flex;gap:12px;align-items:center}.brand img{width:44px;height:44px;border-radius:13px}.brand b{font-size:21px;line-height:1.2}.brand small{display:block;color:#b9c6da;font-weight:600;font-size:12px}
+.links{display:flex;gap:28px;align-items:center;font-weight:700;color:#cbd6e6}.links a:hover{color:#fff}.navbtn{background:#f5b942;color:#17233a!important;padding:10px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(245,185,66,.35)}
+.hero{position:relative;background:radial-gradient(700px 420px at 12% 10%,rgba(245,185,66,.38),transparent 60%),radial-gradient(760px 520px at 88% 0%,rgba(45,170,168,.36),transparent 62%),linear-gradient(145deg,#071426,#102a4c 58%,#17365e);color:#fff;padding:86px 0 92px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);background-size:28px 28px;opacity:.22}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.badge{display:inline-flex;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:8px 16px;border-radius:999px;font-weight:700;color:#ffe1a1}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.25;font-weight:900;margin:24px 0 18px}h1 em{font-style:normal;color:#f5b942}.lead{font-size:20px;color:#d5deeb;max-width:31em}.lead b{color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin:36px 0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:13px 28px;border-radius:999px;font-weight:800;font-size:17px;border:1px solid transparent;transition:.2s;cursor:pointer;font-family:inherit}.btn:hover{transform:translateY(-2px)}.btn small{font-size:12px;opacity:.75}
+.gold{background:linear-gradient(180deg,#ffc95e,#efa51f);color:#17233a;box-shadow:0 16px 34px rgba(245,185,66,.32)}.glass{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22);color:#fff}.dark{background:#0b1d35;color:#fff;box-shadow:0 14px 30px rgba(7,20,38,.22)}.light{background:#fff;color:#0b1d35;border-color:#e2dccf}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:16px;text-align:center}.stat b{display:block;font-size:28px;line-height:1.3}.stat span{color:#b9c6da;font-weight:700;font-size:13px}
+.showcase{position:relative;min-height:560px}.phone{position:absolute;right:8%;top:0;width:58%;background:#fff;padding:12px;border-radius:34px;box-shadow:0 36px 80px rgba(0,0,0,.38);transform:rotate(2deg)}.phone img{border-radius:24px}
+.bookcard{position:absolute;left:0;bottom:0;width:52%;background:#fff;padding:12px;border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.34);transform:rotate(-4deg)}.bookcard img{border-radius:20px}
+.float{position:absolute;z-index:2;background:rgba(255,255,255,.94);color:#0b1d35;border-radius:18px;padding:12px 18px;font-weight:800;box-shadow:0 18px 40px rgba(0,0,0,.25)}.f1{top:34px;left:4%}.f2{bottom:56px;right:0}.float small{display:block;color:#68758c;font-size:12px}
+section{padding:96px 0}.head{max-width:720px;margin-bottom:48px}.eyebrow{color:#b7791f;font-weight:900;letter-spacing:.16em;font-size:13px}h2{font-size:clamp(32px,4.4vw,48px);line-height:1.35;color:#0b1d35;font-weight:900;margin:10px 0}.head p{color:#68758c;font-size:18px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{background:#fff;border:1px solid #e7e0d2;border-radius:28px;padding:30px;box-shadow:0 18px 44px rgba(11,29,53,.07);display:flex;flex-direction:column;transition:.2s}.card:hover{transform:translateY(-5px);box-shadow:0 26px 54px rgba(11,29,53,.12)}
+.icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:27px;margin-bottom:20px}.i1{background:#e6f4f3}.i2{background:#fff0cf}.i3{background:#e9eefb}.card h3{color:#0b1d35;font-size:23px;font-weight:900}.card p{color:#68758c;font-weight:600;flex:1;margin:8px 0 24px}.card .btn{width:100%}
+#install-help{display:none;margin-top:22px;background:#fff8e6;border:1px solid #f0d48a;border-radius:20px;padding:18px;text-align:center;font-weight:700}
+.full{display:grid;grid-template-columns:1.15fr .85fr;gap:0;background:linear-gradient(135deg,#0b1d35,#17406e);border-radius:34px;overflow:hidden;color:#fff;box-shadow:0 30px 70px rgba(11,29,53,.24);margin-bottom:28px}
+.full-text{padding:48px}.full h3{font-size:36px;font-weight:900;line-height:1.4}.full p{color:#cbd6e6;font-weight:600;margin:14px 0 24px}.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:7px 14px;border-radius:999px;font-weight:800}
+.full-img{min-height:360px}.full-img img{width:100%;height:100%;object-fit:cover}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.level{background:#fff;border:1px solid #e7e0d2;border-radius:28px;overflow:hidden;box-shadow:0 16px 40px rgba(11,29,53,.07);transition:.2s}.level:hover{transform:translateY(-5px)}
+.level img{width:100%;height:190px;object-fit:cover}.level-body{padding:24px}.level .n{color:#b7791f;font-weight:900;font-size:13px;letter-spacing:.12em}.level h3{color:#0b1d35;font-size:21px;font-weight:900;line-height:1.55}.level p{color:#68758c;font-weight:600;font-size:15px;margin:6px 0 20px}.dl{display:flex;justify-content:center;align-items:center;gap:8px;background:#f6f3ec;border:1px solid #e2dccf;color:#0b1d35;border-radius:999px;padding:12px;font-weight:900;transition:.2s}.dl:hover{background:#0b1d35;color:#fff}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.feat{border-radius:28px;padding:30px;min-height:220px}.feat h3{color:#0b1d35;font-size:22px;font-weight:900;margin-bottom:8px}.feat p{color:#5d6b82;font-weight:600}.feat .k{font-weight:900;font-size:13px;letter-spacing:.14em}
+.a{background:#e6f4f3}.b{background:#fff0cf}.c{background:#e9eefb}.d{background:#fde8e4}.e{background:#eaf5e3}.f{background:#f0e9fb}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.step{background:#fff;border-radius:28px;padding:32px;border:1px solid #e7e0d2}.step b{width:52px;height:52px;border-radius:50%;background:#0b1d35;color:#f5b942;display:grid;place-items:center;font-size:22px;margin-bottom:18px}.step h3{color:#0b1d35;font-size:22px;font-weight:900}.step p{color:#68758c;font-weight:600}
+.final{background:radial-gradient(600px 340px at 85% 0%,rgba(245,185,66,.4),transparent 60%),linear-gradient(140deg,#071426,#14365f);color:#fff;border-radius:38px;padding:58px;display:flex;justify-content:space-between;gap:36px;align-items:center}.final h2{color:#fff}.final p{color:#cbd6e6;font-weight:600}
+footer{padding:38px 0;color:#68758c;font-weight:700}.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+@media(max-width:920px){.links a:not(.navbtn){display:none}.hero{padding:58px 0 70px}.hero-grid{grid-template-columns:1fr;gap:48px}.showcase{min-height:520px}.cards,.levels,.bento,.steps{grid-template-columns:1fr}.full{grid-template-columns:1fr}.full-text{padding:34px}.final{flex-direction:column;align-items:flex-start;padding:38px 28px}section{padding:72px 0}.stats{grid-template-columns:repeat(2,1fr)}}
+</style><!-- phonibee-download-v6 artistic cards --></head><body>
+<header><div class="wrap nav"><div class="brand"><img src="/icons/icon-192.png" alt="Phonibee"><div><b>Phonibee</b><small>تأسيس الإنجليزية للأطفال</small></div></div><nav class="links"><a href="#app">التطبيق</a><a href="#booklets">المذكرة</a><a href="#why">ليه Phonibee؟</a><a class="navbtn" href="/">افتح التطبيق</a></nav></div></header>
+<div class="hero"><div class="wrap hero-grid"><div>
+<div class="badge">✦ منهج متكامل · أطفال 4–6 سنوات</div>
+<h1>من أول صوت…<br>لحد ما يقرأ <em>الجملة بنفسه</em></h1>
+<p class="lead">تطبيق ومذكرة بمسار واحد واضح: <b>6 مستويات و126 درسًا</b>، صوت أمريكي حقيقي، ألعاب واختبارات، وQR في كل درس يفتح الدرس نفسه فورًا.</p>
+<div class="cta"><a class="btn gold" href="/">▶ ابدأ التطبيق الآن</a><a class="btn glass" href="#booklets">↓ حمّل المذكرة <small>732 صفحة</small></a></div>
+<div class="stats"><div class="stat"><b>6</b><span>مستويات</span></div><div class="stat"><b>126</b><span>درسًا</span></div><div class="stat"><b>732</b><span>صفحة</span></div><div class="stat"><b>QR</b><span>لكل درس</span></div></div>
+</div><div class="showcase"><div class="float f1">🎧 صوت أمريكي حقيقي<small>من غير صوت آلي</small></div><div class="phone"><img src="/landing/lesson.webp" alt="درس Phonibee"></div><div class="bookcard"><img src="/landing/cover.webp" alt="مذكرة Phonibee"></div><div class="float f2">⭐ إتقان قبل الانتقال<small>متابعة لكل طفل</small></div></div></div></div>
 <main>
-<section id="app"><div class="wrap">
- <div class="sec-head"><div class="num">01 — التطبيق</div><h2>ثلاث طرق للتشغيل</h2><p>المحتوى واحد في الطرق الثلاث: الدروس والألعاب والصوت والمتابعة.</p></div>
- <div class="cols">
-  <div class="col"><div class="k">WEB</div><h3>من المتصفح</h3><p>افتح التطبيق وابدأ فورًا دون تثبيت. الخيار الأنسب للتجربة الأولى ولمسح رموز QR في المذكرة.</p><a class="btn btn-dark" href="/">فتح التطبيق</a></div>
-  <div class="col"><div class="k">PWA</div><h3>التثبيت على الهاتف</h3><p>أيقونة على الشاشة الرئيسية، وتشغيل دون إنترنت بعد أول تحميل، دون متجر تطبيقات.</p><button class="btn btn-ghost" id="install-btn" type="button">تثبيت التطبيق</button></div>
-  <div class="col"><div class="k">ANDROID</div><h3>نسخة APK</h3><p>نسخة أندرويد كاملة بالصوت والصور، تعمل دون إنترنت من أول تشغيل. الحجم نحو 18 ميجابايت.</p><a class="btn btn-ghost" href="/Phonibee.apk" download>تحميل APK — Offline</a></div>
- </div>
- <div id="install-help"></div>
-</div></section>
-
-<section id="booklets"><div class="wrap">
- <div class="sec-head"><div class="num">02 — المذكرة</div><h2>المذكرة المطبوعة</h2><p>تحميل مباشر بصيغة PDF من موقع التطبيق: النسخة الكاملة، أو جزء المستوى الحالي فقط.</p></div>
- <div class="book">
-  <div>
-   <h3>النسخة الكاملة</h3>
-   <p>الدروس الـ126 والأقسام الإضافية في ملف واحد. لكل درس عرض مصوّر، وصفحتا تدريب، وواجب منزلي، ورمز QR يفتح الدرس نفسه في التطبيق.</p>
-   <div class="meta"><span>732 صفحة</span><span>126 درسًا</span><span>QR لكل درس</span><span>43 ميجابايت</span></div>
-   <a class="btn btn-gold" href="/booklets/Phonibee-Booklet-Full.pdf" download>تحميل النسخة الكاملة PDF<small>تحميل مباشر — 732 صفحة</small></a>
-  </div>
- </div>
- <div class="parts">
-  <div class="part"><span class="n">01</span><div class="info"><h3>المستوى الأول — الحروف والأصوات</h3><p>الحروف بترتيب الدمج وقراءة أول الكلمات · 164 صفحة</p></div><a class="dl" href="/booklets/Phonibee-Level-1.pdf" download>تحميل<small>PDF · 16 ميجا</small></a></div>
-  <div class="part"><span class="n">02</span><div class="info"><h3>المستوى الثاني — المتحركات القصيرة</h3><p>كلمات CVC وقراءة الكلمات الثلاثية · 94 صفحة</p></div><a class="dl" href="/booklets/Phonibee-Level-2.pdf" download>تحميل<small>PDF · 10 ميجا</small></a></div>
-  <div class="part"><span class="n">03</span><div class="info"><h3>المستوى الثالث — الأصوات المركبة</h3><p>الديغرافات والمزج وقصص قصيرة قابلة للقراءة · 84 صفحة</p></div><a class="dl" href="/booklets/Phonibee-Level-3.pdf" download>تحميل<small>PDF · 10 ميجا</small></a></div>
-  <div class="part"><span class="n">04</span><div class="info"><h3>المستوى الرابع — المتحركات الطويلة</h3><p>الحرف الصامت وفرق المتحركات والأصوات المزدوجة · 104 صفحة</p></div><a class="dl" href="/booklets/Phonibee-Level-4.pdf" download>تحميل<small>PDF · 13 ميجا</small></a></div>
-  <div class="part"><span class="n">05</span><div class="info"><h3>المستوى الخامس — الجمل والقصص</h3><p>الكلمات البصرية وبناء الجمل وقراءة القصص · 84 صفحة</p></div><a class="dl" href="/booklets/Phonibee-Level-5.pdf" download>تحميل<small>PDF · 8 ميجا</small></a></div>
-  <div class="part"><span class="n">06</span><div class="info"><h3>المستوى السادس — القواعد وبناء الجملة</h3><p>قواعد مبسطة وتكوين الجمل والفقرة القصيرة · 124 صفحة</p></div><a class="dl" href="/booklets/Phonibee-Level-6.pdf" download>تحميل<small>PDF · 10 ميجا</small></a></div>
-  <div class="part"><span class="n">+</span><div class="info"><h3>الأقسام الإضافية</h3><p>الأرقام 1–20 والمفردات اليومية والمحادثات · 86 صفحة</p></div><a class="dl" href="/booklets/Phonibee-Extra.pdf" download>تحميل<small>PDF · 10 ميجا</small></a></div>
- </div>
- <p class="note">جميع الملفات تُحمَّل مباشرة من موقع Phonibee دون وسيط.</p>
-</div></section>
-
-<section id="why"><div class="wrap">
- <div class="sec-head"><div class="num">03 — المنهج</div><h2>مسار واحد، من الصفر إلى القراءة</h2><p>ليست ألعابًا متفرقة، بل تسلسل مدروس يبني كل درس فيه على ما قبله.</p></div>
- <div class="feat">
-  <div class="f"><div class="k">PHONICS</div><h3>ترتيب يبني القراءة مبكرًا</h3><p>الحروف بترتيب الدمج، فيقرأ الطفل كلمات حقيقية من الأسبوع الأول، ثم يتدرج إلى الأصوات المركبة والمتحركات الطويلة.</p></div>
-  <div class="f"><div class="k">AUDIO</div><h3>صوت أمريكي حقيقي</h3><p>نطق بشري مدمج في التطبيق للحروف والكلمات والجمل والمحادثات، دون أي صوت آلي.</p></div>
-  <div class="f"><div class="k">PRINT + DIGITAL</div><h3>المذكرة والتطبيق متصلان</h3><p>رمز QR في كل درس مطبوع يفتح الدرس نفسه في التطبيق أو المتصفح، فينتقل الطفل من الورق إلى التدريب الصوتي مباشرة.</p></div>
-  <div class="f"><div class="k">MASTERY</div><h3>إتقان قبل الانتقال</h3><p>اختبارات تراكمية وحد إتقان لكل درس، ومراجعة مجدولة لما تعلمه الطفل، وشهادة عند إتمام كل مستوى.</p></div>
-  <div class="f"><div class="k">TRACKING</div><h3>متابعة لكل طفل</h3><p>ملف مستقل لكل طفل، واختبار تحديد مستوى، ونسبة إتقان لكل مهارة، وتقرير جاهز لولي الأمر.</p></div>
-  <div class="f"><div class="k">OFFLINE</div><h3>يعمل دون إنترنت</h3><p>نسخة APK كاملة، ونسخة ويب قابلة للتثبيت تعمل دون اتصال بعد أول تحميل.</p></div>
- </div>
-</div></section>
-
-<section><div class="wrap">
- <div class="sec-head"><div class="num">04 — البدء</div><h2>ثلاث خطوات</h2></div>
- <div class="steps">
-  <div class="step"><div class="n">الخطوة 1</div><h3>افتح التطبيق</h3><p>من المتصفح مباشرة، أو ثبّته على الهاتف، أو حمّل نسخة APK للتشغيل دون إنترنت.</p></div>
-  <div class="step"><div class="n">الخطوة 2</div><h3>حمّل جزء المذكرة</h3><p>جزء المستوى الحالي فقط، للطباعة أو للاستخدام على الجهاز اللوحي.</p></div>
-  <div class="step"><div class="n">الخطوة 3</div><h3>امسح رمز الدرس</h3><p>كل درس في المذكرة يفتح نفسه في التطبيق: استماع وتدريب واختبار قصير.</p></div>
- </div>
-</div></section>
-
-<section class="final"><div class="wrap">
- <div><h2>ابدأ من الدرس الأول</h2><p>التطبيق والمذكرة متاحان من مكان واحد، دون حساب ودون خطوات إضافية.</p></div>
- <div class="cta"><a class="btn btn-gold" href="/">فتح التطبيق</a><a class="btn btn-ghost" href="#booklets">تحميل المذكرة</a></div>
-</div></section>
-</main>
-
-<footer><div class="wrap"><span><b>Phonibee</b> — منهج تأسيس الإنجليزية للأطفال</span><span>Mr. Mohamed Gamal</span></div></footer>
-
-<script>
-(function(){
-  if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('/sw.js').then(function(r){r.update();}).catch(function(){}); }); }
-  var deferred=null, help=document.getElementById('install-help'), btn=document.getElementById('install-btn');
-  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
-  if(standalone){ btn.textContent='التطبيق مثبت على هذا الجهاز'; btn.disabled=true; }
-  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; });
-  window.addEventListener('appinstalled',function(){ btn.textContent='تم تثبيت التطبيق'; help.style.display='none'; });
-  btn.onclick=function(){
-    if(deferred){ deferred.prompt(); deferred.userChoice.then(function(){ deferred=null; }); return; }
-    var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-    help.textContent=ios?'على آيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».':'من قائمة المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية» — أو حمّل نسخة APK للتشغيل دون إنترنت.';
-    help.style.display='block'; help.scrollIntoView({behavior:'smooth',block:'center'});
-  };
-})();
-</script>
-</body>
-</html>
+<section id="app"><div class="wrap"><div class="head"><div class="eyebrow">التطبيق</div><h2>اختار الطريقة الأسهل ليك</h2><p>نفس الدروس والألعاب والصوت في التلات طرق.</p></div>
+<div class="cards">
+<article class="card"><div class="icon i1">🌐</div><h3>من المتصفح</h3><p>افتح وابدأ فورًا من غير تثبيت. الأنسب للتجربة ولمسح QR من المذكرة.</p><a class="btn dark" href="/">فتح التطبيق</a></article>
+<article class="card"><div class="icon i2">📱</div><h3>ثبّته على الموبايل</h3><p>أيقونة على الشاشة الرئيسية ويشتغل من غير إنترنت بعد أول تحميل.</p><button class="btn light" id="install-btn" type="button">تثبيت التطبيق</button></article>
+<article class="card"><div class="icon i3">⬇️</div><h3>نسخة APK</h3><p>نسخة أندرويد كاملة بالصوت والصور، Offline من أول تشغيل. حوالي 18 ميجا.</p><a class="btn light" href="/Phonibee.apk" download>تحميل APK</a></article>
+</div><div id="install-help"></div></div></section>
+<section id="booklets" style="background:#fff"><div class="wrap"><div class="head"><div class="eyebrow">المذكرة</div><h2>كل مستوى في بطاقة… حمّل اللي محتاجه بس</h2><p>تحميل مباشر PDF من موقع Phonibee، من غير وسيط.</p></div>
+<div class="full"><div class="full-text"><div class="eyebrow" style="color:#f5b942">النسخة الكاملة</div><h3>المذكرة كلها في ملف واحد</h3><p>126 درسًا والأقسام الإضافية: عرض مصوّر، تتبّع وكتابة، تدريبات، واجب، وQR لكل درس.</p><div class="chips"><span class="chip">732 صفحة</span><span class="chip">126 درسًا</span><span class="chip">QR لكل درس</span><span class="chip">43 ميجا</span></div><a class="btn gold" href="/booklets/Phonibee-Booklet-Full.pdf" download>↓ تحميل النسخة الكاملة PDF</a></div><div class="full-img"><img src="/landing/worlds.webp" alt="عوالم Phonibee"></div></div>
+<div class="levels">
+<article class="level"><img src="/landing/world-1.webp" alt="المستوى 1"><div class="level-body"><div class="n">LEVEL 1</div><h3>المستوى الأول — الحروف والأصوات</h3><p>الحروف بترتيب الدمج وقراءة أول الكلمات<br>164 صفحة · 16 ميجا</p><a class="dl" href="/booklets/Phonibee-Level-1.pdf" download>↓ تحميل PDF</a></div></article>
+<article class="level"><img src="/landing/world-2.webp" alt="المستوى 2"><div class="level-body"><div class="n">LEVEL 2</div><h3>المستوى الثاني — المتحركات القصيرة</h3><p>كلمات CVC وقراءة الكلمات الثلاثية<br>94 صفحة · 10 ميجا</p><a class="dl" href="/booklets/Phonibee-Level-2.pdf" download>↓ تحميل PDF</a></div></article>
+<article class="level"><img src="/landing/world-3.webp" alt="المستوى 3"><div class="level-body"><div class="n">LEVEL 3</div><h3>المستوى الثالث — الأصوات المركبة</h3><p>الديغرافات والمزج وقصص قصيرة<br>84 صفحة · 10 ميجا</p><a class="dl" href="/booklets/Phonibee-Level-3.pdf" download>↓ تحميل PDF</a></div></article>
+<article class="level"><img src="/landing/world-4.webp" alt="المستوى 4"><div class="level-body"><div class="n">LEVEL 4</div><h3>المستوى الرابع — المتحركات الطويلة</h3><p>الحرف الصامت وفرق المتحركات<br>104 صفحة · 13 ميجا</p><a class="dl" href="/booklets/Phonibee-Level-4.pdf" download>↓ تحميل PDF</a></div></article>
+<article class="level"><img src="/landing/world-5.webp" alt="المستوى 5"><div class="level-body"><div class="n">LEVEL 5</div><h3>المستوى الخامس — الجمل والقصص</h3><p>الكلمات البصرية وبناء الجمل<br>84 صفحة · 8 ميجا</p><a class="dl" href="/booklets/Phonibee-Level-5.pdf" download>↓ تحميل PDF</a></div></article>
+<article class="level"><img src="/landing/world-6.webp" alt="المستوى 6"><div class="level-body"><div class="n">LEVEL 6</div><h3>المستوى السادس — القواعد وبناء الجملة</h3><p>قواعد مبسطة والفقرة القصيرة<br>124 صفحة · 10 ميجا</p><a class="dl" href="/booklets/Phonibee-Level-6.pdf" download>↓ تحميل PDF</a></div></article>
+<article class="level"><img src="/landing/worlds.webp" alt="الأقسام الإضافية"><div class="level-body"><div class="n">EXTRA</div><h3>الأقسام الإضافية</h3><p>الأرقام 1–20 والمفردات اليومية والمحادثات<br>86 صفحة · 10 ميجا</p><a class="dl" href="/booklets/Phonibee-Extra.pdf" download>↓ تحميل PDF</a></div></article>
+</div></div></section>
+<section id="why"><div class="wrap"><div class="head"><div class="eyebrow">ليه Phonibee؟</div><h2>مش ألعاب متفرقة… ده مسار كامل</h2><p>كل درس مبني على اللي قبله، لحد ما الطفل يقرأ ويكوّن جمل بنفسه.</p></div>
+<div class="bento">
+<div class="feat a"><div class="k">PHONICS</div><h3>يقرأ من أول أسبوع</h3><p>الحروف بترتيب الدمج، فيقرأ كلمات حقيقية بدري ويتدرج بثقة.</p></div>
+<div class="feat b"><div class="k">AUDIO</div><h3>صوت أمريكي حقيقي</h3><p>نطق بشري للحروف والكلمات والجمل والمحادثات.</p></div>
+<div class="feat c"><div class="k">QR</div><h3>الورق متصل بالتطبيق</h3><p>امسح رمز الدرس في المذكرة، يفتح الدرس نفسه فورًا.</p></div>
+<div class="feat d"><div class="k">MASTERY</div><h3>إتقان قبل الانتقال</h3><p>اختبارات تراكمية ومراجعة مجدولة وشهادة لكل مستوى.</p></div>
+<div class="feat e"><div class="k">TRACKING</div><h3>متابعة لكل طفل</h3><p>ملف مستقل، تحديد مستوى، وتقرير جاهز لولي الأمر.</p></div>
+<div class="feat f"><div class="k">OFFLINE</div><h3>يشتغل من غير إنترنت</h3><p>APK كامل، ونسخة ويب قابلة للتثبيت.</p></div>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="head"><div class="eyebrow">البدء</div><h2>ثلاث خطوات وبس</h2></div><div class="steps">
+<div class="step"><b>1</b><h3>افتح التطبيق</h3><p>من المتصفح أو ثبّته على الموبايل أو حمّل APK.</p></div>
+<div class="step"><b>2</b><h3>حمّل مستوى المذكرة</h3><p>جزء المستوى الحالي بس، للطباعة أو التابلت.</p></div>
+<div class="step"><b>3</b><h3>امسح QR الدرس</h3><p>استماع وتدريب واختبار قصير في نفس الدرس.</p></div></div>
+<div class="final" style="margin-top:72px"><div><h2>ابدأ من الدرس الأول</h2><p>التطبيق والمذكرة في مكان واحد، من غير حساب ومن غير خطوات زيادة.</p></div><div class="cta" style="margin:0"><a class="btn gold" href="/">فتح التطبيق</a><a class="btn glass" href="#booklets">تحميل المذكرة</a></div></div>
+</div></section></main>
+<footer><div class="wrap foot"><span><b>Phonibee</b> — تأسيس الإنجليزية للأطفال</span><span>Mr. Mohamed Gamal</span></div></footer>
+<script>(function(){if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').then(function(r){r.update()}).catch(function(){})})}var deferred=null,help=document.getElementById('install-help'),btn=document.getElementById('install-btn');var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;if(standalone){btn.textContent='التطبيق مثبت على هذا الجهاز';btn.disabled=true}window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e});window.addEventListener('appinstalled',function(){btn.textContent='تم تثبيت التطبيق';help.style.display='none'});btn.onclick=function(){if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null});return}var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);help.textContent=ios?'على آيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».':'من قائمة المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية» — أو حمّل نسخة APK.';help.style.display='block';help.scrollIntoView({behavior:'smooth',block:'center'})}})();</script>
+</body></html>
