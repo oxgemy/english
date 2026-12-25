@@ -23,7 +23,7 @@ body{margin:0;font-family:Cairo,system-ui,sans-serif;background:#dcebe7;color:#1
 button{font:inherit;cursor:pointer;color:inherit}
 button:disabled{cursor:default}
 img{max-width:100%}
-.app{max-width:430px;margin:auto;min-height:100dvh;background:linear-gradient(180deg,#f4fbf7,#fffaf0 55%,#f7fbff);position:relative;padding:20px 18px calc(104px + env(safe-area-inset-bottom));overflow-x:hidden}
+.app{max-width:430px;margin:auto;min-height:100dvh;background:linear-gradient(180deg,#f4fbf7,#fffaf0 55%,#f7fbff);position:relative;padding:calc(22px + env(safe-area-inset-top)) 18px calc(126px + env(safe-area-inset-bottom));overflow-x:hidden}
 .app:before{content:'';position:absolute;width:260px;height:260px;border-radius:50%;background:#b7eadc55;top:-130px;left:-100px;pointer-events:none}
 .app>*{position:relative;z-index:1}
 .en{direction:ltr;text-align:left;overflow-wrap:break-word}
@@ -72,27 +72,28 @@ h1{font-size:28px;line-height:1.3;margin:0 0 6px;overflow-wrap:break-word}
 .install .row{display:flex;gap:10px}
 .install .go{flex:1;background:#0f766e;color:#fff;border:0;border-radius:999px;min-height:52px;font-weight:900}
 .install .later{background:#fff;border:1px solid #e3d9b8;border-radius:999px;min-height:52px;padding:0 20px;font-weight:800}
-.head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.head{display:flex;align-items:flex-start;gap:12px;margin-bottom:22px;padding-top:2px}
 .back{border:0;background:#e9f1ee;width:48px;height:48px;flex:0 0 48px;border-radius:50%;font-size:24px;font-weight:900;color:#0b4f46;display:grid;place-items:center}
 .head>div{min-width:0;flex:1}
-.head h1{font-size:22px;margin:0}
+.head h1{font-size:22px;margin:0;line-height:1.45;padding-top:2px;overflow:visible}.unitHead h1{font-size:21px;text-wrap:balance}
 .head p{margin:2px 0 0;color:#71807b;font-size:13px;line-height:1.6}
-.map{position:relative;padding:26px 10px 6px;border-radius:30px;background:radial-gradient(circle at 15% 12%,#c9f2df 0 52px,transparent 53px),radial-gradient(circle at 88% 72%,#ffe8ad 0 64px,transparent 65px),linear-gradient(180deg,#eaf8f1,#fff8e8);overflow:hidden}
+.map{display:flex;flex-direction:column;position:relative;padding:38px 14px 18px;margin-bottom:18px;border-radius:30px;background:radial-gradient(circle at 15% 12%,#c9f2df 0 52px,transparent 53px),radial-gradient(circle at 88% 72%,#ffe8ad 0 64px,transparent 65px),linear-gradient(180deg,#eaf8f1,#fff8e8);overflow:hidden}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .map svg path{fill:none;stroke:#9acdbd;stroke-width:7;stroke-linecap:round;stroke-dasharray:2 14}
-.station{position:relative;display:flex;flex-direction:column;align-items:center;width:78%;background:none;border:0;text-align:center;padding:6px 0 36px;z-index:1;min-height:48px}
-.station:nth-child(odd){margin-right:auto}
-.station:nth-child(even){margin-left:auto}
-.station .label{background:#fff;border:1px solid #e3eae7;border-radius:16px;padding:9px 14px;margin-top:9px;box-shadow:0 7px 18px #173b3314;max-width:100%}
-.dot{width:70px;height:70px;border-radius:50%;background:#fff;border:4px solid #cbdad4;display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:0 7px 0 #cbdad4;transition:transform .18s}
+.station{position:relative;display:flex;flex-direction:column;align-items:center;width:min(82%,302px);background:none;border:0;text-align:center;padding:18px 0 30px;z-index:1;min-height:48px}
+.station.side-a{align-self:flex-start}
+.station.side-b{align-self:flex-end}
+.station:last-child{padding-bottom:12px}
+.station .label{display:block;width:100%;background:#fff;border:1px solid #e3eae7;border-radius:18px;padding:11px 14px 12px;margin-top:11px;box-shadow:0 7px 18px #173b3314}
+.dot{flex:none;position:relative;z-index:2;width:70px;height:70px;border-radius:50%;background:#fff;border:4px solid #cbdad4;display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:0 7px 0 #cbdad4;transition:transform .18s}
 .station:active .dot{transform:translateY(4px);box-shadow:0 3px 0 #cbdad4}
 .station.current .dot{background:#0f766e;color:#fff;border-color:#0a5c55;box-shadow:0 7px 0 #084a44,0 0 0 9px #b7eadc88;animation:pulse 1.8s infinite}
 .station.done .dot{background:#f5b301;border-color:#d97706;color:#fff;box-shadow:0 7px 0 #b45309;font-size:28px}
 .station.locked{opacity:.62}
 .station.locked .dot{background:#edf2f0;color:#82938d;font-size:26px}
-.station h3{margin:0;font-size:14px;line-height:1.4;direction:ltr;overflow-wrap:break-word}
-.station p{margin:3px 0 4px;color:#71807b;font-size:11px;font-weight:700}
-.playTag{position:absolute;top:-8px;background:#f59e0b;color:#231600;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:900;animation:float 2.4s ease-in-out infinite;z-index:2}
+.station h3{margin:0;font-size:14px;line-height:1.5;direction:ltr;text-align:center;overflow-wrap:break-word;text-wrap:balance}
+.station p{margin:4px 0 5px;color:#71807b;font-size:11px;font-weight:700;line-height:1.6;text-align:center}
+.playTag{position:absolute;top:0;background:#f59e0b;color:#231600;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:900;animation:float 2.4s ease-in-out infinite;z-index:2}
 @keyframes pulse{50%{transform:scale(1.06)}}
 @keyframes float{50%{transform:translateY(-6px) rotate(4deg)}}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
@@ -184,7 +185,7 @@ textarea.write:focus{outline:2px solid #0f766e;outline-offset:1px}
 .badge.locked{opacity:.45;filter:grayscale(1)}
 .toast{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(16px);background:#17211f;color:#fff;border-radius:999px;padding:12px 22px;font-weight:800;z-index:40;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;line-height:1.6}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);background:rgba(255,255,255,.97);border-top:1px solid #e3eae7;display:grid;grid-template-columns:repeat(3,1fr);padding:8px 18px calc(8px + env(safe-area-inset-bottom));z-index:20}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);background:rgba(255,255,255,.98);border-top:1px solid #e3eae7;box-shadow:0 -10px 28px #173b3312;display:grid;grid-template-columns:repeat(3,1fr);padding:8px 18px calc(8px + env(safe-area-inset-bottom));z-index:20}
 .nav button{border:0;background:none;color:#71807b;font-size:12px;font-weight:800;min-height:52px;border-radius:16px}
 .nav button i{display:block;font-style:normal;font-size:21px;line-height:1.25}
 .nav button.on{color:#0f766e;background:#ecf7f4}
@@ -244,7 +245,7 @@ textarea.write:focus{outline:2px solid #0f766e;outline-offset:1px}
 .readText{background:#fff;border:1px solid #e3eae7;border-radius:24px;padding:20px;line-height:2.05;font-size:17px;margin-bottom:16px}
 .readText p{margin:0 0 14px}.readText p:last-child{margin:0}
 mark.kw{background:linear-gradient(transparent 55%,#fde68a 55%);color:inherit;font-weight:900;padding:0 2px;border-radius:4px}
-@media(max-width:360px){.app{padding-inline:14px}h1{font-size:25px}.menu{gap:9px}.pill{font-size:13px}.station{width:86%}.badges{gap:8px}}
+@media(max-width:360px){.app{padding-inline:14px}h1{font-size:25px}.menu{gap:9px}.pill{font-size:13px}.map{padding-inline:10px}.station{width:88%}.unitHead h1{font-size:20px}.badges{gap:8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -450,14 +451,14 @@ function unitHtml(){
     const cls=d?'done':locked?'locked':isCurrent?'current':'';
     const dot=d?'★':locked?'🔒':esc(l.id);
     const click=locked?"toast('خلّص المحطة اللي قبلها الأول عشان تفتح دي 🔒')":'openLesson('+view.u+','+i+')';
-    return '<button class="station '+cls+'" onclick="'+click+'" aria-label="محطة '+esc(l.id)+' '+esc(l.title)+(locked?' مقفولة':d?' مكتملة':'')+'">'
+    return '<button class="station '+(i%2?'side-b':'side-a')+' '+cls+'" onclick="'+click+'" aria-label="محطة '+esc(l.id)+' '+esc(l.title)+(locked?' مقفولة':d?' مكتملة':'')+'">'
       +(isCurrent?'<span class="playTag">العب هنا ▶</span>':'')
       +'<span class="dot">'+dot+'</span>'
       +'<span class="label"><h3>'+esc(l.title)+'</h3>'
       +'<p>درس '+esc(l.id)+' · '+l.vocab.length+' كلمة · حتى +50 XP</p>'
       +starsHtml(d?d.stars:0)+'</span></button>';
   }).join('');
-  return '<div class="head">'+backBtn("go('units')")
+  return '<div class="head unitHead">'+backBtn("go('units')")
     +'<div><h1 class="en">'+esc(u.title)+'</h1>'
     +'<p>عالم '+u.unit+' · '+unitDone(u)+' من '+u.lessons.length+' محطات · ⭐ '+u.lessons.reduce((s,l)=>s+((state.done[l.id]||{}).stars||0),0)+'</p></div></div>'
     +'<div class="map"><svg viewBox="0 0 360 680" preserveAspectRatio="none" aria-hidden="true"><path d="M105 60 C290 115 70 205 255 275 C410 335 65 415 105 500 C135 565 245 600 255 655"/></svg>'
@@ -537,9 +538,9 @@ function grammarHtml(l){
       const GC=[['#0f766e','#ecf7f4'],['#2563eb','#eff6ff'],['#9333ea','#faf5ff'],['#ea580c','#fff7ed'],['#16a34a','#f0fdf4'],['#db2777','#fdf2f8']][i%6];
       const understood=!!state.understood[l.id+':g'+i];
       h+='<section class="gCard en'+(understood?' done':'')+'" style="--gc:'+GC[0]+';--gb:'+GC[1]+'"><h3><span class="stepNo">'+(understood?'✓':(i+1))+'</span><span>'+esc(sec.icon||'✨')+' '+esc(sec.titleEn)+'</span><span class="xpChip">⭐ +5 XP</span></h3>'
-      +'<ul class="gSteps">'+lines.map((x,pi)=>'<li><div>'+esc(x)+'</div>'+(sec.pointsAr&&sec.pointsAr[pi]?'<div class="pointAr" lang="ar">🇪🇬 '+esc(sec.pointsAr[pi])+'</div>':'')+'</li>').join('')+'</ul>'
+      +'<ul class="gSteps">'+lines.map((x,pi)=>'<li><div>'+esc(x)+'</div>'+(sec.pointsAr&&sec.pointsAr[pi]?'<div class="pointAr" lang="ar">'+esc(sec.pointsAr[pi])+'</div>':'')+'</li>').join('')+'</ul>'
       +(sec.formula?'<div class="formula">📌 '+esc(sec.formula)+'</div>':'')
-      +'<div class="exList">'+(sec.examples||[]).map((x,ei)=>'<div class="exItem">💬 '+esc(x)+(sec.examplesAr&&sec.examplesAr[ei]?'<div class="exAr" lang="ar">🇪🇬 '+esc(sec.examplesAr[ei])+'</div>':'')+'</div>').join('')+'</div>'
+      +'<div class="exList">'+(sec.examples||[]).map((x,ei)=>'<div class="exItem">💬 '+esc(x)+(sec.examplesAr&&sec.examplesAr[ei]?'<div class="exAr" lang="ar">'+esc(sec.examplesAr[ei])+'</div>':'')+'</div>').join('')+'</div>'
       +'<button class="underBtn'+(understood?' on':'')+'" aria-pressed="'+understood+'" onclick="toggleUnderstood(\''+l.id+'\','+i+')">'+(understood?'✅ فهمت الجزء ده! أحسنت ⭐':'☐ فهمت الجزء ده ✓')+'</button></section>';
     }
     if(grammarPage>=e.sections.length&&e.traps&&e.traps.length)h+='<h2 class="en">👾 Watch out — traps!</h2>'+e.traps.slice(0,3).map(t=>'<div class="trap en"><div class="wrong">✗ '+esc(t.wrong)+'</div><div class="right">✓ '+esc(t.right)+'</div><div>'+esc(t.noteEn)+'</div></div>').join('');
