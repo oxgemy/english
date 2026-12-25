@@ -77,23 +77,29 @@ h1{font-size:28px;line-height:1.3;margin:0 0 6px;overflow-wrap:break-word}
 .head>div{min-width:0;flex:1}
 .head h1{font-size:22px;margin:0;line-height:1.45;padding-top:2px;overflow:visible}.unitHead h1{font-size:21px;text-wrap:balance}
 .head p{margin:2px 0 0;color:#71807b;font-size:13px;line-height:1.6}
-.map{display:flex;flex-direction:column;position:relative;padding:38px 14px 18px;margin-bottom:18px;border-radius:30px;background:radial-gradient(circle at 15% 12%,#c9f2df 0 52px,transparent 53px),radial-gradient(circle at 88% 72%,#ffe8ad 0 64px,transparent 65px),linear-gradient(180deg,#eaf8f1,#fff8e8);overflow:hidden}
-.map svg{position:absolute;inset:0;width:100%;height:100%}
-.map svg path{fill:none;stroke:#9acdbd;stroke-width:7;stroke-linecap:round;stroke-dasharray:2 14}
-.station{position:relative;display:flex;flex-direction:column;align-items:center;width:min(82%,302px);background:none;border:0;text-align:center;padding:18px 0 30px;z-index:1;min-height:48px}
-.station.side-a{align-self:flex-start}
-.station.side-b{align-self:flex-end}
-.station:last-child{padding-bottom:12px}
-.station .label{display:block;width:100%;background:#fff;border:1px solid #e3eae7;border-radius:18px;padding:11px 14px 12px;margin-top:11px;box-shadow:0 7px 18px #173b3314}
-.dot{flex:none;position:relative;z-index:2;width:70px;height:70px;border-radius:50%;background:#fff;border:4px solid #cbdad4;display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:0 7px 0 #cbdad4;transition:transform .18s}
-.station:active .dot{transform:translateY(4px);box-shadow:0 3px 0 #cbdad4}
-.station.current .dot{background:#0f766e;color:#fff;border-color:#0a5c55;box-shadow:0 7px 0 #084a44,0 0 0 9px #b7eadc88;animation:pulse 1.8s infinite}
-.station.done .dot{background:#f5b301;border-color:#d97706;color:#fff;box-shadow:0 7px 0 #b45309;font-size:28px}
-.station.locked{opacity:.62}
-.station.locked .dot{background:#edf2f0;color:#82938d;font-size:26px}
-.station h3{margin:0;font-size:14px;line-height:1.5;direction:ltr;text-align:center;overflow-wrap:break-word;text-wrap:balance}
-.station p{margin:4px 0 5px;color:#71807b;font-size:11px;font-weight:700;line-height:1.6;text-align:center}
-.playTag{position:absolute;top:0;background:#f59e0b;color:#231600;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:900;animation:float 2.4s ease-in-out infinite;z-index:2}
+/* unit path: fixed geometry — dot centres at 34%/66% x, 82+198i y; SVG uses same centres */
+.map{position:relative;height:818px;margin-bottom:18px;border-radius:30px;background:radial-gradient(circle at 15% 8%,#c9f2df 0 52px,transparent 53px),radial-gradient(circle at 88% 76%,#ffe8ad 0 64px,transparent 65px),linear-gradient(180deg,#eaf8f1,#fff8e8);overflow:hidden;box-shadow:inset 0 0 0 1.5px #dcebe4}
+.map svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.map svg path{fill:none;stroke:#7fbfa9;stroke-width:7;stroke-linecap:round;stroke-dasharray:.1 15;vector-effect:non-scaling-stroke}
+.station{position:absolute;left:0;right:0;height:198px;background:none;border:0;padding:0;z-index:1;font:inherit}
+.station.row0{top:14px}.station.row1{top:212px}.station.row2{top:410px}.station.row3{top:608px}
+.station .dot{position:absolute;top:34px;transform:translateX(-50%);z-index:2}
+.station.side-a .dot{left:34%}.station.side-b .dot{left:66%}
+.station .label{display:block;position:absolute;top:118px;width:66%;min-height:74px;background:#fff;border:1.5px solid #e3eae7;border-radius:20px;padding:10px 14px 9px;box-shadow:0 10px 24px #173b3318;text-align:center}
+.station.side-a .label{left:1%}.station.side-b .label{left:33%}
+.station .label:before{content:'';position:absolute;top:-8px;width:14px;height:14px;background:#fff;border-top:1.5px solid #e3eae7;border-left:1.5px solid #e3eae7;transform:translateX(-50%) rotate(45deg)}
+.station.side-a .label:before{left:50%}.station.side-b .label:before{left:50%}
+.dot{width:72px;height:72px;border-radius:50%;background:#fff;border:4px solid #cbdad4;display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:0 7px 0 #cbdad4,0 14px 26px #173b3326;transition:transform .18s,box-shadow .18s}
+.station:active .dot{transform:translateX(-50%) translateY(4px);box-shadow:0 3px 0 #cbdad4}
+.station.current .dot{background:linear-gradient(145deg,#0f766e,#14b8a6);color:#fff;border-color:#0a5c55;box-shadow:0 7px 0 #084a44,0 0 0 10px #b7eadc99,0 16px 30px #0f766e44;animation:pulseC 1.8s infinite}
+@keyframes pulseC{50%{transform:translateX(-50%) scale(1.07)}}
+.station.done .dot{background:linear-gradient(145deg,#fbbf24,#f59e0b);border-color:#d97706;color:#fff;box-shadow:0 7px 0 #b45309,0 14px 26px #f59e0b44;font-size:30px}
+.station.locked .label{opacity:.68}
+.station.locked .dot{background:#edf2f0;color:#82938d;font-size:27px;box-shadow:0 7px 0 #d5e1dc}
+.station h3{margin:0;font-size:14.5px;line-height:1.45;direction:ltr;text-align:center;overflow-wrap:break-word;text-wrap:balance;position:relative}
+.station p{margin:3px 0 2px;color:#71807b;font-size:11.5px;font-weight:700;line-height:1.55;text-align:center;position:relative}
+.playTag{position:absolute;top:2px;transform:translateX(-50%);background:#f59e0b;color:#231600;border-radius:999px;padding:4px 14px;font-size:12.5px;font-weight:900;z-index:3;box-shadow:0 6px 14px #f59e0b55;white-space:nowrap}
+.station.side-a .playTag{left:34%}.station.side-b .playTag{left:66%}
 @keyframes pulse{50%{transform:scale(1.06)}}
 @keyframes float{50%{transform:translateY(-6px) rotate(4deg)}}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
@@ -245,7 +251,46 @@ textarea.write:focus{outline:2px solid #0f766e;outline-offset:1px}
 .readText{background:#fff;border:1px solid #e3eae7;border-radius:24px;padding:20px;line-height:2.05;font-size:17px;margin-bottom:16px}
 .readText p{margin:0 0 14px}.readText p:last-child{margin:0}
 mark.kw{background:linear-gradient(transparent 55%,#fde68a 55%);color:inherit;font-weight:900;padding:0 2px;border-radius:4px}
-@media(max-width:360px){.app{padding-inline:14px}h1{font-size:25px}.menu{gap:9px}.pill{font-size:13px}.map{padding-inline:10px}.station{width:88%}.unitHead h1{font-size:20px}.badges{gap:8px}}
+
+/* writing: booklet-like beautiful cards, each part separate */
+.wHero{position:relative;border-radius:28px;overflow:hidden;margin-bottom:16px;box-shadow:0 18px 38px #173b3333;min-height:238px;background:#123b35}
+.wHero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.wHero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#06251f14 26%,#06251fe0 90%)}
+.wHero .cap{position:absolute;z-index:2;inset:auto 0 0;padding:64px 20px 18px;color:#fff}
+.wHero .kick{display:inline-block;background:#f5b301;color:#3a2700;font-weight:900;border-radius:999px;padding:4px 13px;font-size:13px;margin-bottom:8px}
+.wHero h3{margin:0;font-size:22px;line-height:1.45;text-shadow:0 2px 14px #000a}
+.wHero p{margin:7px 0 0;color:#e6fff8;line-height:1.75;font-size:14.5px;font-weight:700}
+.wRoad{display:flex;gap:6px;align-items:center;margin:0 2px 16px}
+.wRoad i{flex:1;height:9px;border-radius:99px;background:#dcebe6;position:relative}
+.wRoad i.on{background:linear-gradient(90deg,#f5b301,#ffb020)}
+.wRoad span{font-size:12.5px;font-weight:900;color:#71807b;white-space:nowrap}
+.wCard{--wc:#0f766e;--wb:#ecf7f4;background:#fff;border:1.5px solid #e3eae7;border-radius:26px;overflow:hidden;margin-bottom:16px;box-shadow:0 16px 34px #173b331c;position:relative}
+.wCard .strip{height:118px;position:relative;overflow:hidden}
+.wCard .strip img{width:100%;height:100%;object-fit:cover;object-position:center 34%;display:block}
+.wCard .strip:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--wc)cc,transparent 72%)}
+.wCard .strip .num{position:absolute;z-index:2;inset-inline-start:16px;bottom:14px;width:46px;height:46px;border-radius:16px;background:#fff;color:var(--wc);display:grid;place-items:center;font-size:21px;font-weight:900;box-shadow:0 10px 22px #0004;transform:rotate(-4deg)}
+.wCard .strip .partTag{position:absolute;z-index:2;inset-inline-start:74px;bottom:24px;color:#fff;font-weight:900;font-size:14px;text-shadow:0 2px 10px #000b}
+.wCard .body{padding:17px 19px 19px}
+.wCard h3{margin:0 0 9px;font-size:18.5px;line-height:1.5;color:#123b35}
+.wCard .desc{line-height:1.95;color:#33413d;font-size:15.5px;overflow-wrap:break-word}
+.wPhrases{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.wPhrase{background:var(--wb);border:1.5px dashed var(--wc);color:#123b35;border-radius:999px;padding:6px 13px;font-weight:800;font-size:14px;line-height:1.6}
+.wCheck{width:100%;min-height:52px;margin-top:15px;border:2px solid var(--wc);background:#fff;color:var(--wc);border-radius:16px;font-family:inherit;font-size:15.5px;font-weight:900;cursor:pointer;transition:.2s}
+.wCheck:active{transform:scale(.98)}
+.wCheck.on{background:linear-gradient(135deg,#16a34a,#22c55e);border-color:#16a34a;color:#fff;box-shadow:0 10px 22px #16a34a44}
+.wCard.done{border-color:#86efac}
+.wModel{background:linear-gradient(180deg,#fffdf4,#fff);border:1.5px solid #f0d98c;border-radius:26px;padding:20px;margin:4px 0 16px;box-shadow:0 16px 34px #b4530918;position:relative;overflow:hidden}
+.wModel:before{content:'';position:absolute;inset-inline-start:0;top:0;bottom:0;width:7px;background:linear-gradient(180deg,#f5b301,#f59e0b)}
+.wModel h3{margin:0 0 12px;font-size:18px;color:#7c4a03}
+.wModel .page{white-space:pre-line;line-height:2.05;font-size:16.5px;color:#2b2110;background:repeating-linear-gradient(180deg,transparent 0 33px,#f3e5bb 33px 34px);padding:2px 4px}
+.wPractice{background:linear-gradient(150deg,#0b4f46,#14919b);border-radius:28px;padding:20px;margin-bottom:16px;box-shadow:0 18px 38px #0b4f4638;color:#fff}
+.wPractice h3{margin:0 0 6px;font-size:20px}
+.wPractice p{margin:0 0 14px;color:#d9f6ef;line-height:1.8;font-weight:700;font-size:14.5px}
+.wPractice textarea.write{border:0;border-radius:20px;min-height:190px;background:#fffdf4;background-image:repeating-linear-gradient(180deg,transparent 0 31px,#efe3ba 31px 32px);line-height:2}
+.wPractice .writeMeta{color:#d9f6ef}
+.wGoal{height:11px;background:#ffffff33;border-radius:99px;overflow:hidden;margin-top:12px}
+.wGoal i{display:block;height:100%;background:linear-gradient(90deg,#f5b301,#ffb020);border-radius:99px;transition:width .3s}
+@media(max-width:360px){.app{padding-inline:14px}h1{font-size:25px}.menu{gap:9px}.pill{font-size:13px}.station .label{width:70%}.station.side-a .label{left:0}.station.side-b .label{left:30%}.unitHead h1{font-size:20px}.badges{gap:8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -262,9 +307,10 @@ const app=document.getElementById('app'),navEl=document.getElementById('nav'),to
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sid=id=>String(id).replace(/\//g,'-');
 const imgSrc=l=>'img/lesson-'+String(l.id).split('/')[0]+'.jpg';
+const writingImg=l=>'img/writing-unit'+String(l.id).charAt(0)+'.jpg';
 const vocabAudio=(l,i)=>'audio/v/'+sid(l.id)+'-'+i+'.mp3';
 const grammarAudio=(l,i)=>'audio/g/'+sid(l.id)+'-'+i+'.mp3';
-let state={done:{},known:{},writing:{},quiz:{},reading:{},grammarEx:{},visited:{},understood:{},installLater:0};
+let state={done:{},known:{},writing:{},quiz:{},reading:{},grammarEx:{},visited:{},understood:{},writingChecks:{},installLater:0};
 try{const raw=localStorage.getItem(LS_KEY);if(raw)state=Object.assign(state,JSON.parse(raw));}catch(e){}
 const save=()=>{try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}};
 let view={name:'home',u:0,l:0},tab='vocab',reward=null,hideMeanings=false,revealed={},showModel=false,grammarPage=0,grammarLessonId=null;
@@ -451,7 +497,7 @@ function unitHtml(){
     const cls=d?'done':locked?'locked':isCurrent?'current':'';
     const dot=d?'★':locked?'🔒':esc(l.id);
     const click=locked?"toast('خلّص المحطة اللي قبلها الأول عشان تفتح دي 🔒')":'openLesson('+view.u+','+i+')';
-    return '<button class="station '+(i%2?'side-b':'side-a')+' '+cls+'" onclick="'+click+'" aria-label="محطة '+esc(l.id)+' '+esc(l.title)+(locked?' مقفولة':d?' مكتملة':'')+'">'
+    return '<button class="station row'+i+' '+(i%2?'side-b':'side-a')+' '+cls+'" onclick="'+click+'" aria-label="محطة '+esc(l.id)+' '+esc(l.title)+(locked?' مقفولة':d?' مكتملة':'')+'">'
       +(isCurrent?'<span class="playTag">العب هنا ▶</span>':'')
       +'<span class="dot">'+dot+'</span>'
       +'<span class="label"><h3>'+esc(l.title)+'</h3>'
@@ -461,7 +507,7 @@ function unitHtml(){
   return '<div class="head unitHead">'+backBtn("go('units')")
     +'<div><h1 class="en">'+esc(u.title)+'</h1>'
     +'<p>عالم '+u.unit+' · '+unitDone(u)+' من '+u.lessons.length+' محطات · ⭐ '+u.lessons.reduce((s,l)=>s+((state.done[l.id]||{}).stars||0),0)+'</p></div></div>'
-    +'<div class="map"><svg viewBox="0 0 360 680" preserveAspectRatio="none" aria-hidden="true"><path d="M105 60 C290 115 70 205 255 275 C410 335 65 415 105 500 C135 565 245 600 255 655"/></svg>'
+    +'<div class="map"><svg viewBox="0 0 360 818" preserveAspectRatio="none" aria-hidden="true"><path d="M122 82 C122 181 238 181 238 280 C238 379 122 379 122 478 C122 577 238 577 238 676"/></svg>'
     +stations+'</div>'
     +'<p class="hint">المحطات بتتفتح بالترتيب، والمحطة اللي خلصتها تقدر تعيدها وتحسّن نجومك ⭐</p>';
 }
@@ -648,17 +694,57 @@ function readingHtml(l){
     +(s.answered?'<button class="ghostBtn" onclick="resetAnswers(\'reading\')">↻ أعد أسئلة القراءة</button>':'');
   return h;
 }
+function writingTitle(w){
+  let t=String(w.title||'Writing Skills');
+  t=t.replace(/^No separate Writing (Skill )?section in (this lesson|Lessons [^—]+)\s*—\s*/i,'');
+  t=t.replace(/^No separate Writing Skill in this lesson \(([^)]+)\)$/i,'$1');
+  return t;
+}
+function writingPart(p,i){
+  const clean=String(p).replace(/^\d+\.\s*/,'').replace(/^لا يوجد قسم كتابة مستقل في هذا الدرس؛\s*/,'').trim();
+  const m=clean.match(/^([^:—]{2,60})[:—]\s*(.+)$/s);
+  let head=m?m[1].trim():('Step '+(i+1)),desc=m?m[2].trim():clean;
+  const phrases=[];
+  desc=desc.replace(/\(([^)]{3,120})\)/g,(all,g)=>{if(/[A-Za-z]{3}/.test(g))phrases.push(g.trim());return '';}).replace(/\s{2,}/g,' ').replace(/\s+([.،])/g,'$1').trim();
+  const dash=desc.split(/\s+—\s+/);
+  if(dash.length>1&&/[A-Za-z]{3}/.test(dash[dash.length-1])){phrases.push(dash.pop().trim());desc=dash.join(' — ');}
+  return {head:head,desc:desc,phrases:phrases};
+}
 function writingHtml(l){
   const w=l.writing,saved=state.writing[l.id]||'';
   const words=saved.trim()?saved.trim().split(/\s+/).length:0;
-  return '<h2>✍️ '+esc(w.title)+'</h2>'
-    +'<p class="countLine">خطة الكتابة — امشِ عليها خطوة خطوة</p>'
-    +w.points.map((p,i)=>'<div class="point"><span class="n">'+(i+1)+'</span><div class="txt" dir="auto">'+esc(p)+'</div></div>').join('')
-    +'<button class="ghostBtn" aria-expanded="'+showModel+'" onclick="toggleModel()">'+(showModel?'🙈 اخفي النموذج':'👀 شوف نموذج إجابة')+'</button>'
-    +(showModel?'<div class="card" style="margin-top:14px"><div class="modelBox en">'+esc(w.model)+'</div></div>':'')
-    +'<h2 style="margin-top:24px">✏️ اكتب بنفسك</h2>'
+  const WC=[['#0f766e','#ecf7f4'],['#2563eb','#eff6ff'],['#9333ea','#faf5ff'],['#ea580c','#fff7ed'],['#16a34a','#f0fdf4'],['#db2777','#fdf2f8'],['#b45309','#fffbeb']];
+  const icons=['🎯','🧭','🔎','💡','⚖️','🏁','✨'];
+  const doneParts=w.points.filter((_,i)=>state.writingChecks[l.id+':w'+i]).length;
+  const cards=w.points.map((p,i)=>{
+    const part=writingPart(p,i),done=!!state.writingChecks[l.id+':w'+i];
+    return '<section class="wCard'+(done?' done':'')+'" style="--wc:'+WC[i%7][0]+';--wb:'+WC[i%7][1]+'">'
+      +'<div class="strip"><img src="'+writingImg(l)+'" alt="" loading="lazy" style="object-position:center '+(18+(i%5)*16)+'%"><span class="num">'+(done?'✓':(i+1))+'</span><span class="partTag">'+icons[i%7]+' الجزء '+(i+1)+' من '+w.points.length+'</span></div>'
+      +'<div class="body"><h3 dir="auto">'+esc(part.head)+'</h3>'
+      +'<div class="desc" dir="auto">'+esc(part.desc)+'</div>'
+      +(part.phrases.length?'<div class="wPhrases" dir="ltr">'+part.phrases.map(x=>'<span class="wPhrase">💬 '+esc(x)+'</span>').join('')+'</div>':'')
+      +'<button class="wCheck'+(done?' on':'')+'" aria-pressed="'+done+'" onclick="toggleWritingCheck(\''+l.id+'\','+i+')">'+(done?'✅ خلّصت الجزء ده! أحسنت ⭐':'☐ فهمت وخلّصت الجزء ده ✓')+'</button>'
+      +'</div></section>';
+  }).join('');
+  return '<h2>✍️ Writing Skills</h2>'
+    +'<div class="wHero"><img src="'+writingImg(l)+'" alt=""><div class="cap"><span class="kick">✍️ Writing Quest · '+w.points.length+' أجزاء</span>'
+    +'<h3 dir="auto">'+esc(writingTitle(w))+'</h3>'
+    +'<p>امشِ على البطاقات جزء جزء، وعلّم على كل جزء تخلّصه ✅</p></div></div>'
+    +'<div class="wRoad" aria-hidden="true">'+w.points.map((_,i)=>'<i class="'+(state.writingChecks[l.id+':w'+i]?'on':'')+'"></i>').join('')+'<span>'+doneParts+'/'+w.points.length+' أجزاء ⭐</span></div>'
+    +cards
+    +'<button class="ghostBtn" aria-expanded="'+showModel+'" onclick="toggleModel()">'+(showModel?'🙈 اخفي النموذج':'👀 شوف نموذج إجابة جميل')+'</button>'
+    +(showModel?'<div class="wModel"><h3>📄 نموذج إجابة — اقرأه كأنه صفحة في مذكرتك</h3><div class="page en">'+esc(w.model)+'</div></div>':'')
+    +'<section class="wPractice"><h3>✏️ دورك تكتب بنفسك</h3>'
+    +'<p>استخدم بطاقات الأجزاء اللي فوق، واكتب حوالي 150–180 كلمة. كلامك بيتحفظ تلقائيًا 💾</p>'
     +'<textarea class="write en" id="writeBox" dir="ltr" placeholder="Write your answer here..." aria-label="اكتب إجابتك" oninput="saveWriting(this)">'+esc(saved)+'</textarea>'
-    +'<div class="writeMeta"><span id="writeWords">'+words+' كلمة</span><span id="writeSaved">'+(saved?'محفوظة ✓':'بتتحفظ تلقائيًا وانت بتكتب')+'</span></div>';
+    +'<div class="wGoal"><i id="writeGoal" style="width:'+Math.min(100,Math.round(words/150*100))+'%"></i></div>'
+    +'<div class="writeMeta"><span id="writeWords">'+words+' كلمة · الهدف 150–180</span><span id="writeSaved">'+(saved?'محفوظة ✓':'بتتحفظ تلقائيًا وانت بتكتب')+'</span></div></section>';
+}
+function toggleWritingCheck(lessonId,i){
+  const k=lessonId+':w'+i;
+  if(state.writingChecks[k])delete state.writingChecks[k];
+  else{state.writingChecks[k]=1;toast('أحسنت! جزء كتابة خلص ⭐');}
+  save();const y=window.scrollY;render();window.scrollTo(0,y);
 }
 function toggleModel(){showModel=!showModel;const y=window.scrollY;render();window.scrollTo(0,y);}
 let writeTimer=null;
@@ -666,7 +752,7 @@ function saveWriting(el){
   const l=UNITS[view.u].lessons[view.l];
   state.writing[l.id]=el.value;
   const words=el.value.trim()?el.value.trim().split(/\s+/).length:0;
-  const w=document.getElementById('writeWords');if(w)w.textContent=words+' كلمة';
+  const w=document.getElementById('writeWords');if(w)w.textContent=words+' كلمة · الهدف 150–180';const g=document.getElementById('writeGoal');if(g)g.style.width=Math.min(100,Math.round(words/150*100))+'%';
   const s=document.getElementById('writeSaved');if(s)s.textContent='بيتحفظ…';
   clearTimeout(writeTimer);
   writeTimer=setTimeout(()=>{save();const s2=document.getElementById('writeSaved');if(s2)s2.textContent='محفوظة ✓';},400);
