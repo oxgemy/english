@@ -77,29 +77,45 @@ h1{font-size:28px;line-height:1.3;margin:0 0 6px;overflow-wrap:break-word}
 .head>div{min-width:0;flex:1}
 .head h1{font-size:22px;margin:0;line-height:1.45;padding-top:2px;overflow:visible}.unitHead h1{font-size:21px;text-wrap:balance}
 .head p{margin:2px 0 0;color:#71807b;font-size:13px;line-height:1.6}
-/* unit path: fixed geometry — dot centres at 34%/66% x, 82+198i y; SVG uses same centres */
-.map{position:relative;height:818px;margin-bottom:18px;border-radius:30px;background:radial-gradient(circle at 15% 8%,#c9f2df 0 52px,transparent 53px),radial-gradient(circle at 88% 76%,#ffe8ad 0 64px,transparent 65px),linear-gradient(180deg,#eaf8f1,#fff8e8);overflow:hidden;box-shadow:inset 0 0 0 1.5px #dcebe4}
-.map svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.map svg path{fill:none;stroke:#7fbfa9;stroke-width:7;stroke-linecap:round;stroke-dasharray:.1 15;vector-effect:non-scaling-stroke}
-.station{position:absolute;left:0;right:0;height:198px;background:none;border:0;padding:0;z-index:1;font:inherit}
-.station.row0{top:14px}.station.row1{top:212px}.station.row2{top:410px}.station.row3{top:608px}
-.station .dot{position:absolute;top:34px;transform:translateX(-50%);z-index:2}
-.station.side-a .dot{left:34%}.station.side-b .dot{left:66%}
-.station .label{display:block;position:absolute;top:118px;width:66%;min-height:74px;background:#fff;border:1.5px solid #e3eae7;border-radius:20px;padding:10px 14px 9px;box-shadow:0 10px 24px #173b3318;text-align:center}
-.station.side-a .label{left:1%}.station.side-b .label{left:33%}
-.station .label:before{content:'';position:absolute;top:-8px;width:14px;height:14px;background:#fff;border-top:1.5px solid #e3eae7;border-left:1.5px solid #e3eae7;transform:translateX(-50%) rotate(45deg)}
-.station.side-a .label:before{left:50%}.station.side-b .label:before{left:50%}
-.dot{width:72px;height:72px;border-radius:50%;background:#fff;border:4px solid #cbdad4;display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:0 7px 0 #cbdad4,0 14px 26px #173b3326;transition:transform .18s,box-shadow .18s}
-.station:active .dot{transform:translateX(-50%) translateY(4px);box-shadow:0 3px 0 #cbdad4}
-.station.current .dot{background:linear-gradient(145deg,#0f766e,#14b8a6);color:#fff;border-color:#0a5c55;box-shadow:0 7px 0 #084a44,0 0 0 10px #b7eadc99,0 16px 30px #0f766e44;animation:pulseC 1.8s infinite}
+/* unit road map: winding road, level nodes on the road, signpost cards */
+.map{position:relative;height:940px;margin-bottom:18px;border-radius:32px;overflow:hidden;box-shadow:inset 0 0 0 1.5px #cfe6da,0 18px 40px #173b3318;background:linear-gradient(180deg,#bfe9f7 0,#dff6ec 34%,#eaf8df 68%,#fff3cf 100%)}
+.map .hill{position:absolute;border-radius:50%;background:#a8dfb8;opacity:.55}
+.map .hill.h1{width:340px;height:340px;left:-150px;top:120px}
+.map .hill.h2{width:380px;height:380px;right:-180px;top:430px;background:#8fd3a8}
+.map .hill.h3{width:320px;height:320px;left:-140px;bottom:-170px;background:#f7df9a}
+.map .cloud{position:absolute;background:#fff;border-radius:999px;opacity:.9;box-shadow:22px 6px 0 #fff,-20px 8px 0 #fff}
+.map .cloud.c1{width:54px;height:22px;left:34px;top:34px}
+.map .cloud.c2{width:44px;height:18px;right:44px;top:210px}
+.map .cloud.c3{width:50px;height:20px;left:28px;top:610px}
+.map .tree{position:absolute;font-size:30px;filter:drop-shadow(0 6px 6px #173b3326);z-index:1}
+.map svg.road{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.map svg.road path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.map svg.road .edge{stroke:#ffffff;stroke-width:66;opacity:.85}
+.map svg.road .asphalt{stroke:#38655c;stroke-width:56}
+.map svg.road .lane{stroke:#fff;stroke-width:5;stroke-dasharray:16 18;opacity:.95}
+.mapStart,.mapFinish{position:absolute;left:50%;transform:translateX(-50%);z-index:3;background:#0b4f46;color:#fff;border-radius:999px;padding:7px 18px;font-weight:900;font-size:14px;box-shadow:0 10px 22px #0b4f4644;white-space:nowrap}
+.mapStart{top:16px}
+.mapFinish{bottom:14px;background:linear-gradient(135deg,#f59e0b,#f97316);color:#2b1600;font-size:15px}
+.station{position:absolute;left:0;right:0;height:200px;background:none;border:0;padding:0;z-index:2;font:inherit;cursor:pointer}
+.station.row0{top:70px}.station.row1{top:270px}.station.row2{top:470px}.station.row3{top:670px}
+.station .dot{position:absolute;top:38px;transform:translateX(-50%);z-index:3;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:19px;color:#0b4f46;background:radial-gradient(circle at 32% 28%,#fff,#e6f4ef 68%);border:6px solid #fff;box-shadow:0 8px 0 #b9d6cb,0 18px 30px #173b3338;transition:transform .18s,box-shadow .18s}
+.station.side-a .dot{left:30%}.station.side-b .dot{left:70%}
+.station .dot small{position:absolute;bottom:-11px;background:#fff;color:#0b4f46;border-radius:999px;padding:1px 10px;font-size:11px;font-weight:900;box-shadow:0 4px 10px #173b3326;white-space:nowrap}
+.station:active .dot{transform:translateX(-50%) translateY(5px);box-shadow:0 3px 0 #b9d6cb}
+.station.current .dot{background:radial-gradient(circle at 32% 28%,#5eead4,#0f766e 72%);color:#fff;box-shadow:0 8px 0 #084a44,0 0 0 12px #99f6e466,0 20px 34px #0f766e55;animation:pulseC 1.8s infinite}
 @keyframes pulseC{50%{transform:translateX(-50%) scale(1.07)}}
-.station.done .dot{background:linear-gradient(145deg,#fbbf24,#f59e0b);border-color:#d97706;color:#fff;box-shadow:0 7px 0 #b45309,0 14px 26px #f59e0b44;font-size:30px}
-.station.locked .label{opacity:.68}
-.station.locked .dot{background:#edf2f0;color:#82938d;font-size:27px;box-shadow:0 7px 0 #d5e1dc}
-.station h3{margin:0;font-size:14.5px;line-height:1.45;direction:ltr;text-align:center;overflow-wrap:break-word;text-wrap:balance;position:relative}
-.station p{margin:3px 0 2px;color:#71807b;font-size:11.5px;font-weight:700;line-height:1.55;text-align:center;position:relative}
-.playTag{position:absolute;top:2px;transform:translateX(-50%);background:#f59e0b;color:#231600;border-radius:999px;padding:4px 14px;font-size:12.5px;font-weight:900;z-index:3;box-shadow:0 6px 14px #f59e0b55;white-space:nowrap}
-.station.side-a .playTag{left:34%}.station.side-b .playTag{left:66%}
+.station.done .dot{background:radial-gradient(circle at 32% 28%,#fde68a,#f59e0b 74%);border-color:#fff7d6;color:#fff;box-shadow:0 8px 0 #b45309,0 18px 30px #f59e0b55;font-size:36px}
+.station .label{display:block;position:absolute;top:42px;width:45%;background:#fffffff2;border:1.5px solid #e3eae7;border-radius:20px;padding:10px 12px 9px;box-shadow:0 14px 28px #173b3322;text-align:center}
+.station.side-a .label{left:52%}.station.side-b .label{left:3%}
+.station .label:before{content:'';position:absolute;top:50%;width:14px;height:14px;background:#fff;transform:translateY(-50%) rotate(45deg)}
+.station.side-a .label:before{left:-8px;border-left:1.5px solid #e3eae7;border-bottom:1.5px solid #e3eae7}
+.station.side-b .label:before{right:-8px;border-right:1.5px solid #e3eae7;border-top:1.5px solid #e3eae7}
+.station h3{margin:0;font-size:14px;line-height:1.4;direction:ltr;text-align:center;overflow-wrap:break-word;text-wrap:balance}
+.station p{margin:3px 0 2px;color:#71807b;font-size:11.5px;font-weight:700;line-height:1.55;text-align:center}
+.station .stars{font-size:15px}
+.playTag{position:absolute;top:0;transform:translateX(-50%);background:#f59e0b;color:#231600;border-radius:999px;padding:5px 15px;font-size:12.5px;font-weight:900;z-index:4;box-shadow:0 8px 16px #f59e0b66;white-space:nowrap;animation:float 2.2s ease-in-out infinite}
+.station.side-a .playTag{left:30%}.station.side-b .playTag{left:70%}
+@media (prefers-reduced-motion:reduce){.station.current .dot,.playTag{animation:none}}
 @keyframes pulse{50%{transform:scale(1.06)}}
 @keyframes float{50%{transform:translateY(-6px) rotate(4deg)}}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
@@ -323,7 +339,7 @@ const understoodCount=()=>Object.keys(state.understood||{}).length;
 const xp=()=>Object.values(state.done).reduce((s,d)=>s+(d.xp||0),0)+knownCount()*2+understoodCount()*5;
 const level=()=>Math.floor(xp()/200)+1;
 const starsHtml=n=>'<span class="stars" aria-label="'+n+' من 3 نجوم">'+'★'.repeat(n)+'<span class="off">'+'★'.repeat(3-n)+'</span></span>';
-const isUnlocked=(u,i)=>i===0||!!state.done[u.lessons[i-1].id]||!!state.done[u.lessons[i].id];
+const isUnlocked=()=>true; /* all lessons open for browsing; stars/XP still earned by finishing */
 const nextStation=()=>allLessons().find(x=>!state.done[x.lesson.id])||null;
 let toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2600);}
@@ -462,7 +478,7 @@ function homeHtml(){
       +'<button class="bigBtn" onclick="go(\'progress\')">شوف إنجازك</button></section>';
   }
   return '<div class="top"><div class="brand">إنجليزي 2 بكالوريا<small>Mr. Mohamed Gamal</small></div><div class="avatar" aria-hidden="true">M</div></div>'
-    +'<h1>جاهز تلعب وتتعلم؟ 🎮</h1><p class="sub">خلّص المحطات، اجمع النجوم، وافتح دروس جديدة.</p>'
+    +'<h1>جاهز تلعب وتتعلم؟ 🎮</h1><p class="sub">كل الدروس مفتوحة للإطلاع، خلّص المحطات واجمع النجوم والنقاط.</p>'
     +hudHtml()+nextHtml+installCardHtml()
     +'<input class="search" type="search" placeholder="🔎 ابحث عن كلمة في المنهج…" aria-label="ابحث عن كلمة" oninput="searchWords(this.value)">'
     +'<div id="results"></div>'
@@ -493,23 +509,30 @@ function unitHtml(){
   const u=UNITS[view.u];
   const current=u.lessons.findIndex(l=>!state.done[l.id]);
   const stations=u.lessons.map((l,i)=>{
-    const d=state.done[l.id],locked=!isUnlocked(u,i),isCurrent=i===current;
-    const cls=d?'done':locked?'locked':isCurrent?'current':'';
-    const dot=d?'★':locked?'🔒':esc(l.id);
-    const click=locked?"toast('خلّص المحطة اللي قبلها الأول عشان تفتح دي 🔒')":'openLesson('+view.u+','+i+')';
-    return '<button class="station row'+i+' '+(i%2?'side-b':'side-a')+' '+cls+'" onclick="'+click+'" aria-label="محطة '+esc(l.id)+' '+esc(l.title)+(locked?' مقفولة':d?' مكتملة':'')+'">'
+    const d=state.done[l.id],isCurrent=i===current;
+    const cls=d?'done':isCurrent?'current':'open';
+    const dot=d?'★':esc(l.id);
+    return '<button class="station row'+i+' '+(i%2?'side-b':'side-a')+' '+cls+'" onclick="openLesson('+view.u+','+i+')" aria-label="مستوى '+esc(l.id)+' '+esc(l.title)+(d?' مكتمل':' مفتوح للإطلاع')+'">'
       +(isCurrent?'<span class="playTag">العب هنا ▶</span>':'')
-      +'<span class="dot">'+dot+'</span>'
+      +'<span class="dot">'+dot+'<small>Level '+(i+1)+'</small></span>'
       +'<span class="label"><h3>'+esc(l.title)+'</h3>'
       +'<p>درس '+esc(l.id)+' · '+l.vocab.length+' كلمة · حتى +50 XP</p>'
       +starsHtml(d?d.stars:0)+'</span></button>';
   }).join('');
+  const road='M50 46 C50 96 30 104 30 150 C30 220 70 280 70 350 C70 420 30 480 30 550 C30 620 70 680 70 750 C70 806 50 838 50 884';
   return '<div class="head unitHead">'+backBtn("go('units')")
     +'<div><h1 class="en">'+esc(u.title)+'</h1>'
-    +'<p>عالم '+u.unit+' · '+unitDone(u)+' من '+u.lessons.length+' محطات · ⭐ '+u.lessons.reduce((s,l)=>s+((state.done[l.id]||{}).stars||0),0)+'</p></div></div>'
-    +'<div class="map"><svg viewBox="0 0 360 818" preserveAspectRatio="none" aria-hidden="true"><path d="M122 82 C122 181 238 181 238 280 C238 379 122 379 122 478 C122 577 238 577 238 676"/></svg>'
-    +stations+'</div>'
-    +'<p class="hint">المحطات بتتفتح بالترتيب، والمحطة اللي خلصتها تقدر تعيدها وتحسّن نجومك ⭐</p>';
+    +'<p>عالم '+u.unit+' · '+unitDone(u)+' من '+u.lessons.length+' مستويات · ⭐ '+u.lessons.reduce((s,l)=>s+((state.done[l.id]||{}).stars||0),0)+'</p></div></div>'
+    +'<div class="map" role="group" aria-label="خريطة مستويات الوحدة">'
+    +'<span class="hill h1"></span><span class="hill h2"></span><span class="hill h3"></span>'
+    +'<span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>'
+    +'<span class="tree" style="left:12px;top:330px">🌳</span><span class="tree" style="right:14px;top:540px">🌲</span><span class="tree" style="left:16px;top:760px">🌴</span>'
+    +'<svg class="road" viewBox="0 0 100 940" preserveAspectRatio="none" aria-hidden="true">'
+    +'<path class="edge" d="'+road+'"/><path class="asphalt" d="'+road+'"/><path class="lane" d="'+road+'"/></svg>'
+    +'<span class="mapStart">🏁 ابدأ الرحلة</span>'
+    +stations
+    +'<span class="mapFinish">🏆 خط النهاية</span></div>'
+    +'<p class="hint">كل المستويات مفتوحة للإطلاع 👀 ادخل أي درس في أي وقت، وخلّص التحدي عشان تكسب النجوم وXP ⭐</p>';
 }
 /* ---------- lesson ---------- */
 const MISSIONS=[
@@ -810,7 +833,7 @@ function rewardHtml(){
     +[1,2,3].map(i=>'<span class="'+(i<=r.stars?'':'off')+'">★</span>').join('')+'</div>'
     +'<h2>'+title+'</h2>'
     +'<p>نتيجتك في التحدي: '+r.score+' من '+r.total+'</p>'+xpLine
-    +(r.isNew&&r.next?'<p>وفتحت المحطة اللي بعدها 🔓</p>':'')
+    
     +nextBtn
     +'<button class="second" onclick="reward=null;render()">كمّل في نفس الدرس</button>'
     +'<button class="second" onclick="reward=null;go(\'home\')">الرئيسية 🏠</button>'
