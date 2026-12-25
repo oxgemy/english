@@ -270,13 +270,13 @@ mark.kw{background:linear-gradient(transparent 55%,#fde68a 55%);color:inherit;fo
 
 
 /* grammar Option A — Quest Cards (chosen design, polished) */
-.qaTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px}
+.qaTop{direction:ltr;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px}
 .qaTop h3{margin:0;font-size:20px;color:#0b4f46;font-weight:900}
 .qaXp{background:linear-gradient(135deg,#f5b301,#f59e0b);color:#3a2700;font-weight:900;border-radius:999px;padding:6px 16px;font-size:14px;box-shadow:0 8px 18px #f59e0b44;white-space:nowrap}
 .qaHero{position:relative;border-radius:26px;overflow:hidden;min-height:196px;background:#0b4f46;box-shadow:0 18px 38px #173b3333;margin-bottom:16px}
 .qaHero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .qaHero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#06251f10 34%,#06251fe6 92%)}
-.qaHero .cap{position:absolute;z-index:2;inset:auto 0 0;padding:52px 18px 16px;color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.qaHero .cap{direction:ltr;position:absolute;z-index:2;inset:auto 0 0;padding:52px 18px 16px;color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
 .qaHero .cap b{font-size:24px;line-height:1.3;text-shadow:0 2px 14px #000a;overflow-wrap:break-word}
 .qaHero .cap span{font-size:17px;font-weight:800;color:#d9f6ef;white-space:nowrap;text-shadow:0 2px 10px #000a}
 .qaDots{display:flex;gap:6px;justify-content:center;align-items:center;margin:0 4px 10px;flex-wrap:wrap}
@@ -288,23 +288,25 @@ mark.kw{background:linear-gradient(transparent 55%,#fde68a 55%);color:inherit;fo
 .qaBar i{display:block;height:100%;background:linear-gradient(90deg,#0f766e,#14b8a6);border-radius:99px;transition:width .35s}
 .qaCard{background:#fff;border:1.5px solid #e3eae7;border-radius:28px;padding:20px;box-shadow:0 18px 38px #173b331c;margin-bottom:16px}
 .qaCard.done{border-color:#86efac;background:linear-gradient(180deg,#f0fdf4,#fff)}
-.qaHeads{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.qaChipEn{background:#dcf5e8;color:#0b4f46;font-weight:900;border-radius:999px;padding:5px 14px;font-size:14px;overflow-wrap:break-word}
-.qaChipAr{color:#0f766e;font-weight:900;font-size:17px;text-align:right;overflow-wrap:break-word}
-.qaPoint{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:13px 0;border-top:1.5px dashed #e3eae7}
-.qaPoint:first-of-type{border-top:0;padding-top:2px}
-.qaPoint .enTxt{direction:ltr;text-align:left;line-height:1.65;font-size:15.5px;color:#24332f;padding-inline-end:14px;overflow-wrap:break-word}
-.qaPoint .arTxt{direction:rtl;text-align:right;line-height:1.9;font-size:15px;color:#40534c;font-weight:600;border-inline-start:1.5px solid #e3eae7;padding-inline-start:14px;overflow-wrap:break-word}
+.qaHeads{direction:ltr;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;background:linear-gradient(135deg,#dcf5e8,#f2fbf5);border:1.5px solid #b7e6cd;border-radius:20px;padding:14px 16px;box-shadow:0 8px 20px #0f766e14}
+.qaChipEn{flex:1;min-width:0;color:#0b4f46;font-weight:900;font-size:17px;line-height:1.45;text-align:left;overflow-wrap:break-word}
+.qaChipAr{flex:none;white-space:nowrap;background:#0f766e;color:#fff;font-weight:900;font-size:14px;text-align:center;border-radius:999px;padding:7px 14px;box-shadow:0 6px 14px #0f766e33}
+.qaCard.done .qaHeads{background:linear-gradient(135deg,#bbf7d0,#f0fdf4);border-color:#86efac}
+.qaCard.done .qaChipAr{background:#16a34a}
+.qaPoint{direction:ltr;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:14px 0;border-top:1.5px dashed #e3eae7;align-items:start}
+.qaPoint:first-of-type{border-top:0}
+.qaPoint .enTxt{direction:ltr;text-align:left;line-height:1.65;font-size:15.5px;color:#24332f;padding-right:14px;overflow-wrap:break-word}
+.qaPoint .arTxt{direction:rtl;text-align:right;line-height:1.9;font-size:15px;color:#40534c;font-weight:600;border-left:1.5px solid #e3eae7;padding-left:14px;overflow-wrap:break-word}
 .qaFormula{background:linear-gradient(90deg,#fff3c4,#fff8db);border-radius:18px;padding:13px 16px;text-align:center;margin-top:16px}
 .qaFormula b{display:block;direction:ltr;font-size:17px;color:#7c4a03;line-height:1.55;overflow-wrap:break-word}
 .qaFormula span{color:#92600a;font-weight:800;font-size:14px;line-height:1.8}
 .qaXpNote{color:#d97706;font-weight:900;font-size:13.5px;margin:13px 2px 0;direction:ltr;text-align:left}
 .qaExample{background:#fff;border:1.5px solid #e3eae7;border-radius:28px;padding:20px;box-shadow:0 18px 38px #173b331c;margin-bottom:18px}
 .qaExChip{display:inline-block;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-weight:900;border-radius:999px;padding:5px 18px;font-size:14px;margin-bottom:14px}
-.qaExItem{padding:12px 0;border-top:1.5px dashed #e3eae7}
-.qaExItem:first-of-type{border-top:0;padding-top:0}
-.qaExItem .enTxt{direction:ltr;text-align:left;font-size:17px;font-weight:800;line-height:1.65;color:#1e2b3a;overflow-wrap:break-word}
-.qaExItem .arTxt{direction:rtl;text-align:right;color:#71807b;line-height:1.9;font-size:14.5px;margin-top:4px}
+.qaExItem{direction:ltr;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:13px 0;border-top:1.5px dashed #e3eae7;align-items:start}
+.qaExItem:first-of-type{border-top:0;padding-top:2px}
+.qaExItem .enTxt{direction:ltr;text-align:left;font-size:16px;font-weight:800;line-height:1.65;color:#1e2b3a;padding-right:14px;overflow-wrap:break-word}
+.qaExItem .arTxt{direction:rtl;text-align:right;color:#5f7269;line-height:1.9;font-size:14.5px;font-weight:600;border-left:1.5px solid #e3eae7;padding-left:14px;overflow-wrap:break-word}
 .qaActions{display:flex;gap:12px;align-items:stretch}
 .qaUnder{flex:1.5;min-height:60px;border:0;border-radius:20px;background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;font-family:inherit;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 6px 0 #084a44;padding:8px 12px}
 .qaUnder.on{background:linear-gradient(135deg,#16a34a,#22c55e);box-shadow:0 6px 0 #15803d}
@@ -313,7 +315,7 @@ mark.kw{background:linear-gradient(transparent 55%,#fde68a 55%);color:inherit;fo
 .qaUnder:active,.qaNext:active:not(:disabled){transform:translateY(3px);box-shadow:0 3px 0 #084a44}
 .qaPrev{display:block;margin:14px auto 4px;background:none;border:0;color:#71807b;font-family:inherit;font-weight:900;font-size:15px;min-height:48px;padding:10px 22px;cursor:pointer}
 .qaPrev:disabled{opacity:.35;cursor:default}
-@media(max-width:360px){.qaHero .cap b{font-size:21px}.qaPoint .enTxt{font-size:14.5px;padding-inline-end:10px}.qaPoint .arTxt{font-size:14px;padding-inline-start:10px}.qaCard,.qaExample{padding:16px}}
+@media(max-width:360px){.qaHero .cap b{font-size:21px}.qaPoint .enTxt,.qaExItem .enTxt{font-size:14.5px;padding-right:10px}.qaPoint .arTxt,.qaExItem .arTxt{font-size:14px;padding-left:10px}.qaCard,.qaExample{padding:16px}.qaHeads{padding:12px 13px;gap:9px}.qaChipEn{font-size:15.5px}.qaChipAr{font-size:13px;padding:6px 11px}}
 
 /* writing: booklet-like beautiful cards, each part separate */
 .wHero{position:relative;border-radius:28px;overflow:hidden;margin-bottom:16px;box-shadow:0 18px 38px #173b3333;min-height:238px;background:#123b35}
