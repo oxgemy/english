@@ -1,5 +1,5 @@
 /* 2nd Baccalaureate English game app — service worker */
-const VERSION = 'bac2-v12';
+const VERSION = 'bac2-v13';
 const CORE = VERSION + '-core';
 const RUNTIME = VERSION + '-runtime';
 const CORE_FILES = ['./', 'index.html', 'manifest.webmanifest',
