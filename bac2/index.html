@@ -303,6 +303,11 @@ mark.kw{background:linear-gradient(transparent 55%,#fde68a 55%);color:inherit;fo
 .qaTestBtn{width:100%;min-height:62px;margin-top:16px;border:0;border-radius:20px;background:linear-gradient(120deg,#6d28d9,#db2777 62%,#f59e0b);color:#fff;font-family:inherit;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 6px 0 #831843,0 16px 30px #db277733;padding:10px 16px;line-height:1.6}
 .qaTestBtn span{display:inline-block;background:#ffffff2b;border-radius:999px;padding:1px 12px;font-size:13.5px;margin-inline-start:6px;white-space:nowrap}
 .qaTestBtn:active{transform:translateY(3px);box-shadow:0 3px 0 #831843}
+.gtCard{background:linear-gradient(125deg,#312e81,#6d28d9 55%,#db2777);color:#fff;border-radius:24px;padding:20px 18px;margin-bottom:16px;box-shadow:0 16px 34px #6d28d933}
+.gtCard h2{margin:0 0 6px;font-size:25px;line-height:1.4}
+.gtCard p{margin:0;font-weight:800;line-height:1.8;opacity:.95}
+.gtCard .gtEn{direction:ltr;text-align:left;font-weight:900}
+.gtDone{background:#ecfdf5;border:1.5px solid #6ee7b7;color:#065f46;border-radius:18px;padding:14px 16px;font-weight:900;line-height:1.8;margin:14px 0}
 .qaPart{text-align:center;color:#5f7269;font-weight:900;margin:0 0 10px;font-size:15px}
 .qaBar{height:9px;background:#dcebe6;border-radius:99px;overflow:hidden;margin:0 2px 16px}
 .qaBar i{display:block;height:100%;background:linear-gradient(90deg,#0f766e,#14b8a6);border-radius:99px;transition:width .35s}
@@ -486,12 +491,12 @@ function stopAudio(){player.pause();clearPlaying();stopQueue();}
 function hashFor(v,t){
   if(v.name==='unit')return '#unit/'+(v.u+1);
   if(v.name==='lesson')return '#lesson/'+UNITS[v.u].lessons[v.l].id;
-  if(v.name==='section')return '#lesson/'+UNITS[v.u].lessons[v.l].id+'/'+t;
+  if(v.name==='section')return '#lesson/'+UNITS[v.u].lessons[v.l].id+'/'+(t==='grammarTest'?'grammar-test':t);
   return '#'+v.name;
 }
 function navigate(v,t,push){
   view=v;if(t)tab=t;reward=null;stopAudio();
-  if(push!==false){try{history.pushState({view:v,tab:tab},'',hashFor(v,tab));}catch(e){}}
+  if(push!==false){try{history.pushState({view:v,tab:tab,grammarPage:grammarPage},'',hashFor(v,tab));}catch(e){}}
   render();window.scrollTo(0,0);
 }
 function go(name){navigate({name:name,u:0,l:0},'vocab');}
@@ -514,10 +519,16 @@ function openSection(t){
 }
 function setTab(t){openSection(t);}
 function backToLesson(){navigate({name:'lesson',u:view.u,l:view.l},tab);}
+function openGrammarTest(){
+  const l=UNITS[view.u].lessons[view.l];
+  state.visited[l.id]=state.visited[l.id]||{};state.visited[l.id].grammar=1;save();
+  navigate({name:'section',u:view.u,l:view.l},'grammarTest');
+}
+function backToGrammar(){navigate({name:'section',u:view.u,l:view.l},'grammar');}
 function backBtn(action,label){return '<button class="back" aria-label="'+(label||'رجوع')+'" onclick="'+action+'">‹</button>';}
 window.addEventListener('popstate',e=>{
   reward=null;stopAudio();
-  if(e.state&&e.state.view){view=e.state.view;tab=e.state.tab||'vocab';render();window.scrollTo(0,0);}
+  if(e.state&&e.state.view){view=e.state.view;tab=e.state.tab||'vocab';if(typeof e.state.grammarPage==='number')grammarPage=e.state.grammarPage;render();window.scrollTo(0,0);}
   else{parseHash();render();window.scrollTo(0,0);}
 });
 function parseHash(){
@@ -527,10 +538,10 @@ function parseHash(){
   if(parts[0]==='unit'){const u=Math.min(4,Math.max(0,(parseInt(parts[1],10)||1)-1));view={name:'unit',u:u,l:0};return;}
   if(parts[0]==='lesson'){
     const last=parts[parts.length-1];
-    const hasTab=['vocab','grammar','reading','writing','quiz'].includes(last)&&parts.length>2;
+    const hasTab=['vocab','grammar','grammar-test','reading','writing','quiz'].includes(last)&&parts.length>2;
     const id=hasTab?parts.slice(1,-1).join('/'):parts.slice(1).join('/');
     const found=allLessons().find(x=>x.lesson.id===id);
-    if(found){view={name:hasTab?'section':'lesson',u:found.u,l:found.l};if(hasTab)tab=last;return;}
+    if(found){view={name:hasTab?'section':'lesson',u:found.u,l:found.l};if(hasTab)tab=(last==='grammar-test'?'grammarTest':last);return;}
   }
   view={name:'home',u:0,l:0};
 }
@@ -669,6 +680,13 @@ function lessonHtml(){
 }
 function sectionHtml(){
   const u=UNITS[view.u],l=u.lessons[view.l];
+  if(tab==='grammarTest'){
+    return '<div class="head secHead">'+backBtn('backToGrammar()','رجوع لشرح القاعدة')
+      +'<div><h1>🏆 اختبار القاعدة</h1><p>الدرس '+esc(l.id)+' · <span dir="ltr">'+esc(l.title)+'</span></p></div></div>'
+      +'<section class="panel" id="panel">'+grammarTestHtml(l)+'</section>'
+      +'<button class="ghostBtn" onclick="backToGrammar()">‹ رجوع لشرح القاعدة</button>'
+      +'<button class="ghostBtn" onclick="backToLesson()">‹ رجوع للدرس '+esc(l.id)+'</button>';
+  }
   const m=MISSIONS.find(x=>x[0]===tab)||MISSIONS[0];
   return '<div class="head secHead">'+backBtn('backToLesson()','رجوع للدرس')
     +'<div><h1>'+m[3]+' '+m[1]+'</h1><p>الدرس '+esc(l.id)+' · <span dir="ltr">'+esc(l.title)+'</span></p></div></div>'
@@ -714,22 +732,20 @@ function grammarHtml(l){
   }
   if(!e)return '<h2>🧩 '+esc(g.title)+'</h2><div class="arGloss">'+esc(g.ar)+'</div>';
   if(grammarLessonId!==l.id){grammarLessonId=l.id;grammarPage=0;}
-  const totalPages=e.sections.length+1;
-  grammarPage=Math.max(0,Math.min(grammarPage,totalPages-1));
+  grammarPage=Math.max(0,Math.min(grammarPage,e.sections.length-1));
   const doneParts=e.sections.filter((_,i)=>state.understood[l.id+':g'+i]).length;
   const titleParts=String(g.title).split('(');
   const titleEn=titleParts[0].replace(/\s*—.*$/,'').trim(),titleAr=(titleParts[1]||'').replace(')','').trim();
-  const onChallenge=grammarPage>=e.sections.length;
-  const sec=onChallenge?null:e.sections[grammarPage];
-  const shortLabel=onChallenge?'Final challenge':String(sec.titleEn).split('—')[0].trim();
+  const sec=e.sections[grammarPage];
+  const shortLabel=String(sec.titleEn).split('—')[0].trim();
   let h='<div class="qaTop"><h3 class="en">Grammar Quest</h3><span class="qaXp">'+xp()+' XP</span></div>'
     +'<div class="qaHero"><img src="'+imgSrc(l)+'" alt="" style="object-position:center '+(20+grammarPage%5*15)+'%" loading="lazy"><div class="cap"><b class="en">'+esc(titleEn)+'</b>'+(titleAr?'<span lang="ar">'+esc(titleAr)+'</span>':'')+'</div></div>'
     +'<nav class="qaDots" aria-label="التنقل بين أجزاء القاعدة">'+e.sections.map((sec2,i)=>{const dn=!!state.understood[l.id+':g'+i];return '<button type="button" class="qaDot'+(dn?' done':'')+(i===grammarPage?' cur':'')+'"'+(i===grammarPage?' aria-current="true"':'')+' aria-label="الجزء '+(i+1)+' من '+e.sections.length+': '+esc(sec2.titleEn)+(dn?' (فهمته)':'')+'" title="'+esc(sec2.titleEn)+'" onclick="grammarJump('+i+')">'+(i+1)+(dn?'<small aria-hidden="true">✓</small>':'')+'</button>';}).join('')
-    +'<button type="button" class="qaDot test'+(onChallenge?' cur':'')+'"'+(onChallenge?' aria-current="true"':'')+' aria-label="اختبار القاعدة" title="اختبار القاعدة" onclick="grammarJump('+e.sections.length+')">🏆</button></nav>'
-    +'<p class="qaDotsHint">اضغط أي رقم للتنقل بين الأجزاء · 🏆 للاختبار</p>'
-    +'<p class="qaPart en">'+(onChallenge?'Final challenge':('Part '+(grammarPage+1)+' of '+e.sections.length+' · '+esc(shortLabel.toUpperCase())))+'</p>'
-    +'<div class="qaBar"><i style="width:'+Math.round((grammarPage+1)/totalPages*100)+'%"></i></div>';
-  if(sec){
+    +'<button type="button" class="qaDot test" aria-label="اختبار القاعدة" title="اختبار القاعدة" onclick="openGrammarTest()">🏆</button></nav>'
+    +'<p class="qaDotsHint">اضغط أي رقم للتنقل بين الأجزاء · 🏆 لصفحة الاختبار</p>'
+    +'<p class="qaPart en">Part '+(grammarPage+1)+' of '+e.sections.length+' · '+esc(shortLabel.toUpperCase())+'</p>'
+    +'<div class="qaBar"><i style="width:'+Math.round((grammarPage+1)/e.sections.length*100)+'%"></i></div>';
+  {
     const i=grammarPage,understood=!!state.understood[l.id+':g'+i];
     const lines=String(sec.bodyEn||'').split('\n').map(x=>x.replace(/^•\s*/,'').trim()).filter(Boolean);
     h+='<section class="qaCard'+(understood?' done':'')+'">'
@@ -741,10 +757,11 @@ function grammarHtml(l){
       +(sec.examples||[]).map((x,ei)=>'<div class="qaExItem"><div class="qaEnTxt">'+esc(x)+'</div>'+(sec.examplesAr&&sec.examplesAr[ei]?'<div class="qaArTxt" lang="ar">'+esc(sec.examplesAr[ei])+'</div>':'')+'</div>').join('')
       +'</section>'
       +'<div class="qaActions"><button class="qaUnder'+(understood?' on':'')+'" aria-pressed="'+understood+'" onclick="toggleUnderstood(\''+l.id+'\','+i+')">'+(understood?'✅ فهمت الجزء ده':'فهمت الجزء ده')+'</button>'
-      +'<button class="qaNext" onclick="grammarGo(1)">'+(i===e.sections.length-1?'التحدي':'التالي ‹')+'</button></div>'
-      +'<button class="qaPrev en" '+(i===0?'disabled':'')+' onclick="grammarGo(-1)">Previous</button>'
-      +((e.exercises&&e.exercises.length)?'<button type="button" class="qaTestBtn" onclick="grammarJump('+e.sections.length+')">🏆 ادخل اختبار القاعدة مباشرة <span>'+e.exercises.length+' سؤال</span></button>':'');
-  }else{
+      +(i===e.sections.length-1
+        ?'<button class="qaNext" onclick="openGrammarTest()">🏆 الاختبار</button></div>'
+        :'<button class="qaNext" onclick="grammarGo(1)">التالي ‹</button></div>')
+      +'<button class="qaPrev en" '+(i===0?'disabled':'')+' onclick="grammarGo(-1)">Previous</button>';
+    if(i===e.sections.length-1){
     if(e.traps&&e.traps.length)h+='<h2 class="en">Watch out — traps!</h2>'+e.traps.slice(0,3).map(t=>'<div class="trap en"><div class="wrong">✗ '+esc(t.wrong)+'</div><div class="right">✓ '+esc(t.right)+'</div><div>'+esc(t.noteEn)+'</div></div>').join('');
     h+='<details class="coreBox"><summary>ملخص القاعدة بالعربي (للمعلم والطالب)</summary><div class="arGloss">'+esc(g.ar)+'</div></details>'
       +'<details class="coreBox en"><summary>Listen: core examples ('+g.examples.length+')</summary>'
@@ -752,19 +769,33 @@ function grammarHtml(l){
       +g.examples.map((x,i)=>'<div class="example"><div class="en">'+esc(x)+'</div>'
         +'<button class="sound" id="gs-'+i+'" aria-label="اسمع المثال '+(i+1)+'" onclick="playAudio(\''+grammarAudio(l,i)+'\',this)">▶</button></div>').join('')
       +'</details>';
-    if(e.exercises&&e.exercises.length){
-      const sc=scoreOf('grammarEx',l);
-      h+='<h2 class="en" style="margin-top:26px">🏆 Final challenge ('+e.exercises.length+' questions)</h2>'
-        +'<span class="scoreChip" id="grammarExScore">'+scoreText('grammarEx',sc)+'</span>'
-        +mcqHtml(e.exercises,'grammarEx',l.id)
-        +(sc.answered?'<button class="ghostBtn" onclick="resetAnswers(\'grammarEx\')">↻ Try again</button>':'');
     }
-    h+='<button class="qaPrev en" onclick="grammarGo(-1)">Previous</button>';
+    if(e.exercises&&e.exercises.length)h+='<button type="button" class="qaTestBtn" onclick="openGrammarTest()">🏆 ادخل اختبار القاعدة مباشرة <span>'+e.exercises.length+' سؤال</span></button>';
   }
   return h;
 }
-function grammarGo(d){grammarPage+=d;stopAudio();render();window.scrollTo(0,0);}
-function grammarJump(p){grammarPage=p;stopAudio();render();window.scrollTo(0,0);}
+function grammarTestHtml(l){
+  const g=l.grammar,e=(l.enrich&&l.enrich.grammar)||null;
+  if(NO_GRAMMAR.includes(l.id)||!e||!e.exercises||!e.exercises.length){
+    return '<section class="noGrammar"><div class="ngIcon" aria-hidden="true">🏆</div>'
+      +'<h3>الدرس ده ملهوش اختبار قاعدة</h3>'
+      +'<p>الدرس ده ملهوش قاعدة مستقلة في الكتاب، فمفيش اختبار قاعدة ليه. ارجع لشرح الدرس وكمل من هناك.</p></section>';
+  }
+  const sc=scoreOf('grammarEx',l);
+  const titleParts=String(g.title).split('(');
+  const titleEn=titleParts[0].replace(/\s*—.*$/,'').trim(),titleAr=(titleParts[1]||'').replace(')','').trim();
+  let h='<div class="gtCard"><h2>🏆 اختبار القاعدة</h2>'
+    +'<p class="gtEn">'+esc(titleEn)+'</p>'
+    +(titleAr?'<p lang="ar">'+esc(titleAr)+'</p>':'')
+    +'<p>'+e.exercises.length+' سؤال · اختر الإجابة الصحيحة، والتصحيح فوري مع الشرح</p></div>'
+    +'<span class="scoreChip" id="grammarExScore">'+scoreText('grammarEx',sc)+'</span>'
+    +mcqHtml(e.exercises,'grammarEx',l.id);
+  if(sc.answered===sc.total)h+='<div class="gtDone">🎉 خلّصت اختبار القاعدة: '+sc.score+' من '+sc.total+' · ارجع لشرح القاعدة لو عايز تراجع أي جزء.</div>';
+  if(sc.answered)h+='<button class="ghostBtn" onclick="resetAnswers(\'grammarEx\')">↻ أعد الاختبار من الأول</button>';
+  return h;
+}
+function grammarGo(d){const l=UNITS[view.u].lessons[view.l],n=(l.enrich&&l.enrich.grammar)?l.enrich.grammar.sections.length:1;grammarPage=Math.max(0,Math.min(grammarPage+d,n-1));stopAudio();render();window.scrollTo(0,0);}
+function grammarJump(p){const l=UNITS[view.u].lessons[view.l],n=(l.enrich&&l.enrich.grammar)?l.enrich.grammar.sections.length:1;grammarPage=Math.max(0,Math.min(p,n-1));stopAudio();render();window.scrollTo(0,0);}
 function toggleUnderstood(lessonId,i){
   const k=lessonId+':g'+i;
   if(state.understood[k])delete state.understood[k];
@@ -966,6 +997,7 @@ function quizHtml(l){
 function panelHtml(l){
   if(tab==='vocab')return vocabHtml(l);
   if(tab==='grammar')return grammarHtml(l);
+  if(tab==='grammarTest')return grammarTestHtml(l);
   if(tab==='reading')return readingHtml(l);
   if(tab==='writing')return writingHtml(l);
   return quizHtml(l);
@@ -1073,7 +1105,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
 }
 /* ---------- init ---------- */
 parseHash();
-try{history.replaceState({view:view,tab:tab},'',hashFor(view,tab));}catch(e){}
+try{history.replaceState({view:view,tab:tab,grammarPage:grammarPage},'',hashFor(view,tab));}catch(e){}
 render();
 </script>
 </body>
