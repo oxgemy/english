@@ -30,11 +30,12 @@ img{max-width:100%}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
 .brand{font-weight:900;font-size:18px;line-height:1.3}
 .brand small{display:block;color:#46584f;font-weight:600;font-size:12px}
-.avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:#0f766e;color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px}
+.avatar{width:48px;height:48px;flex:0 0 48px;border-radius:14px;overflow:hidden;background:#0b4f46;box-shadow:0 10px 22px #00000033;border:2px solid #ffffffcc}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
 h1{font-size:28px;line-height:1.3;margin:0 0 6px;overflow-wrap:break-word}
 .sub{color:#6b7a75;margin:0 0 20px;line-height:1.8}
 .hud{display:flex;gap:8px;margin:0 0 18px}
-.pill{flex:1;min-width:0;background:#fff;border:1px solid #e3eae7;border-radius:999px;padding:9px 6px;text-align:center;font-weight:900;font-size:14px;box-shadow:0 5px 16px #173b3312;white-space:nowrap}
+.pill{flex:1;min-width:0;background:linear-gradient(180deg,#fff,#f4fbf7);border:1.5px solid #dbe7e2;border-top:3px solid #0f766e;border-radius:12px;padding:8px 4px 7px;text-align:center;font-weight:900;font-size:14px;box-shadow:0 6px 16px #173b3314;white-space:nowrap}
 .pill span{color:#46584f;font-size:12px;display:block;font-weight:700}
 .continue{background:linear-gradient(135deg,#0b4f46,#0f766e 58%,#14919b);color:#fff;border-radius:28px;padding:20px;margin-bottom:22px;box-shadow:0 16px 32px #0f766e33;position:relative;overflow:hidden}
 .continue:after{content:'★';position:absolute;left:14px;top:2px;font-size:76px;color:#ffffff18;animation:float 3s ease-in-out infinite;pointer-events:none}
@@ -78,7 +79,7 @@ h1{font-size:28px;line-height:1.3;margin:0 0 6px;overflow-wrap:break-word}
 .head h1{font-size:22px;margin:0;line-height:1.45;padding-top:2px;overflow:visible}.unitHead h1{font-size:21px;text-wrap:balance}
 .head p{margin:2px 0 0;color:#46584f;font-size:13px;line-height:1.6}
 /* unit road map: winding road, level nodes on the road, signpost cards */
-.map{position:relative;height:940px;margin-bottom:18px;border-radius:32px;overflow:hidden;overflow:clip;box-shadow:inset 0 0 0 1.5px #cfe6da,0 18px 40px #173b3318;background:linear-gradient(180deg,#bfe9f7 0,#dff6ec 34%,#eaf8df 68%,#fff3cf 100%)}
+.map{position:relative;height:1140px;margin-bottom:18px;border-radius:32px;overflow:hidden;overflow:clip;box-shadow:inset 0 0 0 1.5px #cfe6da,0 18px 40px #173b3318;background:linear-gradient(180deg,#bfe9f7 0,#dff6ec 34%,#eaf8df 68%,#fff3cf 100%)}
 .map .hill{position:absolute;border-radius:50%;background:#a8dfb8;opacity:.55}
 .map .hill.h1{width:340px;height:340px;left:-150px;top:120px}
 .map .hill.h2{width:380px;height:380px;right:-180px;top:430px;background:#8fd3a8}
@@ -97,13 +98,14 @@ h1{font-size:28px;line-height:1.3;margin:0 0 6px;overflow-wrap:break-word}
 .mapStart{top:16px}
 .mapFinish{bottom:14px;background:linear-gradient(135deg,#f59e0b,#f97316);color:#2b1600;font-size:15px}
 .station{position:absolute;left:0;right:0;height:200px;background:none;border:0;padding:0;z-index:2;font:inherit;cursor:pointer}
-.station.row0{top:70px}.station.row1{top:270px}.station.row2{top:470px}.station.row3{top:670px}
+.station.row0{top:70px}.station.row1{top:270px}.station.row2{top:470px}.station.row3{top:670px}.station.row4{top:870px}
 .station .dot{position:absolute;top:38px;transform:translateX(-50%);z-index:3;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:19px;color:#0b4f46;background:radial-gradient(circle at 32% 28%,#fff,#e6f4ef 68%);border:6px solid #fff;box-shadow:0 8px 0 #b9d6cb,0 18px 30px #173b3338;transition:transform .18s,box-shadow .18s}
 .station.side-a .dot{left:30%}.station.side-b .dot{left:70%}
 .station .dot small{position:absolute;bottom:-11px;background:#fff;color:#0b4f46;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:900;box-shadow:0 4px 10px #173b3326;white-space:nowrap}
 .station:active .dot{transform:translateX(-50%) translateY(5px);box-shadow:0 3px 0 #b9d6cb}
 .station.current .dot{background:radial-gradient(circle at 32% 28%,#5eead4,#0f766e 72%);color:#fff;box-shadow:0 8px 0 #084a44,0 0 0 12px #99f6e466,0 20px 34px #0f766e55;animation:pulseC 1.8s infinite}
 @keyframes pulseC{50%{transform:translateX(-50%) scale(1.07)}}
+.station.testStation .dot{background:radial-gradient(circle at 32% 28%,#c4b5fd,#6d28d9 74%);border-color:#ede9fe;color:#fff;box-shadow:0 8px 0 #4c1d95,0 18px 30px #6d28d955;font-size:34px}
 .station.done .dot{background:radial-gradient(circle at 32% 28%,#fde68a,#f59e0b 74%);border-color:#fff7d6;color:#fff;box-shadow:0 8px 0 #b45309,0 18px 30px #f59e0b55;font-size:36px}
 .station .label{display:block;position:absolute;top:42px;width:45%;background:#fffffff2;border:1.5px solid #e3eae7;border-radius:20px;padding:10px 12px 9px;box-shadow:0 14px 28px #173b3322;text-align:center}
 .station.side-a .label{left:52%}.station.side-b .label{left:3%}
@@ -201,7 +203,7 @@ textarea.write:focus{outline:2px solid #0f766e;outline-offset:1px}
 .celebrateCard .second{background:#e9f1ee;color:#0b4f46}
 .confetti{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 2.6s ease-in forwards;z-index:1}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
-.stat{background:#fff;border:1px solid #e3eae7;border-radius:20px;padding:16px;text-align:center}
+.stat{background:linear-gradient(180deg,#fff,#f4fbf7);border:1.5px solid #dbe7e2;border-top:3px solid #0f766e;border-radius:12px;padding:14px 10px;text-align:center;box-shadow:0 8px 20px #173b3312}
 .stat b{font-size:24px;display:block;color:#0b4f46}
 .stat span{color:#46584f;font-size:13px;font-weight:700}
 .levelCard{background:linear-gradient(135deg,#0b4f46,#14919b);color:#fff;border-radius:26px;padding:20px;margin-bottom:18px}
@@ -210,7 +212,7 @@ textarea.write:focus{outline:2px solid #0f766e;outline-offset:1px}
 .levelCard .bar{background:#ffffff33;height:10px}
 .levelCard .bar i{background:#f5b301}
 .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 20px}
-.badge{background:#fff;border:1px solid #e3eae7;border-radius:20px;padding:14px 6px;text-align:center;font-size:12px;font-weight:800;line-height:1.6;min-height:96px}
+.badge{background:#fff;border:1.5px solid #dbe7e2;border-radius:12px;padding:14px 6px;text-align:center;font-size:12px;font-weight:800;line-height:1.6;min-height:96px}
 .badge span{font-size:28px;display:block;line-height:1.4}
 .badge.locked{opacity:.45;filter:grayscale(1)}
 .toast{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(16px);background:#17211f;color:#fff;border-radius:999px;padding:12px 22px;font-weight:800;z-index:40;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;line-height:1.6}
@@ -466,7 +468,7 @@ h1:focus,h1:focus-visible{outline:none}
 .bootBox p{color:#46584f;font-weight:800;line-height:1.9}
 .bootSpin{font-size:52px;animation:float 1.6s ease-in-out infinite}
 .topActions{display:flex;gap:9px;align-items:center;flex:none}
-.darkBtn{min-height:48px;border-radius:999px;border:1.5px solid #cfe3dc;background:#fff;color:#0b4f46;font-weight:900;padding:6px 16px}
+.darkBtn{width:48px;height:48px;min-height:48px;flex:0 0 48px;border-radius:14px;border:1.5px solid #cfe3dc;background:#fff;color:#0b4f46;font-weight:900;padding:0;display:grid;place-items:center;font-size:20px;line-height:1}
 .shareBtn{min-height:52px;border-radius:999px;border:1.5px solid #99d5c9;background:#ecf7f4;color:#0b4f46;font-weight:900;padding:6px 18px}
 .lessonTools{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 16px}
 .lessonTools .shareBtn{flex:1}
@@ -600,8 +602,8 @@ body.dark .qTag{background:#1e1b4b;color:#c7d2fe}
 .homeTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .bacBadge{background:#ffc107;color:#322300;font-weight:900;border-radius:999px;padding:7px 22px;font-size:16px;letter-spacing:.4px;box-shadow:0 10px 22px #00000033;direction:ltr}
 .homeTop .topActions{gap:8px}
-.homeTop .darkBtn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45);color:#fff;backdrop-filter:blur(6px);padding:6px 13px;font-size:13.5px}
-.homeTop .avatar{background:#ffc107;color:#322300;box-shadow:0 10px 22px #00000033}
+.homeTop .darkBtn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45);color:#fff;backdrop-filter:blur(6px)}
+.homeTop .avatar{box-shadow:0 10px 22px #00000033}
 .homeHero h1{font-size:56px;font-weight:900;line-height:1.18;margin:52px 0 0;text-shadow:0 4px 22px #00000066}
 .homeHero h1 .gold{display:block;color:#ffd54f;font-size:43px}
 .homeHero .heroSub{margin:14px 0 0;font-size:16.5px;line-height:1.85;font-weight:700;color:#eef7f2;text-shadow:0 2px 12px #00000088;max-width:330px}
@@ -617,7 +619,7 @@ body.dark .qTag{background:#1e1b4b;color:#c7d2fe}
 .continueA .cMeta{display:flex;justify-content:space-between;gap:10px;margin-top:8px;color:#5a6d66;font-size:12.5px;font-weight:800}
 .playCircle{flex:0 0 76px;width:76px;height:76px;border-radius:50%;background:#ffc107;color:#3c2800;display:grid;place-items:center;font-size:30px;box-shadow:0 14px 28px #ffc10755}
 .homeHud{margin-bottom:18px}
-.homeHud .pill{border:0;box-shadow:0 10px 24px #073d3a14;border-radius:20px;padding:11px 4px}
+.homeHud .pill{box-shadow:0 10px 24px #073d3a14;border-radius:12px;padding:10px 4px 9px}
 .worldsTitle{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:4px 2px 14px}
 .worldsTitle h2{margin:0;font-size:24px;font-weight:900;color:#0a3c37}
 .worldsTitle span{color:#5a6d66;font-size:13px;font-weight:800;white-space:nowrap}
@@ -654,7 +656,6 @@ body.dark .nav button{color:#bed7cd}body.dark .nav button.on{color:#ffc107;backg
   .homeHero{min-height:428px}.homeHero h1{font-size:47px}.homeHero h1 .gold{font-size:37px}
   .playCircle{flex-basis:64px;width:64px;height:64px;font-size:25px}
   .unitA .uImg{flex-basis:31%}.unitA .uBody{padding:14px 13px 12px}.unitA .chev{flex-basis:26px}
-  .homeTop .darkBtn{padding:6px 10px;font-size:12.5px}
 }
 </style>
 </head>
@@ -675,27 +676,44 @@ const imgSrc=l=>'img/lesson-'+String(l.id).split('/')[0]+'.webp';
 const writingImg=l=>'img/writing-unit'+String(l.id).charAt(0)+'.webp';
 const vocabAudio=(l,i)=>'audio/v/'+sid(l.id)+'-'+i+'.mp3';
 const grammarAudio=(l,i)=>'audio/g/'+sid(l.id)+'-'+i+'.mp3';
-/* ---------- progress state: sanitize + migrate (v2) ----------
+/* ---------- progress state: sanitize + migrate (v3) ----------
+   Completion (v3): a lesson is complete ONLY when its lesson challenge
+   (تحدي الدرس, 20 questions from that lesson only) is passed with >=12/20
+   (60%, the old 2-star threshold); 17-20 = 3 stars, 12-16 = 2 stars.
+   Browsing the four sections no longer completes a lesson. The unit test
+   (اختبار الوحدة, 20 questions over the whole unit) is its own road-map
+   station before the finish and is passed the same way (>=12/20).
    XP design (no farming, best-score based):
-   - Unit challenge: once per unit, max 50 XP (10 + 2/correct), stars 1-3 per unit.
+   - Lesson challenge: best PASSING score only, max 50 XP (10 + 2/correct).
+   - Unit test: best passing score only, max 50 XP per unit. A pre-v3 unit
+     record below 12 keeps its old stars/XP (never revoked) but is not
+     marked passed until a >=12 attempt.
    - Quiz XP from BEST completed score only: grammar test 1 XP/pt (max 16/lesson),
      reading 2 XP/pt (max 8), writing quiz 1 XP/pt (max 10). Replays only add the improvement.
    - Self-marked: known word 1 XP capped at 100 total; understood grammar part 2 XP capped at 80.
-   - Migration keeps each unit's best old challenge stars/XP, consolidates duplicated
-     per-lesson challenge answers to one unit entry, seeds quiz bests from completed
-     attempts, and grants a one-time legacy XP bonus (capped 200) so total XP does not crash. */
+   - Migration v2->v3: old unit-challenge answers move to the unit test,
+     old unit bests/XP/stars are preserved (passed iff score>=12), visited
+     section ticks/known/bests are kept, but NO lesson is marked complete
+     without a passed lesson challenge (there is no such evidence in v2).
+   - Migration v1->v2 (kept): consolidates duplicated per-lesson challenge
+     answers to one unit entry, seeds quiz bests, legacy XP bonus capped 200. */
+const PASS_SCORE=12;
+const starsFor=score=>score>=17?3:score>=PASS_SCORE?2:0;
+const isNativeApp=()=>location.protocol==='file:'
+  ||/\/android_asset\//.test(location.pathname||'')
+  ||/[?&]native=apk\b/.test(location.search||'');
 const allLessons=()=>UNITS.flatMap((u,ui)=>u.lessons.map((l,li)=>({u:ui,l:li,lesson:l,unit:u})));
 const plainObj=v=>(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
 const num=(v,lo,hi)=>{const n=Number(v);return isFinite(n)?Math.max(lo,Math.min(hi,Math.round(n))):lo;};
 function sanitizeState(raw){
   raw=plainObj(raw);
-  const st={v:2,done:{},challenge:{},best:{grammarEx:{},reading:{},writingEx:{}},
-    known:{},writing:{},quiz:{},reading:{},grammarEx:{},writingEx:{},visited:{},
+  const st={v:3,done:{},challenge:{},lessonChallenge:{},best:{grammarEx:{},reading:{},writingEx:{}},
+    known:{},writing:{},quiz:{},unitQuiz:{},reading:{},grammarEx:{},writingEx:{},visited:{},
     understood:{},writingChecks:{},attempts:{},legacyXpBonus:0,installLater:0,dark:false,activity:{},review:{}};
   const flagMap=(dst,src)=>{Object.keys(plainObj(src)).forEach(k=>{if(plainObj(src)[k])dst[String(k)]=1;});};
   flagMap(st.known,raw.known);flagMap(st.understood,raw.understood);flagMap(st.writingChecks,raw.writingChecks);
   Object.keys(plainObj(raw.writing)).forEach(k=>{if(typeof raw.writing[k]==='string')st.writing[k]=raw.writing[k].slice(0,20000);});
-  ['quiz','reading','grammarEx','writingEx'].forEach(store=>{
+  ['quiz','unitQuiz','reading','grammarEx','writingEx'].forEach(store=>{
     Object.keys(plainObj(raw[store])).forEach(k=>{
       const a=raw[store][k];if(!Array.isArray(a))return;
       st[store][k]=a.slice(0,40).map(v=>(Number.isInteger(v)&&v>=0&&v<=3)?v:null);
@@ -708,10 +726,12 @@ function sanitizeState(raw){
   });
   const rec=(src,maxScore)=>{const o={};Object.keys(plainObj(src)).forEach(k=>{
     const d=plainObj(src[k]);if(!Object.keys(d).length)return;
-    o[k]={stars:num(d.stars,0,3),xp:num(d.xp,0,50),score:num(d.score,0,maxScore),
-      total:num(d.total,0,40),at:num(d.at,0,Date.now()+86400000)};
+    const score=num(d.score,0,maxScore);
+    o[k]={stars:num(d.stars,0,3),xp:num(d.xp,0,50),score:score,
+      total:num(d.total,0,40),at:num(d.at,0,Date.now()+86400000),
+      passed:!!d.passed||score>=PASS_SCORE};
   });return o;};
-  st.done=rec(raw.done,20);st.challenge=rec(raw.challenge,20);
+  st.done=rec(raw.done,20);st.challenge=rec(raw.challenge,20);st.lessonChallenge=rec(raw.lessonChallenge,20);
   ['grammarEx','reading','writingEx'].forEach(store=>{
     Object.keys(plainObj(plainObj(raw.best)[store])).forEach(k=>{
       st.best[store][k]=num(raw.best[store][k],0,40);
@@ -724,7 +744,7 @@ function sanitizeState(raw){
   Object.keys(plainObj(raw.activity)).forEach(k=>{if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&raw.activity[k])st.activity[k]=1;});
   Object.keys(plainObj(raw.review)).forEach(k=>{const d=plainObj(raw.review[k]);
     if(d&&typeof d==='object')st.review[String(k)]={box:num(d.box,0,3),due:num(d.due,0,Date.now()+365*86400000)};});
-  st._wasV2=raw.v===2;
+  st._wasV2=raw.v===2;st._wasV3=raw.v===3;
   return st;
 }
 const quizLen=(store,l)=>store==='grammarEx'?(((l.enrich&&l.enrich.grammar&&l.enrich.grammar.exercises)||[]).length)
@@ -739,9 +759,22 @@ function completedScore(store,l){
 const XP_RATE={grammarEx:1,reading:2,writingEx:1};
 function bestXp(){return Object.keys(XP_RATE).reduce((s,store)=>
   s+Object.values(state.best[store]||{}).reduce((a,v)=>a+v*XP_RATE[store],0),0);}
+function migrateToV3(st){
+  /* v2 -> v3: the old per-lesson 'quiz' store actually held the UNIT
+     challenge answers keyed by unit; move them to the unit test store.
+     Lessons get no completion credit: v2 has no lesson-challenge evidence. */
+  UNITS.forEach(u=>{
+    const key='unit'+u.unit;
+    if(!st.unitQuiz[key]&&Array.isArray(st.quiz[key]))st.unitQuiz[key]=st.quiz[key];
+    delete st.quiz[key];
+  });
+  st.v=3;
+  return st;
+}
 function migrateState(st){
-  if(st._wasV2){delete st._wasV2;return st;}
-  delete st._wasV2;
+  if(st._wasV3){delete st._wasV2;delete st._wasV3;st.v=3;return st;}
+  if(st._wasV2){delete st._wasV2;delete st._wasV3;return migrateToV3(st);}
+  delete st._wasV2;delete st._wasV3;
   const oldXp=Object.values(st.done).reduce((s,d)=>s+d.xp,0)
     +Object.keys(st.known).length*2+Object.keys(st.understood).length*5;
   UNITS.forEach(u=>{
@@ -766,7 +799,7 @@ function migrateState(st){
   const newXp=Object.values(st.challenge).reduce((s,d)=>s+d.xp,0)+bestXp()
     +Math.min(100,Object.keys(st.known).length)+Math.min(80,Object.keys(st.understood).length*2);
   st.legacyXpBonus=Math.max(0,Math.min(200,oldXp-newXp));
-  return st;
+  return migrateToV3(st);
 }
 let state=sanitizeState({});
 try{const raw=localStorage.getItem(LS_KEY);if(raw)state=sanitizeState(JSON.parse(raw));}catch(e){state=sanitizeState({});}
@@ -774,14 +807,19 @@ const save=()=>{try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e)
 applyDark(); /* migrate + first save happen in boot(), after unit data loads */
 let view={name:'home',u:0,l:0},tab='vocab',reward=null,lastReward=null,hideMeanings=false,revealed={},showModel=false,grammarPage=0,grammarLessonId=null;
 const unitKeyOfLesson=l=>{const u=UNITS.find(x=>x.lessons.some(y=>y.id===l.id));return 'unit'+(u?u.unit:view.u+1);};
-const challengeOf=u=>state.challenge['unit'+u.unit]||null;
-const lessonDone=l=>!!state.done[l.id]||['vocab','grammar','reading','writing'].every(t=>state.visited[l.id]&&state.visited[l.id][t]);
+const challengeOf=u=>state.challenge['unit'+u.unit]||null; /* unit test best */
+const unitTestPassed=u=>{const c=challengeOf(u);return !!(c&&c.passed);};
+const lessonChallengeOf=l=>(state.lessonChallenge||{})[l.id]||null;
+const lessonDone=l=>{const c=lessonChallengeOf(l);return !!(c&&c.passed);};
 const unitDone=u=>u.lessons.filter(lessonDone).length;
+const unitStationsDone=u=>unitDone(u)+(unitTestPassed(u)?1:0);
 const doneCount=()=>allLessons().filter(x=>lessonDone(x.lesson)).length;
-const totalStars=()=>UNITS.reduce((s,u)=>s+((challengeOf(u)||{}).stars||0),0);
+const unitStars=u=>u.lessons.reduce((s,l)=>s+((lessonChallengeOf(l)||{}).stars||0),0)+((challengeOf(u)||{}).stars||0);
+const totalStars=()=>UNITS.reduce((s,u)=>s+unitStars(u),0);
 const knownCount=()=>Object.keys(state.known).length;
 const understoodCount=()=>Object.keys(state.understood||{}).length;
-const xp=()=>Object.values(state.challenge).reduce((s,d)=>s+d.xp,0)+bestXp()
+const xp=()=>Object.values(state.challenge).reduce((s,d)=>s+d.xp,0)
+  +Object.values(state.lessonChallenge||{}).reduce((s,d)=>s+d.xp,0)+bestXp()
   +Math.min(100,knownCount())+Math.min(80,understoodCount()*2)+(state.legacyXpBonus||0);
 const level=()=>Math.floor(xp()/200)+1;
 const starsHtml=n=>'<span class="stars" role="img" aria-label="'+n+' من 3 نجوم">'+'★'.repeat(n)+'<span class="off" aria-hidden="true">'+'★'.repeat(3-n)+'</span></span>';
@@ -792,7 +830,8 @@ function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearT
 
 /* ---------- v2.6: dark mode, activity/streak, spaced review, share ---------- */
 function applyDark(){document.body.classList.toggle('dark',!!state.dark);}
-function darkBtnHtml(){return '<button class="darkBtn" data-fkey="darkBtn" aria-pressed="'+!!state.dark+'" onclick="toggleDark()">'+(state.dark?'☀️ وضع نهاري':'🌙 وضع ليلي')+'</button>';}
+function darkBtnHtml(){const label=state.dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي';
+  return '<button class="darkBtn" data-fkey="darkBtn" aria-pressed="'+!!state.dark+'" aria-label="'+label+'" title="'+label+'" onclick="toggleDark()">'+(state.dark?'☀️':'🌙')+'</button>';}
 function toggleDark(){state.dark=!state.dark;applyDark();save();rerenderInPlace('darkBtn');}
 const dayKey=(d)=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 function recordActivity(){state.activity=state.activity||{};state.activity[dayKey()]=1;}
@@ -858,11 +897,12 @@ function shareProgress(){
 }
 function shareResult(){
   if(!reward)return;
-  shareText('نتيجة تحدي الوحدة','🎯 نتيجتي في تحدي عالم '+reward.unit+': '+reward.score+' من '+reward.total+' · '+'★'.repeat(reward.stars)+' في تطبيق إنجليزي 2 بكالوريا 💪');
+  const what=reward.kind==='unit'?'اختبار وحدة عالم '+reward.unit:'تحدي درس '+reward.lessonId;
+  shareText('نتيجة '+what,'🎯 نتيجتي في '+what+': '+reward.score+' من '+reward.total+' · '+'★'.repeat(reward.stars)+' في تطبيق إنجليزي 2 بكالوريا 💪');
 }
 /* ---------- v2.6: quiz pagination / review-mistakes / timer / partial finish ---------- */
 let quizPage={},reviewOnly={},quizCtx={},timerState={},partialDialog=null;
-const PAGINATED={quiz:1,grammarEx:1};
+const PAGINATED={quiz:1,unitQuiz:1,grammarEx:1};
 function ensureQuizCtx(store,lessonId){
   const key=attemptKey(store,lessonId);
   if(quizCtx[store]!==key){quizCtx[store]=key;quizPage[store]=0;reviewOnly[store]=false;stopTimer(store);}
@@ -908,7 +948,7 @@ function toggleTimer(store,total){
   rerenderInPlace('timerBtn-'+store);
   toast('⏱ المؤقّت شغال: دقيقة لكل سؤال');
 }
-function qsForStore(store,l){return store==='quiz'?challengeQs(l):quizQs(store,l);}
+function qsForStore(store,l){return store==='quiz'?lessonChallengeQs(l):store==='unitQuiz'?unitChallengeQs(l):quizQs(store,l);}
 function jumpToQuestion(store,qi){
   const l=UNITS[view.u].lessons[view.l],qs=qsForStore(store,l);
   const disp=displayQs(qs,store,l.id),item=disp.find(x=>x.qi===qi);
@@ -929,17 +969,20 @@ function partialHtml(){
   return '<div class="celebrate" role="dialog" aria-modal="true" aria-label="ملخص قبل الإنهاء">'
     +'<div class="celebrateCard partialCard"><h2>لسه فيه أسئلة فاضية 📝</h2>'
     +'<p>جاوبت '+s.answered+' من '+s.total+' · الصح لحد دلوقتي '+s.score+' · فاضل '+unanswered.length+' سؤال.</p>'
-    +'<p>دوس رقم أي سؤال فاضي عشان تروحه، أو خلّص دلوقتي وهنحسب أفضل نتيجة ليك بس (مش هتقل عن اللي عندك).</p>'
+    +(store==='grammarEx'
+      ?'<p>دوس رقم أي سؤال فاضي عشان تروحه، أو خلّص دلوقتي وهنحسب أفضل نتيجة ليك بس (مش هتقل عن اللي عندك).</p>'
+      :'<p>دوس رقم أي سؤال فاضي عشان تروحه. لازم تجاوب الـ20 سؤال كلهم عشان النتيجة والنجوم يتحسبوا، والنجاح من '+PASS_SCORE+' من 20. إجاباتك محفوظة لو خرجت ورجعت.</p>')
     +'<div class="jumpRow" aria-label="الأسئلة غير المجابة">'+unanswered.map(x=>'<button aria-label="روح للسؤال '+(x.di+1)+'" onclick="jumpToQuestion(\''+store+'\','+x.qi+')">'+(x.di+1)+'</button>').join('')+'</div>'
     +'<button class="primary" data-fkey="partialContinue" onclick="closePartial()">كمّل إجابة ✏️</button>'
-    +'<button class="second" onclick="finishAnyway()">خلّص على كده واحسب نتيجتي 🏁</button>'
+    +(store==='grammarEx'?'<button class="second" onclick="finishAnyway()">خلّص على كده واحسب نتيجتي 🏁</button>':'')
     +'</div></div>';
 }
 function finishAnyway(){
   const store=partialDialog&&partialDialog.store;partialDialog=null;
-  if(store==='quiz')doFinishStation();
-  else{recordGrammarBest();stopTimer('grammarEx');rerenderInPlace('reviewBtn-grammarEx');
-    toast('اتحسبت أفضل نتيجة ليك في اختبار القاعدة 🏁');}
+  if(store==='quiz'||store==='unitQuiz'){rerenderInPlace(store==='quiz'?'finishBtn':'unitFinishBtn');
+    toast('لازم تجاوب الـ20 سؤال كلهم عشان النتيجة تتحسب 📝');return;}
+  recordGrammarBest();stopTimer('grammarEx');rerenderInPlace('reviewBtn-grammarEx');
+  toast('اتحسبت أفضل نتيجة ليك في اختبار القاعدة 🏁');
 }
 function recordGrammarBest(){
   const l=UNITS[view.u].lessons[view.l],s=scoreOf('grammarEx',l);
@@ -950,11 +993,12 @@ function recordGrammarBest(){
   return gain;
 }
 function rewardReviewMistakes(){
-  reviewOnly.quiz=true;quizPage.quiz=0;
+  const store=reward&&reward.kind==='unit'?'unitQuiz':'quiz';
+  reviewOnly[store]=true;quizPage[store]=0;
   if(histDepth>0)history.back();else{reward=null;rerenderInPlace();}
 }
 /* ---------- v2.6: offline unit download (Cache Storage) ---------- */
-const OFFLINE_CACHE='bac2-v19-runtime';
+const OFFLINE_CACHE='bac2-v21-runtime';
 let offlineStatus={},manifestCache=null;
 const fmtBytes=b=>!b?'':b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
 function manifestEntry(manifest,unit){
@@ -974,8 +1018,8 @@ async function loadManifest(){
   manifestCache=await r.json();return manifestCache;
 }
 function offlineBoxHtml(unit){
-  if(location.protocol==='file:')
-    return '<section class="offlineBox"><h2>📦 المحتوى موجود داخل التطبيق</h2><p>إنت فاتح من التطبيق (APK)، فكل محتوى الوحدة دي موجود على جهازك أصلًا وبيشتغل بدون نت ✅</p></section>';
+  if(isNativeApp())return ''; /* APK: all content is bundled, no download card */
+  if(!/^https?:$/.test(location.protocol))return '';
   const st=offlineStatus[unit]||{state:'checking',pct:0,msg:'بنراجع حالة التحميل…'};
   const done=st.state==='done';
   return '<section class="offlineBox"><h2>⬇️ الوحدة بدون نت</h2>'
@@ -995,7 +1039,7 @@ function updateOfflineDom(unit){
       :'⬇️ نزّل الوحدة دي للاستخدام بدون نت'+(st.bytes?' ('+fmtBytes(st.bytes)+')':'');}
 }
 async function ensureOfflineCheck(unit){
-  if(location.protocol==='file:'||offlineStatus[unit])return;
+  if(isNativeApp()||offlineStatus[unit])return;
   offlineStatus[unit]={state:'checking',pct:0,msg:'بنراجع حالة التحميل…'};
   try{
     if(!('caches' in window))throw new Error('no caches');
@@ -1014,7 +1058,7 @@ async function ensureOfflineCheck(unit){
   updateOfflineDom(unit);
 }
 async function downloadUnit(unit){
-  if(location.protocol==='file:'){toast('المحتوى موجود أصلًا داخل التطبيق 📦');return;}
+  if(isNativeApp()){toast('المحتوى موجود أصلًا داخل التطبيق 📦');return;}
   offlineStatus[unit]={state:'downloading',pct:0,msg:'بنجهز التحميل…'};updateOfflineDom(unit);
   try{
     if(!('caches' in window))throw new Error('no caches');
@@ -1113,6 +1157,7 @@ let scrollByKey={};
 try{scrollByKey=JSON.parse(sessionStorage.getItem('bac2-scroll')||'{}')||{};searchQuery=sessionStorage.getItem('bac2-search')||'';}catch(e){}
 function hashFor(v,t,gp){
   if(v.name==='unit')return '#unit/'+(v.u+1);
+  if(v.name==='unitTest')return '#unit/'+(v.u+1)+'/test';
   if(v.name==='lesson')return UNITS[v.u]?'#lesson/'+UNITS[v.u].lessons[v.l].id:'#home';
   if(v.name==='section'){
     if(!UNITS[v.u])return '#home';
@@ -1151,6 +1196,7 @@ function go(name){
   navigate({name:name,u:0,l:0},'vocab',(top.includes(view.name)&&top.includes(name))?'replace':'push');
 }
 function openUnit(i){navigate({name:'unit',u:i,l:0},'vocab','push');}
+function openUnitTest(i){navigate({name:'unitTest',u:i,l:0},'vocab','push');}
 function markVisited(u,l,t){
   const id=UNITS[u].lessons[l].id;
   state.visited[id]=state.visited[id]||{};state.visited[id][t]=1;save();
@@ -1200,7 +1246,8 @@ function parseHash(){
   const parts=h.split('/').filter(Boolean);
   if(parts[parts.length-1]==='reward')parts.pop();
   if(parts[0]==='units'||parts[0]==='progress'){view={name:parts[0],u:0,l:0};return;}
-  if(parts[0]==='unit'){const u=Math.min(UNITS.length-1,Math.max(0,(parseInt(parts[1],10)||1)-1));view={name:'unit',u:u,l:0};return;}
+  if(parts[0]==='unit'){const u=Math.min(UNITS.length-1,Math.max(0,(parseInt(parts[1],10)||1)-1));
+    view={name:parts[2]==='test'?'unitTest':'unit',u:u,l:0};return;}
   if(parts[0]==='lesson'){
     let rest=parts.slice(1),foundTab=null,gp=0;
     const last=rest[rest.length-1],prev=rest[rest.length-2];
@@ -1229,17 +1276,17 @@ function hudHtml(){
     +'<div class="pill">'+streakText()+'<span>سلسلة أيام</span></div></div>';
 }
 function unitCard(u,i){
-  const d=unitDone(u),p=Math.round(d/u.lessons.length*100);
-  const ch=challengeOf(u);
+  const total=u.lessons.length+1,d=unitStationsDone(u),p=Math.round(d/total*100);
   return '<button class="unitA" onclick="openUnit('+i+')" aria-label="افتح الوحدة '+u.unit+' '+esc(u.title)+'">'
     +'<span class="uImg"><img src="'+imgSrc(u.lessons[0])+'" alt="" loading="lazy"><span class="uNum">'+u.unit+'</span></span>'
     +'<span class="uBody"><h3>الوحدة '+u.unit+'</h3>'
     +'<span class="uEn" lang="en" dir="ltr">'+esc(u.title)+'</span>'
     +'<span class="bar"><i style="width:'+p+'%;background:'+COLORS[i]+'"></i></span>'
-    +'<span class="unitMeta">'+starsHtml(ch?ch.stars:0)+'<span class="pct">'+p+'% · '+d+'/'+u.lessons.length+' محطات</span></span>'
+    +'<span class="unitMeta"><span class="pct">⭐ '+unitStars(u)+'/15</span><span class="pct">'+p+'% · '+d+'/'+total+' محطات</span></span>'
     +'</span><span class="chev" aria-hidden="true">‹</span></button>';
 }
 function installCardHtml(){
+  if(isNativeApp())return '';
   const standalone=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
   if(standalone)return '';
   if(state.installLater&&Date.now()-state.installLater<30*24*3600*1000)return '';
@@ -1262,28 +1309,28 @@ function homeHtml(){
       +'<span class="cBody"><h2>كمّل رحلتك</h2>'
       +'<p class="cNext">الدرس '+esc(next.lesson.id)+' · عالم '+next.unit.unit+' · <span class="en" lang="en">'+esc(next.lesson.title)+'</span></p>'
       +'<span class="bar"><i style="width:'+pct+'%"></i></span>'
-      +'<span class="cMeta"><span>'+done+' من '+total+' محطة</span><span>تحدي الوحدة حتى +50 XP ⭐</span></span></span>'
+      +'<span class="cMeta"><span>'+done+' من '+total+' درس ناجح</span><span>تحدي الدرس 20 سؤال · النجاح من '+PASS_SCORE+' ⭐</span></span></span>'
       +'<span class="playCircle" aria-hidden="true">▶</span></button>';
   }else{
     nextHtml='<button class="continueA" onclick="go(\'progress\')" aria-label="شوف إنجازك">'
       +'<span class="cBody"><h2>خلّصت كل المحطات 🏆</h2>'
-      +'<p class="cNext">برافو عليك، كملت المنهج كله 🎉</p>'
+      +'<p class="cNext">برافو عليك، نجحت في تحديات الدروس كلها 🎉</p>'
       +'<span class="bar"><i style="width:100%"></i></span>'
       +'<span class="cMeta"><span>'+total+' من '+total+' محطة</span><span>شوف إنجازك</span></span></span>'
       +'<span class="playCircle" aria-hidden="true">🏆</span></button>';
   }
   return '<section class="homeHero"><img src="img/lesson-3.1.webp" alt="">'
     +'<div class="homeHeroIn"><div class="homeTop"><span class="bacBadge">2 BAC</span>'
-    +'<div class="topActions">'+darkBtnHtml()+'<div class="avatar" aria-hidden="true">M</div></div></div>'
+    +'<div class="topActions">'+darkBtnHtml()+'<div class="avatar" aria-hidden="true"><img src="icons/icon-192.png" alt=""></div></div></div>'
     +'<h1>إنجليزي<span class="gold">تانية بكالوريا</span></h1>'
     +'<p class="heroSub">رحلة من خمسة عوالم… كل محطة تقربك من الامتحان</p>'
-    +'<p class="heroBrand">Mr. Mohamed Gamal · v2.9</p></div></section>'
+    +'<p class="heroBrand">Mr. Mohamed Gamal · v3.0</p></div></section>'
     +nextHtml
     +'<div class="homeHud">'+hudHtml()+'</div>'
     +dueReviewHtml()+installCardHtml()
     +'<input class="search" id="searchBox" type="search" value="'+esc(searchQuery)+'" placeholder="🔎 ابحث عن كلمة أو درس أو قاعدة…" aria-label="ابحث عن كلمة أو درس أو قاعدة" oninput="searchWords(this.value)">'
     +'<div id="results">'+searchResultsHtml(searchQuery)+'</div>'
-    +'<div class="worldsTitle"><h2>عوالم المنهج</h2><span>'+done+' من '+total+' محطة · كل الدروس مفتوحة</span></div>'
+    +'<div class="worldsTitle"><h2>عوالم المنهج</h2><span>'+done+' من '+total+' درس ناجح · كل الدروس مفتوحة</span></div>'
     +'<div class="unitsGrid">'+UNITS.map(unitCard).join('')+'</div>';
 }
 const normSearch=t=>String(t||'').toLowerCase()
@@ -1347,35 +1394,45 @@ function unitsHtml(){
 }
 /* ---------- unit path ---------- */
 function unitHtml(){
-  const u=UNITS[view.u],ch=challengeOf(u);
+  const u=UNITS[view.u],ch=challengeOf(u),testPassed=unitTestPassed(u);
   const current=u.lessons.findIndex(l=>!lessonDone(l));
   const stations=u.lessons.map((l,i)=>{
-    const d=lessonDone(l),isCurrent=i===current;
+    const d=lessonDone(l),isCurrent=i===current,lc=lessonChallengeOf(l);
     const cls=d?'done':isCurrent?'current':'open';
     const dot=d?'★':esc(l.id);
     const parts=['vocab','grammar','reading','writing'].filter(t=>state.visited[l.id]&&state.visited[l.id][t]).length;
-    return '<button class="station row'+i+' '+(i%2?'side-b':'side-a')+' '+cls+'" onclick="openLesson('+view.u+','+i+')" aria-label="مستوى '+esc(l.id)+' '+esc(l.title)+(d?' مكتمل':' مفتوح للإطلاع')+'">'
+    return '<button class="station row'+i+' '+(i%2?'side-b':'side-a')+' '+cls+'" onclick="openLesson('+view.u+','+i+')" aria-label="مستوى '+esc(l.id)+' '+esc(l.title)+(d?' ناجح في تحدي الدرس':' مفتوح للإطلاع')+'">'
       +(isCurrent?'<span class="playTag">العب هنا ▶</span>':'')
       +'<span class="dot">'+dot+'<small>Level '+(i+1)+'</small></span>'
       +'<span class="label"><h3 lang="en" dir="ltr">'+esc(l.title)+'</h3>'
       +'<p>درس '+esc(l.id)+' · '+l.vocab.length+' كلمة · أقسام '+parts+'/4</p>'
-      +(d?'<p>✓ خلّصت أقسام الدرس</p>':'')+'</span></button>';
+      +(d?'<p>✓ نجحت في تحدي الدرس '+lc.score+'/20 · '+starsHtml(lc.stars)+'</p>'
+         :'<p>🎯 تحدي الدرس: النجاح من '+PASS_SCORE+'/20</p>')+'</span></button>';
   }).join('');
-  const road='M50 46 C50 96 30 104 30 150 C30 220 70 280 70 350 C70 420 30 480 30 550 C30 620 70 680 70 750 C70 806 50 838 50 884';
+  const testCurrent=current===-1&&!testPassed;
+  const testStation='<button class="station row4 side-a testStation '+(testPassed?'done':testCurrent?'current':'open')+'" onclick="openUnitTest('+view.u+')" aria-label="اختبار الوحدة '+u.unit+(testPassed?' ناجح':' مفتوح للإطلاع')+'">'
+    +(testCurrent?'<span class="playTag">العب هنا ▶</span>':'')
+    +'<span class="dot">'+(testPassed?'★':'🏆')+'<small>Unit Test</small></span>'
+    +'<span class="label"><h3>اختبار الوحدة</h3>'
+    +'<p>20 سؤال على الوحدة كلها · النجاح من '+PASS_SCORE+'/20</p>'
+    +(testPassed?'<p>✓ نجحت في اختبار الوحدة '+ch.score+'/20 · '+starsHtml(ch.stars)+'</p>'
+      :ch?'<p>أفضل نتيجة '+ch.score+'/20 · لسه محتاج '+PASS_SCORE+' عشان تنجح</p>'
+      :'<p>محطة أخيرة قبل خط النهاية 🏁</p>')+'</span></button>';
+  const road='M50 46 C50 96 30 104 30 150 C30 220 70 280 70 350 C70 420 30 480 30 550 C30 620 70 680 70 750 C70 820 30 880 30 950 C30 1006 50 1038 50 1084';
   return '<div class="head unitHead">'+backBtn("backToUnits()")
     +'<div><h1 class="en" lang="en">'+esc(u.title)+'</h1>'
-    +'<p>عالم '+u.unit+' · '+unitDone(u)+' من '+u.lessons.length+' دروس · تحدي الوحدة '+(ch?starsHtml(ch.stars)+' '+ch.score+'/'+ch.total:'لسه ما اتلعبش')+'</p></div></div>'
+    +'<p>عالم '+u.unit+' · '+unitDone(u)+' من '+u.lessons.length+' دروس ناجحة · اختبار الوحدة '+(testPassed?'✓ ناجح '+starsHtml(ch.stars)+' '+ch.score+'/'+ch.total:ch?'أفضل نتيجة '+ch.score+'/'+ch.total+' ولسه ما نجحتش':'لسه ما اتلعبش')+'</p></div></div>'
     +offlineBoxHtml(u.unit)
     +'<div class="map" role="group" aria-label="خريطة مستويات الوحدة">'
     +'<span class="hill h1"></span><span class="hill h2"></span><span class="hill h3"></span>'
     +'<span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>'
-    +'<span class="tree" style="left:12px;top:330px" aria-hidden="true">🌳</span><span class="tree" style="right:14px;top:540px" aria-hidden="true">🌲</span><span class="tree" style="left:16px;top:760px" aria-hidden="true">🌴</span>'
-    +'<svg class="road" viewBox="0 0 100 940" preserveAspectRatio="none" aria-hidden="true">'
+    +'<span class="tree" style="left:12px;top:330px" aria-hidden="true">🌳</span><span class="tree" style="right:14px;top:540px" aria-hidden="true">🌲</span><span class="tree" style="left:16px;top:760px" aria-hidden="true">🌴</span><span class="tree" style="right:14px;top:980px" aria-hidden="true">🌳</span>'
+    +'<svg class="road" viewBox="0 0 100 1140" preserveAspectRatio="none" aria-hidden="true">'
     +'<path class="edge" d="'+road+'"/><path class="asphalt" d="'+road+'"/><path class="lane" d="'+road+'"/></svg>'
     +'<span class="mapStart">🏁 ابدأ الرحلة</span>'
-    +stations
+    +stations+testStation
     +'<span class="mapFinish">🏆 خط النهاية</span></div>'
-    +'<p class="hint">كل المستويات مفتوحة للإطلاع 👀 الدرس بيكمل لما تفتح أقسامه الأربعة، وتحدي الوحدة مكافأته مرة واحدة للوحدة كلها ⭐</p>';
+    +'<p class="hint">كل المستويات مفتوحة للإطلاع 👀 الدرس بيكمل لما تنجح في تحدي الدرس ('+PASS_SCORE+' من 20 على الأقل)، وآخر محطة قبل خط النهاية هي اختبار الوحدة ⭐</p>';
 }
 /* ---------- lesson ---------- */
 const MISSIONS=[
@@ -1383,17 +1440,17 @@ const MISSIONS=[
   ['grammar','القاعدة','شرح وأمثلة','🧩','#4f46e5','#eef2ff'],
   ['reading','القراءة','نص وأسئلة','📖','#2563eb','#eff6ff'],
   ['writing','الكتابة','شرح ونموذج و10 أسئلة','✍️','#db2777','#fdf2f8'],
-  ['quiz','تحدي الوحدة','20 سؤال على الوحدة كلها · المكافأة','🎯','#f59e0b','#fff7e0']
+  ['quiz','تحدي الدرس','20 سؤال على الدرس ده بس · النجاح من 12','🎯','#f59e0b','#fff7e0']
 ];
 function missionDone(l,key){
-  if(key==='quiz')return !!challengeOf(unitOf(l));
+  if(key==='quiz')return lessonDone(l);
   return !!(state.visited[l.id]&&state.visited[l.id][key]);
 }
 const NO_WRITING=/no separate writing/i;
 function lessonHtml(){
-  const u=UNITS[view.u],l=u.lessons[view.l],d=challengeOf(u);
+  const u=UNITS[view.u],l=u.lessons[view.l],d=lessonChallengeOf(l);
   const menus=MISSIONS.map((m,idx)=>{
-    const sub=m[0]==='vocab'?l.vocab.length+' كلمة بالنطق وجملة مثال':m[0]==='quiz'?'20 سؤال على الوحدة كلها · المكافأة مرة للوحدة':m[0]==='reading'?l.reading.questions.length+' أسئلة على النص':m[0]==='grammar'&&NO_GRAMMAR.includes(l.id)?'الدرس ده ملهوش قاعدة':m[0]==='writing'&&NO_WRITING.test(l.writing.title)?'ملهوش قسم كتابة مستقل · تطبيق ومراجعة':m[2];
+    const sub=m[0]==='vocab'?l.vocab.length+' كلمة بالنطق وجملة مثال':m[0]==='quiz'?'20 سؤال على الدرس ده بس · النجاح من '+PASS_SCORE+' · حتى +50 XP':m[0]==='reading'?l.reading.questions.length+' أسئلة على النص':m[0]==='grammar'&&NO_GRAMMAR.includes(l.id)?'الدرس ده ملهوش قاعدة':m[0]==='writing'&&NO_WRITING.test(l.writing.title)?'ملهوش قسم كتابة مستقل · تطبيق ومراجعة':m[2];
     return '<button class="'+(idx===4?'wide':'')+'" style="--mc:'+m[4]+';--mb:'+m[5]+'" onclick="openSection(\''+m[0]+'\')" aria-label="افتح صفحة '+m[1]+'">'
       +(missionDone(l,m[0])?'<span class="tick">✓</span>':'')
       +'<span class="ic" aria-hidden="true">'+m[3]+'</span><b>'+m[1]+'</b><span class="sub2">'+sub+'</span>'
@@ -1403,8 +1460,9 @@ function lessonHtml(){
     +'<div><h1>الدرس '+esc(l.id)+'</h1><p>'+(l.section?'<span dir="ltr">'+esc(l.section)+'</span> · ':'')+'عالم '+u.unit+'</p></div></div>'
     +'<img class="hero" src="'+imgSrc(l)+'" alt="">'
     +'<h2 class="lessonTitle" lang="en">'+esc(l.title)+'</h2>'
-    +'<p class="meta">'+l.vocab.length+' كلمة · تحدي الوحدة 20 سؤال · حتى +50 XP و3 نجوم مرة واحدة للوحدة'
-    +(d?' · تحدي الوحدة '+starsHtml(d.stars):'')+(lessonDone(l)?' · ✓ أقسام الدرس كاملة':'')+'</p>'
+    +'<p class="meta">'+l.vocab.length+' كلمة · تحدي الدرس 20 سؤال على الدرس ده بس · النجاح من '+PASS_SCORE+'/20 · حتى +50 XP و3 نجوم'
+    +(lessonDone(l)?' · ✓ نجحت في تحدي الدرس '+d.score+'/20 '+starsHtml(d.stars)
+      :d?' · أفضل نتيجة في تحدي الدرس '+d.score+'/20 ولسه ما نجحتش':'')+'</p>'
     +'<div class="missionBar" aria-hidden="true">'+MISSIONS.map(m=>'<i class="'+(missionDone(l,m[0])?'on':'')+'"></i>').join('')+'</div>'
     +'<div class="lessonTools"><button class="shareBtn" onclick="shareLesson()">📤 شارك الدرس</button></div>'
     +'<div class="menu">'+menus+'</div>'
@@ -1561,7 +1619,7 @@ function toggleUnderstood(lessonId,i){
 function seedOf(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 function rngOf(seed){let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function shuffled(arr,rng){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-const attemptKey=(store,lessonId)=>store+':'+(store==='quiz'?unitKeyOfLesson({id:lessonId}):lessonId);
+const attemptKey=(store,lessonId)=>store+':'+(store==='unitQuiz'?unitKeyOfLesson({id:lessonId}):lessonId);
 function displayQs(qs,store,lessonId){
   const attempt=state.attempts[attemptKey(store,lessonId)]||0;
   const rng=rngOf(seedOf(store+'|'+lessonId+'|'+attempt));
@@ -1636,10 +1694,29 @@ function mcqHtml(qs,store,lessonId,opts){
   return controls+'<div class="qGrid">'+(cards||'<p class="countLine">مفيش أخطاء تراجعها، برافو 🎉</p>')+'</div>'+pager;
 }
 const unitOf=l=>UNITS.find(u=>u.lessons.some(x=>x.id===l.id))||UNITS[view.u];
-const challengeQs=l=>{const u=unitOf(l);return (u&&u.unitChallenge&&u.unitChallenge.length)?u.unitChallenge:l.quiz;};
-const answersFor=(store,l)=>state[store][store==='quiz'?unitKeyOfLesson(l):l.id]||[];
+const unitChallengeQs=l=>{const u=unitOf(l);return (u&&u.unitChallenge&&u.unitChallenge.length)?u.unitChallenge:[];};
+function lessonChallengeQs(l){
+  if(l.lessonChallenge&&l.lessonChallenge.length===20)return l.lessonChallenge;
+  /* Fallback for stale cached data without lessonChallenge: compose 20 from
+     this lesson's own pools (same split as build.py), de-duplicated. */
+  const noG=NO_GRAMMAR.includes(l.id);
+  const raw=[['vocab',l.quiz||[],noG?7:5],['reading',(l.reading&&l.reading.questions)||[],4],
+    ['writing',l.writingQuiz||[],noG?9:5]];
+  if(!noG)raw.push(['grammar',((l.enrich&&l.enrich.grammar&&l.enrich.grammar.exercises)||[]),6]);
+  const seen=new Set(),out=[];
+  raw.forEach(([tag,pool,n])=>{
+    const ded=pool.filter(q=>!seen.has(String(q.q).trim().toLowerCase()));
+    pool.forEach(q=>seen.add(String(q.q).trim().toLowerCase()));
+    for(let i=0;i<n&&ded.length;i++){
+      const q=ded[Math.floor((i+0.5)*ded.length/n)];
+      if(q&&!out.includes(q))out.push(Object.assign({},q,{tag:tag,lesson:l.id}));
+    }
+  });
+  return out.slice(0,20);
+}
+const answersFor=(store,l)=>state[store][store==='unitQuiz'?unitKeyOfLesson(l):l.id]||[];
 function scoreOf(store,l){
-  const qs=store==='quiz'?challengeQs(l):quizQs(store,l);
+  const qs=qsForStore(store,l);
   const answers=answersFor(store,l);
   let answered=0,score=0;
   qs.forEach((q,i)=>{if(answers[i]!==undefined&&answers[i]!==null){answered++;if(answers[i]===q.answer)score++;}});
@@ -1648,21 +1725,22 @@ function scoreOf(store,l){
 function answerQ(store,qi,oi,btn){
   const l=UNITS[view.u].lessons[view.l];
   const qs=qsForStore(store,l);
-  const key=store==='quiz'?unitKeyOfLesson(l):l.id;
+  const key=store==='unitQuiz'?unitKeyOfLesson(l):l.id;
   state[store][key]=state[store][key]||[];
   if(state[store][key][qi]!==undefined&&state[store][key][qi]!==null)return;
   state[store][key][qi]=oi;
   recordActivity();
   const s=scoreOf(store,l);
   let xpGain=0;
-  if(store!=='quiz'&&s.answered===s.total){
+  if(store!=='quiz'&&store!=='unitQuiz'&&s.answered===s.total){
     const prevBest=state.best[store][l.id]||0;
     if(s.score>prevBest){state.best[store][l.id]=s.score;xpGain=(s.score-prevBest)*XP_RATE[store];}
   }
   save();
   if(xpGain)toast('أفضل نتيجة جديدة! +'+xpGain+' XP ⚡');
   if(PAGINATED[store]||s.answered===s.total){
-    rerenderInPlace(store==='quiz'&&s.answered===s.total?'finishBtn':store+'-why-'+qi);return;
+    rerenderInPlace(s.answered===s.total&&(store==='quiz'||store==='unitQuiz')
+      ?(store==='quiz'?'finishBtn':'unitFinishBtn'):store+'-why-'+qi);return;
   }
   const box=document.getElementById(store+'-q-'+qi);
   if(box){
@@ -1682,11 +1760,11 @@ function answerQ(store,qi,oi,btn){
   if(next)next.focus({preventScroll:false});
 }
 function scoreText(store,s){
-  return (store==='quiz'?'🎯 نتيجتك: ':store==='grammarEx'?'🧩 Grammar practice: ':store==='writingEx'?'✍️ نتيجتك في أسئلة الكتابة: ':'📖 نتيجتك: ')+s.score+' من '+s.total+' · جاوبت '+s.answered+' من '+s.total;
+  return (store==='quiz'?'🎯 نتيجتك في تحدي الدرس: ':store==='unitQuiz'?'🏆 نتيجتك في اختبار الوحدة: ':store==='grammarEx'?'🧩 Grammar practice: ':store==='writingEx'?'✍️ نتيجتك في أسئلة الكتابة: ':'📖 نتيجتك: ')+s.score+' من '+s.total+' · جاوبت '+s.answered+' من '+s.total;
 }
 function resetAnswers(store){
   const l=UNITS[view.u].lessons[view.l];
-  delete state[store][store==='quiz'?unitKeyOfLesson(l):l.id];
+  delete state[store][store==='unitQuiz'?unitKeyOfLesson(l):l.id];
   const ak=attemptKey(store,l.id);
   state.attempts[ak]=(state.attempts[ak]||0)+1; /* new shuffle next attempt */
   stopTimer(store);quizPage[store]=0;reviewOnly[store]=false;partialDialog=null;
@@ -1885,17 +1963,48 @@ function saveWriting(el){
   clearTimeout(writeTimer);
   writeTimer=setTimeout(()=>{save();const s2=document.getElementById('writeSaved');if(s2)s2.textContent='محفوظة ✓';},400);
 }
+function challengeBreakdown(qs){
+  const c={vocab:0,grammar:0,reading:0,writing:0};
+  qs.forEach(q=>{if(c[q.tag]!==undefined)c[q.tag]++;});
+  const parts=[];
+  if(c.vocab)parts.push(c.vocab+' كلمات');
+  if(c.grammar)parts.push(c.grammar+' قواعد');
+  if(c.reading)parts.push(c.reading+' قراءة');
+  if(c.writing)parts.push(c.writing+' كتابة');
+  return parts.join(' · ');
+}
 function quizHtml(l){
-  const u=unitOf(l),s=scoreOf('quiz',l),d=challengeOf(u),allAnswered=s.answered===s.total;
-  return '<h2>🎯 تحدي الوحدة</h2>'
-    +'<p class="countLine">'+s.total+' سؤال على الوحدة كلها: كلمات وقواعد وقراءة وكتابة · 5 أسئلة في كل صفحة. 17–20 صح = ⭐⭐⭐ · 12–16 = ⭐⭐ · المكافأة (حتى +50 XP و3 نجوم) بتتحسب مرة واحدة للوحدة، وإعادة التحدي بتحسّن نتيجتك بس.</p>'
+  const qs=lessonChallengeQs(l),s=scoreOf('quiz',l),d=lessonChallengeOf(l),allAnswered=s.answered===s.total;
+  const noG=NO_GRAMMAR.includes(l.id);
+  return '<h2>🎯 تحدي الدرس</h2>'
+    +'<p class="countLine">'+s.total+' سؤال على الدرس ده بس ('+challengeBreakdown(qs)+') · 5 أسئلة في كل صفحة.'
+    +(noG?' الدرس ده ملهوش قاعدة في الكتاب، فالأسئلة من كلماته وقراءته وكتابته بس.':'')
+    +' النجاح من '+PASS_SCORE+' من 20 · 17–20 صح = ⭐⭐⭐ · 12–16 = ⭐⭐ · النجوم وXP (حتى +50) من أفضل نتيجة ناجحة بس، وإعادة التحدي بتحسّن نتيجتك من غير ما تكرر المكافأة.</p>'
     +'<span class="scoreChip" aria-live="polite" id="quizScore">'+scoreText('quiz',s)+'</span>'
-    +mcqHtml(challengeQs(l),'quiz',l.id,{pageSize:5})
+    +mcqHtml(qs,'quiz',l.id,{pageSize:5})
     +'<button class="doneBtn" id="finishBtn" data-fkey="finishBtn" onclick="finishStation()">'
-    +(d?'🏁 حدّث نتيجة تحدي الوحدة':'🏁 خلّص تحدي الوحدة واجمع المكافأة')+'</button>'
-    +'<p class="hint" id="finishHint">'+(allAnswered?'جاهز! دوس الزر واجمع نجوم الوحدة ⭐':'تقدر تخلّص في أي وقت وهنحسب أفضل نتيجة ليك بس، أو كمّل الأسئلة ('+s.answered+' من '+s.total+')')+'</p>'
+    +(d&&d.passed?'🏁 حدّث نتيجة تحدي الدرس':'🏁 خلّص تحدي الدرس واجمع المكافأة')+'</button>'
+    +'<p class="hint" id="finishHint">'+(allAnswered?'جاهز! دوس الزر وشوف نتيجتك ⭐':'لازم تجاوب الـ20 سؤال كلهم عشان النتيجة تتحسب ('+s.answered+' من '+s.total+')، وإجاباتك محفوظة لو خرجت ورجعت')+'</p>'
     +(s.answered?'<button class="ghostBtn" data-fkey="resetBtn" onclick="resetAnswers(\'quiz\')">↻ أعد التحدي من الأول</button>':'')
-    +(d?'<p class="hint">أفضل نتيجة ليك في تحدي الوحدة دي: '+d.score+' من '+d.total+' · '+starsHtml(d.stars)+' · +'+d.xp+' XP</p>':'');
+    +(d?'<p class="hint">أفضل نتيجة ليك في تحدي الدرس ده: '+d.score+' من '+d.total+(d.passed?' · '+starsHtml(d.stars)+' · +'+d.xp+' XP · ✓ الدرس كامل':' · لسه محتاج '+PASS_SCORE+' عشان الدرس يكمل')+'</p>':'');
+}
+function unitTestHtml(){
+  const u=UNITS[view.u],l=u.lessons[0],qs=unitChallengeQs(l),s=scoreOf('unitQuiz',l),d=challengeOf(u);
+  const allAnswered=s.answered===s.total,passed=unitTestPassed(u);
+  return '<div class="head secHead">'+backBtn('backToUnit()','رجوع لخريطة العالم')
+    +'<div><h1>🏆 اختبار الوحدة</h1><p>عالم '+u.unit+' · <span dir="ltr">'+esc(u.title)+'</span></p></div></div>'
+    +'<section class="panel" id="panel"><h2>🏆 اختبار الوحدة '+u.unit+'</h2>'
+    +'<p class="countLine">'+s.total+' سؤال على الوحدة كلها ('+challengeBreakdown(qs)+') · 5 أسئلة في كل صفحة.'
+    +' النجاح من '+PASS_SCORE+' من 20 · 17–20 صح = ⭐⭐⭐ · 12–16 = ⭐⭐ · النجوم وXP (حتى +50) من أفضل نتيجة ناجحة بس، وإعادة الاختبار بتحسّن نتيجتك من غير ما تكرر المكافأة.</p>'
+    +'<span class="scoreChip" aria-live="polite" id="unitQuizScore">'+scoreText('unitQuiz',s)+'</span>'
+    +mcqHtml(qs,'unitQuiz',l.id,{pageSize:5})
+    +'<button class="doneBtn" id="unitFinishBtn" data-fkey="unitFinishBtn" onclick="finishUnitTest()">'
+    +(passed?'🏁 حدّث نتيجة اختبار الوحدة':'🏁 خلّص اختبار الوحدة واجمع المكافأة')+'</button>'
+    +'<p class="hint" id="unitFinishHint">'+(allAnswered?'جاهز! دوس الزر وشوف نتيجتك ⭐':'لازم تجاوب الـ20 سؤال كلهم عشان النتيجة تتحسب ('+s.answered+' من '+s.total+')، وإجاباتك محفوظة لو خرجت ورجعت')+'</p>'
+    +(s.answered?'<button class="ghostBtn" data-fkey="resetBtn" onclick="resetAnswers(\'unitQuiz\')">↻ أعد اختبار الوحدة من الأول</button>':'')
+    +(d?'<p class="hint">أفضل نتيجة ليك في اختبار الوحدة دي: '+d.score+' من '+d.total+(passed?' · '+starsHtml(d.stars)+' · +'+d.xp+' XP · ✓ محطة اختبار الوحدة كاملة':' · لسه محتاج '+PASS_SCORE+' عشان تنجح')+'</p>':'')
+    +'</section>'
+    +'<button class="ghostBtn" onclick="backToUnit()">‹ رجوع لخريطة العالم '+u.unit+'</button>';
 }
 function panelHtml(l){
   if(tab==='vocab')return vocabHtml(l);
@@ -1908,26 +2017,35 @@ function panelHtml(l){
 function finishStation(){
   const l=UNITS[view.u].lessons[view.l],s=scoreOf('quiz',l);
   if(s.answered<s.total){partialDialog={store:'quiz'};rerenderInPlace('partialContinue');return;}
-  doFinishStation();
+  doFinishChallenge('quiz');
 }
-function doFinishStation(){
-  stopTimer('quiz');partialDialog=null;
-  const u=UNITS[view.u],l=u.lessons[view.l],s=scoreOf('quiz',l);
-  const stars=s.score>=17?3:s.score>=12?2:1;
-  const gain=10+s.score*2;
-  const key='unit'+u.unit,prev=state.challenge[key];
-  const isNew=!prev,improved=!!prev&&(gain>prev.xp||stars>prev.stars);
-  if(isNew||improved){
-    state.challenge[key]={stars:Math.max(stars,prev?prev.stars:0),xp:Math.max(gain,prev?prev.xp:0),
-      score:Math.max(s.score,prev?prev.score:0),total:s.total,at:Date.now()};
+function finishUnitTest(){
+  const l=UNITS[view.u].lessons[0],s=scoreOf('unitQuiz',l);
+  if(s.answered<s.total){partialDialog={store:'unitQuiz'};rerenderInPlace('partialContinue');return;}
+  doFinishChallenge('unitQuiz');
+}
+function doFinishChallenge(store){
+  stopTimer(store);partialDialog=null;
+  const u=UNITS[view.u],isUnit=store==='unitQuiz';
+  const l=isUnit?u.lessons[0]:u.lessons[view.l],s=scoreOf(store,l);
+  const passed=s.score>=PASS_SCORE,stars=starsFor(s.score);
+  const gain=passed?10+s.score*2:0;
+  const bag=isUnit?state.challenge:(state.lessonChallenge=state.lessonChallenge||{});
+  const key=isUnit?'unit'+u.unit:l.id,prev=bag[key];
+  const prevXp=prev?prev.xp:0,prevStars=prev?prev.stars:0,prevScore=prev?prev.score:0;
+  const newXp=Math.max(gain,prevXp),newStars=Math.max(stars,prevStars);
+  const improved=newXp>prevXp||newStars>prevStars||s.score>prevScore||(passed&&!(prev&&prev.passed));
+  if(!prev||improved){
+    bag[key]={stars:newStars,xp:newXp,score:Math.max(s.score,prevScore),total:s.total,
+      at:Date.now(),passed:passed||!!(prev&&prev.passed)};
   }
   recordActivity();
-  markVisited(view.u,view.l,'quiz');save();
-  const nextInUnit=view.l+1<u.lessons.length?{u:view.u,l:view.l+1}:null;
-  reward=lastReward={stars:stars,score:s.score,total:s.total,answered:s.answered,
-    partial:s.answered<s.total,
-    xpDelta:isNew?gain:improved?Math.max(0,gain-prev.xp):0,
-    isNew:isNew,improved:improved,next:nextInUnit,lessonId:l.id,unit:u.unit};
+  if(!isUnit&&passed)markVisited(view.u,view.l,'quiz');
+  save();
+  const nextInUnit=!isUnit&&view.l+1<u.lessons.length?{u:view.u,l:view.l+1}:null;
+  reward=lastReward={kind:isUnit?'unit':'lesson',stars:stars,score:s.score,total:s.total,
+    answered:s.answered,passed:passed,xpDelta:Math.max(0,newXp-prevXp),
+    isNew:!prev,improved:improved,next:nextInUnit,lessonId:l.id,unit:u.unit};
   rememberScroll();histDepth++;
   try{history.pushState(entryState({scroll:0,reward:true}),'',hashFor(view,tab)+'/reward');}catch(e){}
   render({focusKey:'rewardPrimary'});window.scrollTo(0,0);
@@ -1936,31 +2054,46 @@ function rewardStay(){ /* close reward via history so back/forward stay consiste
   if(histDepth>0)history.back();
   else{reward=null;rerenderInPlace();}
 }
+function rewardRetry(){
+  const store=reward&&reward.kind==='unit'?'unitQuiz':'quiz';
+  reward=null;lastReward=null;
+  if(histDepth>0){histDepth--;try{history.replaceState(entryState({scroll:0,reward:false}),'',hashFor(view,tab));}catch(e){}}
+  resetAnswers(store);
+}
 function rewardGoLesson(u,l){reward=null;navigate({name:'lesson',u:u,l:l},'vocab','replace');}
 function rewardGoUnit(){const u=view.u;reward=null;navigate({name:'unit',u:u,l:0},'vocab','replace');}
 function rewardGoHome(){reward=null;navigate({name:'home',u:0,l:0},'vocab','replace');}
 function rewardHtml(){
   if(!reward)return '';
-  const r=reward;
-  const confetti=Array.from({length:26},(_,i)=>{
+  const r=reward,isUnit=r.kind==='unit';
+  const confetti=r.passed?Array.from({length:26},(_,i)=>{
     const colors=['#f5b301','#0f766e','#2563eb','#ea580c','#9333ea'];
     return '<span class="confetti" style="left:'+(i*4+2)+'%;background:'+colors[i%5]+';animation-delay:'+(i%7)*0.12+'s" aria-hidden="true"></span>';
-  }).join('');
-  const title=r.isNew?'أحسنت! خلّصت تحدي الوحدة 🎉':r.improved?'نتيجة أحسن في تحدي الوحدة! برافو 👏':'خلّصت تحدي الوحدة 💪';
+  }).join(''):'';
+  const what=isUnit?'اختبار الوحدة':'تحدي الدرس';
+  const title=!r.passed?'قربت! لسه محتاج '+(PASS_SCORE-r.score)+' إجابة صح كمان 💪'
+    :r.isNew?'أحسنت! نجحت في '+what+' 🎉'
+    :r.improved?'نتيجة أحسن في '+what+'! برافو 👏':'نجحت في '+what+' 💪';
   const xpLine=r.xpDelta>0?'<p class="xpGain">+'+r.xpDelta+' XP ⚡</p>'
-    :'<p>مكافأة الوحدة اتاخدت قبل كده وأفضل نتيجتك محفوظة، حسّن نتيجتك عشان تزود النجوم ⭐</p>';
-  const nextBtn=r.next
-    ?'<button class="primary" id="rewardPrimary" data-fkey="rewardPrimary" onclick="rewardGoLesson('+r.next.u+','+r.next.l+')">الدرس التالي ▶</button>'
-    :'<button class="primary" id="rewardPrimary" data-fkey="rewardPrimary" onclick="rewardGoUnit()">رجوع لخريطة العالم 🗺️</button>';
-  return '<div class="celebrate" role="dialog" aria-modal="true" aria-label="مكافأة تحدي الوحدة">'+confetti
+    :r.passed?'<p>أفضل نتيجتك ومكافأتك محفوظة، حسّن نتيجتك عشان تزود النجوم ⭐</p>'
+    :'<p>النجاح من '+PASS_SCORE+' من '+r.total+'، راجع أخطائك وحاول تاني. الدرس بيكمل لما تنجح في التحدي.</p>';
+  const nextBtn=isUnit
+    ?'<button class="primary" id="rewardPrimary" data-fkey="rewardPrimary" onclick="rewardGoUnit()">رجوع لخريطة العالم 🗺️</button>'
+    :r.next
+      ?'<button class="primary" id="rewardPrimary" data-fkey="rewardPrimary" onclick="rewardGoLesson('+r.next.u+','+r.next.l+')">الدرس التالي ▶</button>'
+      :'<button class="primary" id="rewardPrimary" data-fkey="rewardPrimary" onclick="rewardGoUnit()">رجوع لخريطة العالم 🗺️</button>';
+  const store=isUnit?'unitQuiz':'quiz';
+  const ctxLesson=UNITS[view.u].lessons[isUnit?0:view.l];
+  return '<div class="celebrate" role="dialog" aria-modal="true" aria-label="نتيجة '+what+'">'+confetti
     +'<div class="celebrateCard"><div class="big" role="img" aria-label="'+r.stars+' من 3 نجوم">'
     +[1,2,3].map(i=>'<span class="'+(i<=r.stars?'':'off')+'" aria-hidden="true">★</span>').join('')+'</div>'
     +'<h2>'+title+'</h2>'
-    +'<p>نتيجتك في تحدي عالم '+r.unit+': '+r.score+' من '+r.total+(r.partial?' · جاوبت '+(r.answered||0)+' من '+r.total+' وخلّصت بدري، وتقدر تعيد التحدي وتحسّنها':'')+'</p>'+xpLine
+    +'<p>نتيجتك في '+(isUnit?'اختبار عالم '+r.unit:'تحدي درس '+r.lessonId)+': '+r.score+' من '+r.total+(r.passed?' · ✓ ناجح':' · النجاح من '+PASS_SCORE)+'</p>'+xpLine
     +nextBtn
-    +(wrongCount('quiz',challengeQs(UNITS[view.u].lessons[view.l]),r.lessonId)?'<button class="second" onclick="rewardReviewMistakes()">🔍 راجع أخطائي</button>':'')
+    +(wrongCount(store,qsForStore(store,ctxLesson),ctxLesson.id)?'<button class="second" onclick="rewardReviewMistakes()">🔍 راجع أخطائي</button>':'')
+    +'<button class="second" onclick="rewardRetry()">↻ حاول تاني بترتيب مختلف</button>'
     +'<button class="second" onclick="shareResult()">📤 شارك نتيجتك</button>'
-    +'<button class="second" onclick="rewardStay()">كمّل في نفس الدرس</button>'
+    +'<button class="second" onclick="rewardStay()">'+(isUnit?'كمّل في اختبار الوحدة':'كمّل في نفس الدرس')+'</button>'
     +'<button class="second" onclick="rewardGoHome()">الرئيسية 🏠</button>'
     +'</div></div>';
 }
@@ -1969,13 +2102,14 @@ function progressHtml(){
   const total=allLessons().length,done=doneCount(),known=knownCount();
   const totalVocab=allLessons().reduce((s,x)=>s+x.lesson.vocab.length,0);
   const intoLevel=xp()%200;
-  const challengesDone=UNITS.filter(u=>challengeOf(u)).length;
-  const perfect=UNITS.filter(u=>{const c=challengeOf(u);return c&&c.score===c.total;}).length;
-  const fullUnits=UNITS.filter(u=>unitDone(u)===u.lessons.length).length;
+  const challengesDone=UNITS.filter(u=>unitTestPassed(u)).length;
+  const perfect=UNITS.some(u=>{const c=challengeOf(u);return c&&c.score===c.total;})
+    ||allLessons().some(x=>{const c=lessonChallengeOf(x.lesson);return c&&c.score===c.total;});
+  const fullUnits=UNITS.filter(u=>unitDone(u)===u.lessons.length&&unitTestPassed(u)).length;
   const badges=[
-    ['🚀','أول درس كامل',done>=1],['🔥','5 دروس',done>=5],['💪','10 دروس',done>=10],
+    ['🚀','أول درس ناجح',done>=1],['🔥','5 دروس ناجحة',done>=5],['💪','10 دروس ناجحة',done>=10],
     ['🏆','كل الدروس',done>=total],['📚','50 كلمة',known>=50],['🧠','200 كلمة',known>=200],
-    ['🎯','تحدي كامل',perfect>=1],['⭐','12 نجمة',totalStars()>=12],['👑','عالم كامل',fullUnits>=1]
+    ['🎯','تحدي كامل 20/20',perfect],['⭐','12 نجمة',totalStars()>=12],['👑','عالم كامل',fullUnits>=1]
   ];
   return '<div class="head">'+backBtn("backToHome()")+'<div><h1>تقدمي 📈</h1><p>نجومك ومستواك وشاراتك · '+streakText()+' متتالية.</p></div></div>'
     +hudHtml()
@@ -1984,12 +2118,12 @@ function progressHtml(){
     +'<p>فاضلك '+(200-intoLevel)+' نقطة XP وتوصل للمستوى '+(level()+1)+'</p>'
     +'<span class="bar"><i style="width:'+Math.round(intoLevel/200*100)+'%"></i></span></section>'
     +'<div class="stats">'
-    +'<div class="stat"><b>'+done+'/'+total+'</b><span>درس كامل الأقسام</span></div>'
-    +'<div class="stat"><b>'+totalStars()+'/15</b><span>نجمة تحدي وحدة ⭐</span></div>'
+    +'<div class="stat"><b>'+done+'/'+total+'</b><span>درس ناجح في تحديه</span></div>'
+    +'<div class="stat"><b>'+totalStars()+'/75</b><span>نجمة تحديات واختبارات ⭐</span></div>'
     +'<div class="stat"><b>'+known+'</b><span>كلمة عارفها من '+totalVocab+'</span></div>'
     +'<div class="stat"><b>'+xp()+'</b><span>نقطة XP ⚡</span></div></div>'
-    +'<p class="countLine">تحديات وحدات مخلّصة: '+challengesDone+' من '+UNITS.length
-    +' · XP من أفضل نتائج الاختبارات ومن علامات «عارفها/فهمت» بحد أقصى، ومكافأة تحدي الوحدة مرة واحدة لكل وحدة.'
+    +'<p class="countLine">اختبارات وحدات ناجحة: '+challengesDone+' من '+UNITS.length
+    +' · الدرس بيكمل بالنجاح في تحدي الدرس ('+PASS_SCORE+'/20)، وXP النجوم من أفضل نتيجة ناجحة بس من غير تكرار، غير XP أفضل نتائج الاختبارات وعلامات «عارفها/فهمت» بحد أقصى.'
     +(state.legacyXpBonus?' · شاملة '+state.legacyXpBonus+' XP مكافأة نقل من النظام القديم.':'')+'</p>'
     +'<div class="sectionTitle"><h2>شاراتي 🏅</h2><span>'+badges.filter(b=>b[2]).length+' من '+badges.length+'</span></div>'
     +'<div class="badges">'+badges.map(b=>'<div class="badge'+(b[2]?'':' locked')+'"><span aria-hidden="true">'+b[0]+'</span>'+b[1]+'</div>').join('')+'</div>'
@@ -2003,7 +2137,7 @@ function progressHtml(){
     +'<input type="file" id="importFile" accept="application/json,.json" hidden onchange="importProgress(this)"></section>';
 }
 function exportProgress(){
-  const payload={app:'bac2-english',version:2,exportedAt:new Date().toISOString(),state:state};
+  const payload={app:'bac2-english',version:3,exportedAt:new Date().toISOString(),state:state};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
@@ -2028,7 +2162,7 @@ function importProgress(input){
 function resetProgress(){
   if(!confirm('متأكد؟ تصفير التقدم هيمسح النجوم وXP والكلمات والكتابة المحفوظة على الجهاز ده، ومش هينفع يرجع إلا من نسخة احتياطية.'))return;
   const keepInstall=state.installLater,keepDark=state.dark;
-  state=sanitizeState({});delete state._wasV2;state.installLater=keepInstall;state.dark=keepDark;applyDark();
+  state=sanitizeState({});delete state._wasV2;delete state._wasV3;state.installLater=keepInstall;state.dark=keepDark;applyDark();
   reward=null;lastReward=null;save();rerenderInPlace();
   toast('اتصفّر التقدم، بداية جديدة 💪');
 }
@@ -2036,7 +2170,7 @@ function resetProgress(){
 function renderNav(){
   const items=[['home','⌂','الرئيسية'],['units','▦','الوحدات'],['progress','◔','تقدمي']];
   navEl.innerHTML=items.map(x=>{
-    const on=view.name===x[0]||(x[0]==='units'&&(view.name==='unit'||view.name==='lesson'||view.name==='section'));
+    const on=view.name===x[0]||(x[0]==='units'&&(view.name==='unit'||view.name==='unitTest'||view.name==='lesson'||view.name==='section'));
     return '<button class="'+(on?'on':'')+'" aria-current="'+(on?'page':'false')+'" onclick="go(\''+x[0]+'\')"><i aria-hidden="true">'+x[1]+'</i>'+x[2]+'</button>';
   }).join('');
 }
@@ -2053,6 +2187,7 @@ function render(opts){
     :view.name==='units'?unitsHtml()
     :view.name==='progress'?progressHtml()
     :view.name==='unit'?unitHtml()
+    :view.name==='unitTest'?unitTestHtml()
     :view.name==='section'?sectionHtml()
     :lessonHtml();
   app.innerHTML=body+rewardHtml()+partialHtml();

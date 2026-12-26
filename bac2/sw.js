@@ -1,7 +1,7 @@
 /* 2nd Baccalaureate English game app - service worker (shell precache, runtime cache-first) */
-const VERSION = 'bac2-v20';
+const VERSION = 'bac2-v21';
 const CORE = VERSION + '-core';
-const RUNTIME = VERSION + '-runtime'; /* bac2-v20-runtime: also filled by per-unit offline download */
+const RUNTIME = VERSION + '-runtime'; /* bac2-v21-runtime: also filled by per-unit offline download */
 const PRECACHE = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "fonts/Cairo-400.woff2", "fonts/Cairo-600.woff2", "fonts/Cairo-700.woff2", "fonts/Cairo-900.woff2"];
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
@@ -16,8 +16,8 @@ self.addEventListener('install', e => {
   })());
 });
 self.addEventListener('activate', e => {
-  // Delete every old cache; keep only this version's (bac2-v20*), so a
-  // downloaded unit in bac2-v20-runtime survives activation.
+  // Delete every old cache; keep only this version's (bac2-v21*), so a
+  // downloaded unit in bac2-v21-runtime survives activation.
   e.waitUntil(caches.keys()
     .then(keys => Promise.all(keys.filter(k => !k.startsWith(VERSION)).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
