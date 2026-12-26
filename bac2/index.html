@@ -998,6 +998,42 @@ body.dark .arenaMode{color:#fff}
   .toast{bottom:24px}
 }
 @media(max-width:360px){.homeHero h1{font-size:32px}.homeHero h1 .gold{font-size:22px}.arenaModes{grid-template-columns:1fr}.rateBtn{width:44px;height:44px}}
+
+/* ===== v3.6 Mohamed notes ===== */
+/* word card: two small rating cards under the word, green/red */
+.word{flex-wrap:wrap}
+.rateRow{display:flex;gap:8px;width:100%;margin-top:4px}
+.rateCard{flex:1;min-height:44px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);color:var(--secondary);font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .15s}
+.rateCard:active{transform:scale(.97)}
+.rateCard.know.sel{background:#0E7C6B;border-color:#0B4F46;color:#fff;box-shadow:var(--shadow-soft)}
+.rateCard.dont.sel{background:#C0392B;border-color:#96281B;color:#fff;box-shadow:var(--shadow-soft)}
+body.dark .rateCard{background:#10201A;border-color:#2A463B;color:#B7CDC4}
+body.dark .rateCard.know.sel{background:#0E7C6B;color:#fff}
+body.dark .rateCard.dont.sel{background:#C0392B;color:#fff}
+.word.rated-happy{border-color:#9FD8C6}
+.word.rated-hard{border-color:#EBC4B8}
+/* beautiful known / not-known stat cards */
+.knowStats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.knowCard{border-radius:16px;padding:14px 16px;color:#fff;box-shadow:var(--shadow-lift);position:relative;overflow:hidden}
+.knowCard::after{content:"";position:absolute;inset:auto -30px -46px auto;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.14)}
+.knowCard.know{background:linear-gradient(135deg,#0B4F46,#0E7C6B)}
+.knowCard.dont{background:linear-gradient(135deg,#96281B,#C0392B)}
+.knowCard b{display:block;font-size:32px;font-weight:800;line-height:1.15}
+.knowCard span{font-size:14px;font-weight:800;color:#E7F3EF}
+.knowCard.dont span{color:#FDECEA}
+.knowCard small{display:block;font-size:13px;font-weight:700;color:rgba(255,255,255,.85);margin-top:2px}
+/* grammar explanation cards: NO images */
+.qaPoint,.qaExItem{background:var(--surface)}
+body.dark .qaPoint,body.dark .qaExItem{background:#10201A}
+.qaHeads,.qaCard.done .qaHeads{background:linear-gradient(120deg,#06302A,#0B4F46)}
+/* reading image bigger, takes its space */
+.readHero img{height:280px}
+@media(max-width:480px){.readHero img{height:240px}}
+/* arena mode cards: distinct generated art per mode, lighter scrim so art shows */
+.arenaMode{min-height:210px;background:linear-gradient(180deg,rgba(6,48,42,.82),rgba(6,48,42,.38) 46%,rgba(6,48,42,.88)),var(--amImg,none) center/cover}
+.arenaMode.mode-match{background:linear-gradient(180deg,rgba(6,48,42,.82),rgba(6,48,42,.36) 46%,rgba(6,48,42,.88)),var(--amImg,none) center/cover}
+.arenaMode.mode-sentence{background:linear-gradient(180deg,rgba(11,43,39,.82),rgba(11,43,39,.36) 46%,rgba(11,43,39,.88)),var(--amImg,none) center/cover}
+.arenaMode.mode-hard{background:linear-gradient(180deg,rgba(59,36,4,.8),rgba(59,36,4,.34) 46%,rgba(59,36,4,.88)),var(--amImg,none) center/cover}
 </style>
 </head>
 <body>
@@ -1431,7 +1467,7 @@ function rewardReviewMistakes(){
   if(histDepth>0)history.back();else{reward=null;rerenderInPlace();}
 }
 /* ---------- v2.6: offline unit download (Cache Storage) ---------- */
-const OFFLINE_CACHE='bac2-v26-runtime';
+const OFFLINE_CACHE='bac2-v27-runtime';
 let offlineStatus={},manifestCache=null;
 const fmtBytes=b=>!b?'':b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
 function manifestEntry(manifest,unit){
@@ -1766,7 +1802,7 @@ function homeHtml(){
     +'<div class="topActions">'+soundBtnHtml()+darkBtnHtml()+'<div class="avatar" aria-hidden="true"><img src="icons/icon-192.png" alt=""></div></div></div>'
     +'<h1 dir="ltr">2Bac<span class="gold">إنجليزي تانية بكالوريا</span></h1>'
     +'<p class="heroSub">رحلة من خمسة عوالم… كل محطة تقربك من الامتحان</p>'
-    +'<p class="heroBrand">Mr. Mohamed Gamal · v3.5</p></div></section>'
+    +'<p class="heroBrand">Mr. Mohamed Gamal · v3.6</p></div></section>'
     +nextHtml
     +'<div class="homeHud">'+hudHtml()+'</div>'
     +dueReviewHtml()+installCardHtml()
@@ -1941,27 +1977,29 @@ function vocabHtml(l){
   const knownHere=l.vocab.filter((v,i)=>state.known[l.id+':'+i]).length;
   const rows=l.vocab.map((v,i)=>{
     const k=l.id+':'+i,known=!!state.known[k];
-    const rating=(state.ratings&&state.ratings[k])||(known?'happy':null);
+    const rawRating=(state.ratings&&state.ratings[k])||(known?'happy':null);
+    const rating=rawRating==='happy'?'happy':(rawRating?'hard':null); /* v3.6: two states only, حافظها / مش حافظها (old medium counts as مش حافظها) */
     const hidden=hideMeanings&&!revealed[i];
-    const rateBtn=(r,face,label)=>'<button type="button" class="rateBtn'+(rating===r?' sel sel-'+r:'')+'" data-fkey="rate-'+i+'-'+r+'" aria-pressed="'+(rating===r)+'" aria-label="'+label+': '+esc(v.w)+'" title="'+label+'" onclick="rateWord(\''+k+'\',\''+r+'\')">'+face+'</button>';
+    const rateCard=(r,cls,label)=>'<button type="button" class="rateCard '+cls+(rating===r?' sel':'')+'" data-fkey="rate-'+i+'-'+r+'" aria-pressed="'+(rating===r)+'" aria-label="'+label+': '+esc(v.w)+'" onclick="rateWord(\''+k+'\',\''+r+'\')">'+label+'</button>';
     return '<div class="word'+(known?' knownRow':'')+(rating?' rated-'+rating:'')+'" id="word-'+i+'">'
       +'<button class="sound" id="vs-'+i+'" data-src="'+vocabAudio(l,i)+'" data-fkey="vs-'+i+'" aria-label="اسمع نطق '+esc(v.w)+'" aria-pressed="false" onclick="playAudio(\''+vocabAudio(l,i)+'\',this)">▶</button>'
       +'<div class="wordBody" '+(hideMeanings?'tabindex="0" role="button" data-fkey="reveal-'+i+'" aria-pressed="'+!!revealed[i]+'" aria-label="'+(hidden?'اظهر معنى ':'اخفي معنى ')+esc(v.w)+'" onclick="revealMeaning('+i+')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();revealMeaning('+i+');}"':'')+'>'
       +'<b lang="en" dir="ltr">'+esc(v.w)+'</b><span class="meaning'+(hidden?' hiddenMean':'')+'"'+(hidden?' aria-hidden="true"':'')+'>'+esc(v.ar)+'</span>'
       +((l.vocabExamples&&l.vocabExamples[i])?'<div class="wordEx" lang="en">'+esc(l.vocabExamples[i]).replace(/\[\[([^\]]+)\]\]/g,'<mark class="exHl">$1</mark>')+'</div>':'')
       +'</div>'
-      +'<div class="rateCol" role="group" aria-label="قيّم معرفتك بكلمة '+esc(v.w)+'">'
-      +rateBtn('happy','😊','عارفها كويس')
-      +rateBtn('medium','🤔','عارفها نص نص، لسه بتعلمها')
-      +rateBtn('hard','😞','كلمة صعبة عليّا')
+      +'<div class="rateRow" role="group" aria-label="قيّم معرفتك بكلمة '+esc(v.w)+'">'
+      +rateCard('happy','know','حافظها')
+      +rateCard('hard','dont','مش حافظها')
       +'</div></div>';
   }).join('');
   const playLabel=playQueue?'⏸ وقّف التشغيل':'▶ شغّل الكل';
   return '<h2>الكلمات</h2>'+arenaEntryHtml(l)
     +'<div class="toolbar"><button class="tool" id="playAllBtn" data-label="▶ شغّل الكل" data-fkey="playAll" onclick="playAll(\'vocab\')">'+playLabel+'</button>'
-    +'<button class="tool'+(hideMeanings?' on':'')+'" data-fkey="hideMean" aria-pressed="'+hideMeanings+'" onclick="toggleHideMeanings()">'+(hideMeanings?'👀 اظهر المعاني':'🙈 اخفي المعاني')+'</button></div>'
-    +'<p class="countLine">عارف '+knownHere+' من '+l.vocab.length+' كلمة · قيّم كل كلمة: 😊 عارفها · 🤔 نص نص · 😞 صعبة</p>'
-    +'<details class="moreInfo"><summary>تفاصيل التقييم وXP</summary><p>😊 بتعلّم الكلمة عارفها (+1 XP لحد 100) وترفع إتقانها. 🤔 يعني لسه بتتعلمها. 😞 بتبعتها لقائمة كلماتي الصعبة عشان تراجعها في الساحة.'+(hideMeanings?' دوس على أي كلمة (أو Enter) عشان تشوف معناها.':'')+'</p></details>'
+    +'<button class="tool'+(hideMeanings?' on':'')+'" data-fkey="hideMean" aria-pressed="'+hideMeanings+'" onclick="toggleHideMeanings()">'+(hideMeanings?'اظهر المعاني':'اخفي المعاني')+'</button></div>'
+    +'<div class="knowStats" role="group" aria-label="حافظ '+knownHere+' من '+l.vocab.length+' كلمة، ومش حافظ '+(l.vocab.length-knownHere)+'">'
+    +'<div class="knowCard know"><b>'+knownHere+'</b><span>عارف</span><small>كلمة حافظها من '+l.vocab.length+'</small></div>'
+    +'<div class="knowCard dont"><b>'+(l.vocab.length-knownHere)+'</b><span>مش عارف</span><small>كلمة لسه مش حافظها</small></div></div>'
+    +'<details class="moreInfo"><summary>تفاصيل التقييم وXP</summary><p>«حافظها» بتعلّم الكلمة عارفها (+1 XP لحد 100) وترفع إتقانها. «مش حافظها» بتبعتها لقائمة كلماتي الصعبة عشان تراجعها في الساحة.'+(hideMeanings?' دوس على أي كلمة (أو Enter) عشان تشوف معناها.':'')+'</p></details>'
     +'<div class="vocabGrid">'+rows+'</div>';
 }
 function revealMeaning(i){if(revealed[i])delete revealed[i];else revealed[i]=1;rerenderInPlace('reveal-'+i);}
@@ -2067,7 +2105,7 @@ function arenaEntryHtml(l){
 }
 function arenaModeCard(mode,kicker,title,desc,color,l){
   const best=arenaBest(mode,l.id);
-  return '<button class="arenaMode mode-'+mode+'" style="--ac:'+color+';--amImg:url(\''+imgSrc(l)+'\')" data-fkey="arena-'+mode+'" onclick="startArena(\''+mode+'\')" aria-label="ابدأ '+title+'">'
+  return '<button class="arenaMode mode-'+mode+'" style="--ac:'+color+';--amImg:url(\'img/arena-'+mode+'.webp\')" data-fkey="arena-'+mode+'" onclick="startArena(\''+mode+'\')" aria-label="ابدأ '+title+'">'
     +'<span class="amKicker">'+kicker+'</span><h3>'+title+'</h3><p>'+desc+'</p>'
     +'<span class="amBest">'+(best?'أفضل نتيجة: '+best:'لسه ما لعبتش الجولة دي')+'</span>'
     +'<span class="amCta">ابدأ الجولة '+ARROW_LEFT+'</span></button>';
@@ -2077,7 +2115,7 @@ function arenaHubHtml(l){
   const hardRows=hard.slice(0,6).map(x=>{const w=arenaStore().words[x.k];
     return '<div class="hardRow"><button class="sound" data-src="'+vocabAudio(x.lesson,x.i)+'" aria-label="اسمع نطق '+esc(x.v.w)+'" aria-pressed="false" onclick="playAudio(\''+vocabAudio(x.lesson,x.i)+'\',this)">▶</button>'
       +'<div class="wordBody"><b lang="en" dir="ltr">'+esc(x.v.w)+'</b><span class="meaning">'+esc(x.v.ar)+' · درس '+esc(x.lesson.id)+'</span></div>'
-      +'<small>'+(w&&w.misses?'غلط '+w.misses+' مرة':'علّمتها صعبة 😞')+'</small></div>';}).join('');
+      +'<small>'+(w&&w.misses?'غلط '+w.misses+' مرة' :'علّمتها مش حافظها')+'</small></div>';}).join('');
   return '<section class="arenaHero"><div class="arenaTop">'
     +'<span class="arenaRing" style="--p:'+st.pct+'" role="img" aria-label="إتقان كلمات الدرس '+st.pct+' بالمئة"><b>'+st.pct+'%</b></span>'
     +'<div><h2>تدرّب لحد ما الكلمة تثبت</h2><p>إجابة صح ترفع الإتقان، وغلطة تبعت الكلمة لقائمة الصعب.</p></div></div></section>'
@@ -2314,12 +2352,12 @@ function grammarHtml(l){
   {
     const i=grammarPage,understood=!!state.understood[l.id+':g'+i];
     const lines=String(sec.bodyEn||'').split('\n').map(x=>x.replace(/^•\s*/,'').trim()).filter(Boolean);
-    h+='<section class="qaCard'+(understood?' done':'')+'" style="--qaImg:url(\''+imgSrc(l)+'\')">'
+    h+='<section class="qaCard'+(understood?' done':'')+'">'
       +'<div class="qaHeads"><span class="qaChipEn en">'+esc(sec.titleEn)+'</span><span class="qaChipAr" lang="ar">'+(understood?'فهمتها ✓':'الجزء '+(i+1))+'</span></div>'
       +lines.map((x,pi)=>'<div class="qaPoint"><div class="qaEnTxt">'+esc(x)+'</div>'+((sec.pointsAr&&sec.pointsAr[pi])?'<div class="qaArTxt" lang="ar">'+esc(sec.pointsAr[pi])+'</div>':'')+'</div>').join('')
       +(sec.formula?'<div class="qaFormula"><b>'+esc(sec.formula)+'</b><span lang="ar">الصيغة اللي تحفظها وتطبقها</span></div>':'')
       +'<p class="qaXpNote">+2 XP when you understand (up to 80) ⭐ · فهمت '+doneParts+' من '+e.sections.length+'</p></section>'
-      +'<section class="qaExample" style="--qaImg:url(\''+imgSrc(l)+'\')"><div class="qaExHead"><span class="qaExChip en">Examples</span><span>أمثلة مترجمة</span></div>'
+      +'<section class="qaExample"><div class="qaExHead"><span class="qaExChip en">Examples</span><span>أمثلة مترجمة</span></div>'
       +(sec.examples||[]).map((x,ei)=>'<div class="qaExItem"><div class="qaEnTxt">'+esc(x)+'</div>'+(sec.examplesAr&&sec.examplesAr[ei]?'<div class="qaArTxt" lang="ar">'+esc(sec.examplesAr[ei])+'</div>':'')+'</div>').join('')
       +'</section>'
       +'<div class="qaActions"><button class="qaUnder'+(understood?' on':'')+'" data-fkey="underBtn" aria-pressed="'+understood+'" onclick="toggleUnderstood(\''+l.id+'\','+i+')">'+(understood?'فهمت الجزء ده ✓':'فهمت الجزء ده')+'</button>'
@@ -2695,7 +2733,7 @@ function highlightKeys(text,keys){
 function readingHtml(l){
   const s=scoreOf('reading',l),e=(l.enrich&&l.enrich.reading)||null;
   let h='<h2 class="en">'+esc(l.reading.title)+'</h2>'
-    +'<div class="readHero"><img src="'+imgSrc(l)+'" alt=""><div class="cap en">'+esc(l.title)+'<br><small>Read the text, check the key words, then answer ✨</small></div></div>';
+    +'<div class="readHero"><img src="'+imgSrc(l)+'" alt=""><div class="cap en">'+esc(l.title)+'<br><small>Read the text, check the key words, then answer</small></div></div>';
   const paras=(e&&e.paragraphs&&e.paragraphs.length)?e.paragraphs:[l.reading.summary];
   h+='<div class="readText en" lang="en">'+paras.map(p=>'<p>'+highlightKeys(p,e?e.keyWords:[])+'</p>').join('')+'</div>';
   if(e&&e.keyWords&&e.keyWords.length){
