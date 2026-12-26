@@ -1111,6 +1111,17 @@ body.dark .qaInlineEx{background:#2B2410;border-color:#713F12}
 .qaTestTxt .qaTestCta{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 14px;border-radius:999px;background:var(--reward);color:#2B1A00;font-weight:800;text-shadow:none}
 .qaTestTxt .qaTestCta svg{width:16px;height:16px}
 @media(max-width:480px){.qaTestCard{min-height:188px}.qaTestTxt b{font-size:24px}}
+/* v3.10 unit path cards: small rectangular labels, simple info only */
+.station .label{top:56px;width:43%;border-radius:12px;padding:8px 10px;text-align:right}
+.station.side-a .label{left:53%}
+.station.side-b .label{left:4%}
+.station h3{font-size:13px;line-height:1.35;text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.station p{margin:3px 0 0;font-size:12px;line-height:1.5;text-align:right;white-space:nowrap}
+@media(max-width:480px){.station .label{top:60px;width:46%;padding:7px 8px}.station.side-a .label{left:52%}.station.side-b .label{left:2%}.station h3{font-size:12.5px}.station p{font-size:11.5px}}
+/* v3.10 writing head: English title gets the full remaining width; Arabic chip sits under it, never squeezes it letter-by-letter */
+.wHead{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;column-gap:11px;row-gap:8px}
+.wHead h3{min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none}
+.wHead .arChip{grid-column:2;justify-self:start;max-width:100%;white-space:normal}
 </style>
 </head>
 <body>
@@ -1588,7 +1599,7 @@ function rewardReviewMistakes(){
   if(histDepth>0)history.back();else{reward=null;rerenderInPlace();}
 }
 /* ---------- v2.6: offline unit download (Cache Storage) ---------- */
-const OFFLINE_CACHE='bac2-v30-runtime';
+const OFFLINE_CACHE='bac2-v31-runtime';
 let offlineStatus={},manifestCache=null;
 const fmtBytes=b=>!b?'':b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
 function manifestEntry(manifest,unit){
@@ -1925,7 +1936,7 @@ function homeHtml(){
     +'<div class="topActions">'+soundBtnHtml()+darkBtnHtml()+'<div class="avatar" aria-hidden="true"><img src="icons/icon-192.png" alt=""></div></div></div>'
     +'<h1 dir="ltr">2Bac<span class="gold">إنجليزي تانية بكالوريا</span></h1>'
     +'<p class="heroSub">رحلة من خمسة عوالم… كل محطة تقربك من الامتحان</p>'
-    +'<p class="heroBrand">Mr. Mohamed Gamal · v3.9</p></div></section>'
+    +'<p class="heroBrand">Mr. Mohamed Gamal · v3.10</p></div></section>'
     +nextHtml
     +'<div class="homeHud">'+hudHtml()+'</div>'
     +dueReviewHtml()+installCardHtml()
@@ -2001,24 +2012,18 @@ function unitHtml(){
     const d=lessonDone(l),isCurrent=i===current,lc=lessonChallengeOf(l);
     const cls=d?'done':isCurrent?'current':'open';
     const dot=d?'★':esc(l.id);
-    const parts=['vocab','grammar','reading','writing'].filter(t=>state.visited[l.id]&&state.visited[l.id][t]).length;
     return '<button class="station row'+i+' '+(i%2?'side-b':'side-a')+' '+cls+'" onclick="openLesson('+view.u+','+i+')" aria-label="مستوى '+esc(l.id)+' '+esc(l.title)+(d?' ناجح في تحدي الدرس':' مفتوح للإطلاع')+'">'
       +(isCurrent?'<span class="playTag">العب هنا ▶</span>':'')
       +'<span class="dot">'+dot+'<small>Level '+(i+1)+'</small></span>'
       +'<span class="label"><h3 lang="en" dir="ltr">'+esc(l.title)+'</h3>'
-      +'<p>درس '+esc(l.id)+' · '+l.vocab.length+' كلمة · أقسام '+parts+'/4</p>'
-      +(d?'<p>✓ نجحت في تحدي الدرس '+lc.score+'/20 · '+starsHtml(lc.stars)+'</p>'
-         :'<p>🎯 تحدي الدرس: النجاح من '+PASS_SCORE+'/20</p>')+'</span></button>';
+      +'<p>'+l.vocab.length+' كلمة · '+(d?'✓ '+lc.score+'/20 '+starsHtml(lc.stars):'التحدي من '+PASS_SCORE+'/20')+'</p></span></button>';
   }).join('');
   const testCurrent=current===-1&&!testPassed;
   const testStation='<button class="station row4 side-a testStation '+(testPassed?'done':testCurrent?'current':'open')+'" onclick="openUnitTest('+view.u+')" aria-label="اختبار الوحدة '+u.unit+(testPassed?' ناجح':' مفتوح للإطلاع')+'">'
     +(testCurrent?'<span class="playTag">العب هنا ▶</span>':'')
     +'<span class="dot">'+(testPassed?'★':'🏆')+'<small>Unit Test</small></span>'
     +'<span class="label"><h3>اختبار الوحدة</h3>'
-    +'<p>20 سؤال على الوحدة كلها · النجاح من '+PASS_SCORE+'/20</p>'
-    +(testPassed?'<p>✓ نجحت في اختبار الوحدة '+ch.score+'/20 · '+starsHtml(ch.stars)+'</p>'
-      :ch?'<p>أفضل نتيجة '+ch.score+'/20 · لسه محتاج '+PASS_SCORE+' عشان تنجح</p>'
-      :'<p>محطة أخيرة قبل خط النهاية 🏁</p>')+'</span></button>';
+    +'<p>20 سؤال · '+(testPassed?'✓ '+ch.score+'/20 '+starsHtml(ch.stars):ch?'أفضل نتيجة '+ch.score+'/20':'النجاح من '+PASS_SCORE+'/20')+'</p></span></button>';
   const road='M50 46 C50 96 30 104 30 150 C30 220 70 280 70 350 C70 420 30 480 30 550 C30 620 70 680 70 750 C70 820 30 880 30 950 C30 1006 50 1038 50 1084';
   return '<div class="head unitHead">'+backBtn("backToUnits()")
     +'<div><h1 class="en" lang="en">'+esc(u.title)+'</h1>'
