@@ -591,6 +591,71 @@ body.dark .qTag{background:#1e1b4b;color:#c7d2fe}
   .station.side-b .label{left:8%}
   .hud .pill{font-size:15px}
 }
+
+/* ---- v2.9 home design A: رحلة العوالم (chosen preview) ---- */
+.homeHero{position:relative;margin:calc(-22px - env(safe-area-inset-top)) -18px 0;min-height:452px;border-radius:0 0 38px 38px;overflow:hidden;background:#073d3a;color:#fff;box-shadow:0 22px 44px #073d3a33}
+.homeHero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}
+.homeHero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,45,43,.34),rgba(3,45,43,.52) 46%,rgba(3,45,43,.94) 96%)}
+.homeHeroIn{position:relative;z-index:2;padding:calc(20px + env(safe-area-inset-top)) 22px 96px}
+.homeTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bacBadge{background:#ffc107;color:#322300;font-weight:900;border-radius:999px;padding:7px 22px;font-size:16px;letter-spacing:.4px;box-shadow:0 10px 22px #00000033;direction:ltr}
+.homeTop .topActions{gap:8px}
+.homeTop .darkBtn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45);color:#fff;backdrop-filter:blur(6px);padding:6px 13px;font-size:13.5px}
+.homeTop .avatar{background:#ffc107;color:#322300;box-shadow:0 10px 22px #00000033}
+.homeHero h1{font-size:56px;font-weight:900;line-height:1.18;margin:52px 0 0;text-shadow:0 4px 22px #00000066}
+.homeHero h1 .gold{display:block;color:#ffd54f;font-size:43px}
+.homeHero .heroSub{margin:14px 0 0;font-size:16.5px;line-height:1.85;font-weight:700;color:#eef7f2;text-shadow:0 2px 12px #00000088;max-width:330px}
+.homeHero .heroBrand{margin:8px 0 0;font-size:12.5px;font-weight:800;color:#cfe8de;direction:ltr;text-align:right}
+.continueA{position:relative;z-index:3;width:100%;text-align:right;background:#fff;border:0;border-radius:30px;padding:20px 22px;margin:-72px 0 20px;display:flex;align-items:center;gap:16px;box-shadow:0 20px 42px #073d3a2e;transition:transform .18s}
+.continueA:active{transform:scale(.985)}
+.continueA .cBody{flex:1;min-width:0}
+.continueA h2{margin:0;font-size:23px;font-weight:900;color:#084640;line-height:1.4}
+.continueA .cNext{margin:5px 0 12px;color:#5a6d66;font-weight:700;font-size:14.5px;line-height:1.7;overflow-wrap:break-word}
+.continueA .cNext .en{display:inline}
+.continueA .bar{height:9px;background:#dce8e2}
+.continueA .bar i{background:linear-gradient(90deg,#00966e,#16a34a)}
+.continueA .cMeta{display:flex;justify-content:space-between;gap:10px;margin-top:8px;color:#5a6d66;font-size:12.5px;font-weight:800}
+.playCircle{flex:0 0 76px;width:76px;height:76px;border-radius:50%;background:#ffc107;color:#3c2800;display:grid;place-items:center;font-size:30px;box-shadow:0 14px 28px #ffc10755}
+.homeHud{margin-bottom:18px}
+.homeHud .pill{border:0;box-shadow:0 10px 24px #073d3a14;border-radius:20px;padding:11px 4px}
+.worldsTitle{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:4px 2px 14px}
+.worldsTitle h2{margin:0;font-size:24px;font-weight:900;color:#0a3c37}
+.worldsTitle span{color:#5a6d66;font-size:13px;font-weight:800;white-space:nowrap}
+.unitA{width:100%;text-align:right;background:#fff;border:0;border-radius:28px;padding:0;margin-bottom:14px;display:flex;align-items:stretch;overflow:hidden;box-shadow:0 14px 32px #073d3a1a;transition:transform .18s;min-height:118px}
+.unitA:active{transform:scale(.985)}
+.unitA .uImg{position:relative;flex:0 0 34%;min-height:118px;background:#dcebe7}
+.unitA .uImg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.unitA .uNum{position:absolute;top:12px;inset-inline-start:12px;width:38px;height:38px;border-radius:50%;background:#ffc107;color:#3c2800;display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:0 8px 18px #00000033;z-index:2}
+.unitA .uBody{flex:1;min-width:0;padding:16px 18px 14px;display:flex;flex-direction:column;justify-content:center}
+.unitA h3{margin:0;font-size:19px;font-weight:900;color:#0a3c37;line-height:1.4}
+.unitA .uEn{margin:3px 0 10px;color:#64766e;font-weight:700;font-size:14.5px;line-height:1.55;overflow-wrap:break-word}
+.unitA .bar{height:7px}
+.unitA .unitMeta{margin-top:8px}
+.unitA .chev{align-self:center;flex:0 0 34px;text-align:center;font-size:34px;font-weight:900;color:#00966e;line-height:1}
+body.dark .continueA,body.dark .unitA{background:#162b24;color:#e8f2ee}
+body.dark .continueA h2,body.dark .unitA h3,body.dark .worldsTitle h2{color:#e8f2ee}
+body.dark .continueA .cNext,body.dark .continueA .cMeta,body.dark .unitA .uEn,body.dark .worldsTitle span{color:#b7cdc4}
+body.dark .continueA .bar,body.dark .unitA .bar{background:#2a463b}
+body.dark .homeTop .darkBtn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45);color:#fff}
+/* floating dark nav (design A) */
+.nav{bottom:calc(12px + env(safe-area-inset-bottom));width:min(402px,calc(100% - 28px));background:#083d3a;border:0;border-radius:30px;box-shadow:0 18px 38px #073d3a55;padding:8px 12px}
+.nav button{color:#bed7cd;border-radius:22px;min-height:54px}
+.nav button.on{color:#ffc107;background:rgba(255,255,255,.09)}
+body.dark .nav{background:#062b28;border-top:0}
+body.dark .nav button{color:#bed7cd}body.dark .nav button.on{color:#ffc107;background:rgba(255,255,255,.09)}
+@media(min-width:900px){
+  .homeHero{margin-inline:-40px;min-height:500px}
+  .homeHeroIn{padding-inline:44px}
+  .homeHero h1{font-size:68px}.homeHero h1 .gold{font-size:52px}
+  .nav{width:min(640px,calc(100% - 40px))}
+  .unitsGrid .unitA{margin-bottom:0;height:100%}
+}
+@media(max-width:360px){
+  .homeHero{min-height:428px}.homeHero h1{font-size:47px}.homeHero h1 .gold{font-size:37px}
+  .playCircle{flex-basis:64px;width:64px;height:64px;font-size:25px}
+  .unitA .uImg{flex-basis:31%}.unitA .uBody{padding:14px 13px 12px}.unitA .chev{flex-basis:26px}
+  .homeTop .darkBtn{padding:6px 10px;font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -1166,13 +1231,13 @@ function hudHtml(){
 function unitCard(u,i){
   const d=unitDone(u),p=Math.round(d/u.lessons.length*100);
   const ch=challengeOf(u);
-  return '<button class="unit" onclick="openUnit('+i+')" aria-label="افتح وحدة '+esc(u.title)+'">'
-    +'<span class="num" style="background:'+COLORS[i]+'">'+u.unit+'</span>'
-    +'<span class="unitBody"><h3 lang="en" dir="ltr">'+esc(u.title)+'</h3>'
-    +'<p>'+u.lessons.length+' محطات · <span lang="en" dir="ltr">'+esc(u.concept)+'</span></p>'
+  return '<button class="unitA" onclick="openUnit('+i+')" aria-label="افتح الوحدة '+u.unit+' '+esc(u.title)+'">'
+    +'<span class="uImg"><img src="'+imgSrc(u.lessons[0])+'" alt="" loading="lazy"><span class="uNum">'+u.unit+'</span></span>'
+    +'<span class="uBody"><h3>الوحدة '+u.unit+'</h3>'
+    +'<span class="uEn" lang="en" dir="ltr">'+esc(u.title)+'</span>'
     +'<span class="bar"><i style="width:'+p+'%;background:'+COLORS[i]+'"></i></span>'
-    +'<span class="unitMeta">'+starsHtml(ch?ch.stars:0)+'<span class="pct">'+p+'%</span></span>'
-    +'</span></button>';
+    +'<span class="unitMeta">'+starsHtml(ch?ch.stars:0)+'<span class="pct">'+p+'% · '+d+'/'+u.lessons.length+' محطات</span></span>'
+    +'</span><span class="chev" aria-hidden="true">‹</span></button>';
 }
 function installCardHtml(){
   const standalone=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
@@ -1190,23 +1255,35 @@ function installCardHtml(){
 /* ---------- home ---------- */
 function homeHtml(){
   const total=allLessons().length,done=doneCount(),next=nextStation();
+  const pct=total?Math.round(done/total*100):0;
   let nextHtml;
   if(next){
-    nextHtml='<section class="continue"><span class="reward">تحدي الوحدة: حتى +50 XP و3 نجوم مرة واحدة للوحدة ⭐</span><br>'
-      +'<small>المحطة التالية · درس '+esc(next.lesson.id)+' · عالم '+next.unit.unit+'</small>'
-      +'<h2 class="en">'+esc(next.lesson.title)+'</h2>'
-      +'<button class="bigBtn" onclick="openLesson('+next.u+','+next.l+')">▶ العب المحطة</button></section>';
+    nextHtml='<button class="continueA" onclick="openLesson('+next.u+','+next.l+')" aria-label="كمّل رحلتك: درس '+esc(next.lesson.id)+' '+esc(next.lesson.title)+'">'
+      +'<span class="cBody"><h2>كمّل رحلتك</h2>'
+      +'<p class="cNext">الدرس '+esc(next.lesson.id)+' · عالم '+next.unit.unit+' · <span class="en" lang="en">'+esc(next.lesson.title)+'</span></p>'
+      +'<span class="bar"><i style="width:'+pct+'%"></i></span>'
+      +'<span class="cMeta"><span>'+done+' من '+total+' محطة</span><span>تحدي الوحدة حتى +50 XP ⭐</span></span></span>'
+      +'<span class="playCircle" aria-hidden="true">▶</span></button>';
   }else{
-    nextHtml='<section class="continue"><span class="reward">🏆 خلّصت كل المحطات!</span>'
-      +'<h2>برافو عليك، كملت المنهج كله 🎉</h2>'
-      +'<button class="bigBtn" onclick="go(\'progress\')">شوف إنجازك</button></section>';
+    nextHtml='<button class="continueA" onclick="go(\'progress\')" aria-label="شوف إنجازك">'
+      +'<span class="cBody"><h2>خلّصت كل المحطات 🏆</h2>'
+      +'<p class="cNext">برافو عليك، كملت المنهج كله 🎉</p>'
+      +'<span class="bar"><i style="width:100%"></i></span>'
+      +'<span class="cMeta"><span>'+total+' من '+total+' محطة</span><span>شوف إنجازك</span></span></span>'
+      +'<span class="playCircle" aria-hidden="true">🏆</span></button>';
   }
-  return '<div class="top"><div class="brand">إنجليزي 2 بكالوريا<small>Mr. Mohamed Gamal · v2.6</small></div><div class="topActions">'+darkBtnHtml()+'<div class="avatar" aria-hidden="true">M</div></div></div>'
-    +'<h1>جاهز تلعب وتتعلم؟ 🎮</h1><p class="sub">كل الدروس مفتوحة للإطلاع، خلّص المحطات واجمع النجوم والنقاط.</p>'
-    +hudHtml()+nextHtml+dueReviewHtml()+installCardHtml()
+  return '<section class="homeHero"><img src="img/lesson-3.1.webp" alt="">'
+    +'<div class="homeHeroIn"><div class="homeTop"><span class="bacBadge">2 BAC</span>'
+    +'<div class="topActions">'+darkBtnHtml()+'<div class="avatar" aria-hidden="true">M</div></div></div>'
+    +'<h1>إنجليزي<span class="gold">تانية بكالوريا</span></h1>'
+    +'<p class="heroSub">رحلة من خمسة عوالم… كل محطة تقربك من الامتحان</p>'
+    +'<p class="heroBrand">Mr. Mohamed Gamal · v2.9</p></div></section>'
+    +nextHtml
+    +'<div class="homeHud">'+hudHtml()+'</div>'
+    +dueReviewHtml()+installCardHtml()
     +'<input class="search" id="searchBox" type="search" value="'+esc(searchQuery)+'" placeholder="🔎 ابحث عن كلمة أو درس أو قاعدة…" aria-label="ابحث عن كلمة أو درس أو قاعدة" oninput="searchWords(this.value)">'
     +'<div id="results">'+searchResultsHtml(searchQuery)+'</div>'
-    +'<div class="sectionTitle"><h2>عوالم اللعبة 🗺️</h2><span>'+done+' من '+total+' محطة</span></div>'
+    +'<div class="worldsTitle"><h2>عوالم المنهج</h2><span>'+done+' من '+total+' محطة · كل الدروس مفتوحة</span></div>'
     +'<div class="unitsGrid">'+UNITS.map(unitCard).join('')+'</div>';
 }
 const normSearch=t=>String(t||'').toLowerCase()
