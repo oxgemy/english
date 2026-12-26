@@ -1050,6 +1050,64 @@ body.dark .qaPoint,body.dark .qaExItem{background:#10201A}
 .hud .pill.statWide .statArtTxt span{font-size:16px}
 @media(max-width:380px){.hud .pill.statArt{height:178px}.hud .pill.statWide{height:152px}.hud .statArtTxt b{font-size:19px}.hud .pill.statWide .statArtTxt b{font-size:28px}}
 @media(min-width:700px){.hud .pill.statArt{height:224px}.hud .pill.statWide{height:190px}}
+
+/* ===== v3.8 Mohamed collected notes ===== */
+/* Lesson section cards design A: full cartoon image, dark gradient, readable text */
+.menu{gap:10px}
+.menu button.sectionArt{position:relative;overflow:hidden;min-height:196px;padding:0;border:0;border-radius:16px;background:#06302A;color:#fff;box-shadow:var(--shadow-lift);text-align:right}
+.menu button.sectionArt.wide{grid-column:1/-1;min-height:168px;background:#06302A}
+.menu .sectionArtImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}
+.menu button.sectionArt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,35,32,0) 34%,rgba(4,35,32,.9) 100%)}
+.menu .sectionArtTxt{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;display:block;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.menu .sectionArtTxt b{display:block;font-size:22px;font-weight:800;line-height:1.35;color:#fff}
+.menu .sectionArtTxt .sub2{display:block;font-size:13px;font-weight:700;line-height:1.6;color:#E7F3EF}
+.menu .sectionArtTxt .go2{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--primary-dark);font-size:13px;font-weight:800;text-shadow:none}
+.menu .sectionArtTxt .go2 svg{width:16px;height:16px}
+.menu button.sectionArt .tick{z-index:3;top:10px;left:10px;background:var(--primary);border:2px solid #fff}
+.menu button.sectionArt.wide .sectionArtTxt{right:18px}
+.menu button.sectionArt.wide .sectionArtTxt b{font-size:28px}
+@media(max-width:380px){.menu button.sectionArt{min-height:178px}.menu button.sectionArt.wide{min-height:152px}.menu .sectionArtTxt b{font-size:19px}}
+/* Grammar: bigger top image, compact square rounded step nav (less scary) */
+.qaHero{min-height:280px;border-radius:16px}
+.qaHero img{object-position:center 38%}
+.qaHero .cap{background:linear-gradient(180deg,transparent,rgba(4,35,32,.92));border-top:0;padding:54px 16px 14px;align-items:flex-end}
+.qaHero .cap b{font-size:22px;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+@media(max-width:480px){.qaHero{min-height:240px}}
+.qaDots{gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.qaDot{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);color:var(--primary-dark);font-size:14px;font-weight:800;box-shadow:none;transform:none}
+.qaDot:hover{transform:none}
+.qaDot.cur{background:var(--primary);border-color:var(--primary-dark);color:#fff;transform:none;box-shadow:var(--shadow-soft)}
+.qaDot.done{background:#FDF3E0;border-color:var(--reward);color:#7C4A03}
+.qaDot.done small{top:-6px;right:-6px;width:16px;height:16px;font-size:10px}
+.qaDot.test{background:var(--reward);border-color:#B97A14;color:#2B1A00;border-radius:10px;font-size:16px}
+.qaDotsHint{font-size:13px;margin-bottom:6px}
+/* Grammar explanation: lighter cards, coloured keyword highlights, example inside same card */
+.qaPoint{padding:14px;border-inline-start:4px solid var(--primary)}
+.qaPoint .qaKey{display:inline-block;margin-bottom:8px;padding:2px 10px;border-radius:999px;background:var(--tint);color:var(--primary-dark);font-size:13px;font-weight:800}
+mark.gHl{border-radius:4px;padding:0 4px;font-weight:800;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark.gHl-a{background:#BFE8D6;color:#064E3B}
+mark.gHl-b{background:#FDE68A;color:#7C4A03}
+mark.gHl-c{background:#BFDBFE;color:#1E3A8A}
+mark.gHl-d{background:#FBCFE8;color:#831843}
+body.dark mark.gHl-a{background:#14532D;color:#DCFCE7}body.dark mark.gHl-b{background:#713F12;color:#FEF3C7}body.dark mark.gHl-c{background:#1E3A8A;color:#DBEAFE}body.dark mark.gHl-d{background:#831843;color:#FCE7F3}
+.qaInlineEx{margin-top:12px;padding:12px;border-radius:12px;background:#FDF8EC;border:1px solid #EAD9A8}
+.qaInlineEx .qaExLabel{display:block;margin-bottom:6px;color:#7C4A03;font-size:13px;font-weight:800}
+.qaInlineEx .qaEnTxt{font-weight:800}
+.qaInlineEx .qaArTxt{border-top:1px dashed #EAD9A8}
+body.dark .qaInlineEx{background:#2B2410;border-color:#713F12}
+.qaMore{margin:4px 0 12px}
+.qaMore summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--primary);border-radius:12px;color:var(--primary-dark);font-weight:800;background:var(--surface)}
+.qaMore .qaPoint{margin-top:8px}
+/* Grammar test entry: big beautiful image card */
+.qaTestCard{position:relative;display:block;width:100%;min-height:210px;margin-top:16px;padding:0;overflow:hidden;border:0;border-radius:16px;background:#06302A;color:#fff;font-family:inherit;text-align:right;cursor:pointer;box-shadow:var(--shadow-lift)}
+.qaTestCard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}
+.qaTestCard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,35,32,.08) 30%,rgba(4,35,32,.92) 100%)}
+.qaTestTxt{position:absolute;z-index:2;left:16px;right:16px;bottom:16px;display:block;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.qaTestTxt b{display:block;font-size:28px;font-weight:800;line-height:1.35}
+.qaTestTxt span{display:block;font-size:14px;font-weight:700;color:#E7F3EF;line-height:1.7}
+.qaTestTxt .qaTestCta{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 14px;border-radius:999px;background:var(--reward);color:#2B1A00;font-weight:800;text-shadow:none}
+.qaTestTxt .qaTestCta svg{width:16px;height:16px}
+@media(max-width:480px){.qaTestCard{min-height:188px}.qaTestTxt b{font-size:24px}}
 </style>
 </head>
 <body>
@@ -1483,7 +1541,7 @@ function rewardReviewMistakes(){
   if(histDepth>0)history.back();else{reward=null;rerenderInPlace();}
 }
 /* ---------- v2.6: offline unit download (Cache Storage) ---------- */
-const OFFLINE_CACHE='bac2-v28-runtime';
+const OFFLINE_CACHE='bac2-v29-runtime';
 let offlineStatus={},manifestCache=null;
 const fmtBytes=b=>!b?'':b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
 function manifestEntry(manifest,unit){
@@ -1820,7 +1878,7 @@ function homeHtml(){
     +'<div class="topActions">'+soundBtnHtml()+darkBtnHtml()+'<div class="avatar" aria-hidden="true"><img src="icons/icon-192.png" alt=""></div></div></div>'
     +'<h1 dir="ltr">2Bac<span class="gold">إنجليزي تانية بكالوريا</span></h1>'
     +'<p class="heroSub">رحلة من خمسة عوالم… كل محطة تقربك من الامتحان</p>'
-    +'<p class="heroBrand">Mr. Mohamed Gamal · v3.7</p></div></section>'
+    +'<p class="heroBrand">Mr. Mohamed Gamal · v3.8</p></div></section>'
     +nextHtml
     +'<div class="homeHud">'+hudHtml()+'</div>'
     +dueReviewHtml()+installCardHtml()
@@ -1953,10 +2011,11 @@ function lessonHtml(){
   const u=UNITS[view.u],l=u.lessons[view.l],d=lessonChallengeOf(l);
   const menus=MISSIONS.map((m,idx)=>{
     const sub=m[0]==='vocab'?l.vocab.length+' كلمة بالنطق وجملة مثال':m[0]==='quiz'?'20 سؤال على الدرس ده بس · النجاح من '+PASS_SCORE+' · حتى +50 XP':m[0]==='reading'?l.reading.questions.length+' أسئلة على النص':m[0]==='grammar'&&NO_GRAMMAR.includes(l.id)?'الدرس ده ملهوش قاعدة':m[0]==='writing'&&NO_WRITING.test(l.writing.title)?'ملهوش قسم كتابة مستقل · تطبيق ومراجعة':m[2];
-    return '<button class="'+(idx===4?'wide':'')+'" style="--mc:'+m[4]+';--mb:'+m[5]+'" onclick="openSection(\''+m[0]+'\')" aria-label="افتح صفحة '+m[1]+'">'
+    return '<button class="sectionArt'+(idx===4?' wide':'')+'" onclick="openSection(\''+m[0]+'\')" aria-label="افتح صفحة '+m[1]+'">'
+      +'<img class="sectionArtImg" src="img/section-'+m[0]+'.webp" alt="" loading="lazy">'
       +(missionDone(l,m[0])?'<span class="tick">✓</span>':'')
-      +'<span class="ic" aria-hidden="true">'+MISSION_ICONS[m[0]]+'</span><b>'+m[1]+'</b><span class="sub2">'+sub+'</span>'
-      +'<span class="go2">افتح الصفحة '+ARROW_LEFT+'</span></button>';
+      +'<span class="sectionArtTxt"><b>'+m[1]+'</b><span class="sub2">'+sub+'</span>'
+      +'<span class="go2">افتح الصفحة '+ARROW_LEFT+'</span></span></button>';
   }).join('');
   return '<div class="head">'+backBtn('backToUnit()')
     +'<div><h1>الدرس '+esc(l.id)+'</h1><p>'+(l.section?'<span dir="ltr">'+esc(l.section)+'</span> · ':'')+'عالم '+u.unit+'</p></div></div>'
@@ -2342,6 +2401,31 @@ document.addEventListener('pointerup',e=>{
 });
 
 const NO_GRAMMAR=['1.3','2.1','4.2','4.3','5.4/5.5'];
+/* v3.8: coloured keyword highlights so the card topic is clear at a glance */
+function grammarHighlight(text){
+  const groups=[
+    ['a',/\b(who|whom|whose|which|that|when|where|why|what)\b/gi],
+    ['b',/\b(subject|object|possession|defining|non-defining|relative pronoun|relative clause|relative clauses)\b/gi],
+    ['c',/\b(verb|verbs|noun|adjective|adverb|preposition|comma|commas|superlative|omitted|omit|omitting|reduced)\b/gi],
+    ['d',/\b(person|people|thing|things|animal|time|place|reason|sentence)\b/gi]
+  ];
+  let out=esc(text);
+  for(const [cls,re] of groups)out=out.replace(re,'<mark class="gHl gHl-'+cls+'">$1</mark>');
+  return out;
+}
+function grammarPointHtml(sec,pi,exampleIndex){
+  const lines=String(sec.bodyEn||'').split('\n').map(x=>x.replace(/^•\s*/,'').trim()).filter(Boolean);
+  const x=lines[pi];if(!x)return '';
+  const ex=(sec.examples||[])[exampleIndex];
+  const exAr=(sec.examplesAr||[])[exampleIndex];
+  return '<div class="qaPoint"><span class="qaKey">الفكرة '+(pi+1)+'</span>'
+    +'<div class="qaEnTxt">'+grammarHighlight(x)+'</div>'
+    +((sec.pointsAr&&sec.pointsAr[pi])?'<div class="qaArTxt" lang="ar">'+esc(sec.pointsAr[pi])+'</div>':'')
+    +(ex?'<div class="qaInlineEx"><span class="qaExLabel">مثال على نفس الفكرة</span><div class="qaEnTxt">'+grammarHighlight(ex)+'</div>'
+      +(exAr?'<div class="qaArTxt" lang="ar">'+esc(exAr)+'</div>':'')+'</div>':'')
+    +'</div>';
+}
+
 function grammarHtml(l){
   const g=l.grammar,e=(l.enrich&&l.enrich.grammar)||null;
   if(NO_GRAMMAR.includes(l.id)){
@@ -2364,20 +2448,20 @@ function grammarHtml(l){
     +'<div class="qaHero"><img src="'+imgSrc(l)+'" alt="" style="object-position:center '+(20+grammarPage%5*15)+'%" loading="lazy"><div class="cap"><b class="en">'+esc(titleEn)+'</b>'+(titleAr?'<span lang="ar">'+esc(titleAr)+'</span>':'')+'</div></div>'
     +'<nav class="qaDots" aria-label="التنقل بين أجزاء القاعدة">'+e.sections.map((sec2,i)=>{const dn=!!state.understood[l.id+':g'+i];return '<button type="button" class="qaDot'+(dn?' done':'')+(i===grammarPage?' cur':'')+'"'+(i===grammarPage?' aria-current="true"':'')+' data-fkey="gdot-'+i+'" aria-label="الجزء '+(i+1)+' من '+e.sections.length+': '+esc(sec2.titleEn)+(dn?' (فهمته)':'')+'" title="'+esc(sec2.titleEn)+'" onclick="grammarJump('+i+')">'+(i+1)+(dn?'<small aria-hidden="true">✓</small>':'')+'</button>';}).join('')
     +'<button type="button" class="qaDot test" aria-label="اختبار القاعدة" title="اختبار القاعدة" onclick="openGrammarTest()">★</button></nav>'
-    +'<p class="qaDotsHint">اضغط أي رقم للتنقل بين الأجزاء · الزر الذهبي لصفحة الاختبار</p>'
-    +'<p class="qaPart en">Part '+(grammarPage+1)+' of '+e.sections.length+' · '+esc(shortLabel.toUpperCase())+'</p>'
+    +'<p class="qaDotsHint">خطوات صغيرة مرقمة — اضغط أي مربع للتنقل، والذهبي للاختبار</p>'
+    +'<p class="qaPart">خطوة '+(grammarPage+1)+' من '+e.sections.length+' · <span class="en">'+esc(shortLabel)+'</span></p>'
     +'<div class="qaBar"><i style="width:'+Math.round((grammarPage+1)/e.sections.length*100)+'%"></i></div>';
   {
     const i=grammarPage,understood=!!state.understood[l.id+':g'+i];
     const lines=String(sec.bodyEn||'').split('\n').map(x=>x.replace(/^•\s*/,'').trim()).filter(Boolean);
+    const mainCount=Math.min(3,lines.length);
     h+='<section class="qaCard'+(understood?' done':'')+'">'
-      +'<div class="qaHeads"><span class="qaChipEn en">'+esc(sec.titleEn)+'</span><span class="qaChipAr" lang="ar">'+(understood?'فهمتها ✓':'الجزء '+(i+1))+'</span></div>'
-      +lines.map((x,pi)=>'<div class="qaPoint"><div class="qaEnTxt">'+esc(x)+'</div>'+((sec.pointsAr&&sec.pointsAr[pi])?'<div class="qaArTxt" lang="ar">'+esc(sec.pointsAr[pi])+'</div>':'')+'</div>').join('')
-      +(sec.formula?'<div class="qaFormula"><b>'+esc(sec.formula)+'</b><span lang="ar">الصيغة اللي تحفظها وتطبقها</span></div>':'')
+      +'<div class="qaHeads"><span class="qaChipEn en">'+esc(sec.titleEn)+'</span><span class="qaChipAr" lang="ar">'+(understood?'فهمتها ✓':'خطوة '+(i+1))+'</span></div>'
+      +lines.slice(0,mainCount).map((x,pi)=>grammarPointHtml(sec,pi,pi)).join('')
+      +(lines.length>mainCount?'<details class="qaMore"><summary>عرض باقي الشرح والأمثلة ('+(lines.length-mainCount)+')</summary>'
+        +lines.slice(mainCount).map((x,pi)=>grammarPointHtml(sec,mainCount+pi,mainCount+pi)).join('')+'</details>':'')
+      +(sec.formula?'<div class="qaFormula"><b>'+grammarHighlight(sec.formula)+'</b><span lang="ar">الصيغة اللي تحفظها وتطبقها</span></div>':'')
       +'<p class="qaXpNote">+2 XP when you understand (up to 80) ⭐ · فهمت '+doneParts+' من '+e.sections.length+'</p></section>'
-      +'<section class="qaExample"><div class="qaExHead"><span class="qaExChip en">Examples</span><span>أمثلة مترجمة</span></div>'
-      +(sec.examples||[]).map((x,ei)=>'<div class="qaExItem"><div class="qaEnTxt">'+esc(x)+'</div>'+(sec.examplesAr&&sec.examplesAr[ei]?'<div class="qaArTxt" lang="ar">'+esc(sec.examplesAr[ei])+'</div>':'')+'</div>').join('')
-      +'</section>'
       +'<div class="qaActions"><button class="qaUnder'+(understood?' on':'')+'" data-fkey="underBtn" aria-pressed="'+understood+'" onclick="toggleUnderstood(\''+l.id+'\','+i+')">'+(understood?'فهمت الجزء ده ✓':'فهمت الجزء ده')+'</button>'
       +(i===e.sections.length-1
         ?'<button class="qaNext" onclick="openGrammarTest()">الاختبار '+ARROW_LEFT+'</button></div>'
@@ -2392,7 +2476,7 @@ function grammarHtml(l){
         +'<button class="sound" id="gs-'+i+'" data-src="'+grammarAudio(l,i)+'" data-fkey="gs-'+i+'" aria-label="اسمع المثال '+(i+1)+'" aria-pressed="false" onclick="playAudio(\''+grammarAudio(l,i)+'\',this)">▶</button></div>').join('')
       +'</details>';
     }
-    if(e.exercises&&e.exercises.length)h+='<button type="button" class="qaTestBtn" onclick="openGrammarTest()">ادخل اختبار القاعدة مباشرة <span>'+e.exercises.length+' سؤال</span></button>';
+    if(e.exercises&&e.exercises.length)h+='<button type="button" class="qaTestCard" onclick="openGrammarTest()" aria-label="ادخل اختبار القاعدة مباشرة، '+e.exercises.length+' سؤال"><img src="img/section-quiz.webp" alt="" loading="lazy"><span class="qaTestTxt"><b>اختبار القاعدة</b><span>'+e.exercises.length+' سؤال · تصحيح فوري مع الشرح</span><span class="qaTestCta">ادخل الاختبار مباشرة '+ARROW_LEFT+'</span></span></button>';
   }
   return h;
 }
