@@ -2,7 +2,7 @@
 const VERSION = 'bac2-v25';
 const CORE = VERSION + '-core';
 const RUNTIME = VERSION + '-runtime'; /* bac2-v25-runtime: also filled by per-unit offline download */
-const PRECACHE = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "fonts/Cairo-400.woff2", "fonts/Cairo-600.woff2", "fonts/Cairo-700.woff2", "fonts/Cairo-900.woff2"];
+const PRECACHE = ["./", "index.html", "download.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "fonts/Cairo-400.woff2", "fonts/Cairo-600.woff2", "fonts/Cairo-700.woff2", "fonts/Cairo-900.woff2"];
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const cache = await caches.open(CORE);
@@ -51,16 +51,19 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
   if (url.pathname.toLowerCase().endsWith('.apk')) return; // download: network only, never cached
+  const isDownload = url.pathname.endsWith('/download') || url.pathname.endsWith('download.html');
   const isPage = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html');
   if (isPage) {
-    // network-first for the page so updates land immediately; cache as offline fallback
+    // network-first for pages so updates land immediately; cache each page
+    // under its OWN key (landing must never overwrite the app shell).
+    const key = isDownload ? 'download.html' : 'index.html';
     e.respondWith(fetch(req).then(res => {
       if (res.ok) {
         const copy = res.clone();
-        caches.open(CORE).then(c => c.put('index.html', copy)).catch(() => {});
+        caches.open(CORE).then(c => c.put(key, copy)).catch(() => {});
       }
       return res;
-    }).catch(() => caches.match('index.html', { ignoreSearch: true })));
+    }).catch(() => caches.match(key, { ignoreSearch: true })));
     return;
   }
   // Cache-first for everything else same-origin (audio/, img/, data/,

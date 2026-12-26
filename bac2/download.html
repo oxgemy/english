@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2Bac — إنجليزي تانية بكالوريا | حمّل التطبيق</title>
+<meta name="description" content="2Bac: منهج إنجليزي تانية بكالوريا (المعاصر، الترم الأول) في تطبيق تفاعلي — 5 وحدات، 20 درسًا، 987 كلمة بنطق أمريكي، قواعد وقراءة وكتابة وتحديات. حمّل APK أوفلاين أو افتح نسخة الويب.">
+<meta name="theme-color" content="#182040">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2Bac — إنجليزي تانية بكالوريا">
+<meta property="og:description" content="كتاب المعاصر اتحوّل لتطبيق تفاعلي: شرح ونطق وأسئلة وتحديات — من غير زحمة. حمّل APK مباشرة أو افتح نسخة الويب.">
+<meta property="og:image" content="icons/icon-512.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:Cairo;src:url(fonts/Cairo-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Cairo;src:url(fonts/Cairo-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Cairo;src:url(fonts/Cairo-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Cairo;src:url(fonts/Cairo-900.woff2) format('woff2');font-weight:900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#182040;--navy2:#232f5c;--red:#b71c1c;--red2:#d32f2f;--cream:#faf4e6;--paper:#fffdf7;--ink:#2b2b33;--muted:#6f6a5e;--line:#e7dcc3;--gold:#f2b705}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.75;overflow-x:clip}
+.topbar{height:10px;background:linear-gradient(90deg,var(--red),var(--red2),var(--red))}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(250,244,230,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+header.site img{width:52px;height:52px;border-radius:13px;box-shadow:0 4px 14px rgba(24,32,64,.25)}
+.brand b{display:block;font-size:1.35rem;font-weight:900;color:var(--navy);line-height:1.15}
+.brand span{font-size:.85rem;color:var(--muted);font-weight:700}
+header.site nav{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+header.site nav a{color:var(--navy);text-decoration:none;font-weight:800;font-size:.95rem;padding:8px 12px;border-radius:999px}
+header.site nav a:hover{background:#f1e6cb}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:900;border-radius:999px;padding:16px 30px;font-size:1.08rem;transition:transform .15s,box-shadow .15s;border:0;cursor:pointer;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn-red{background:linear-gradient(180deg,var(--red2),var(--red));color:#fff;box-shadow:0 10px 24px rgba(183,28,28,.32)}
+.btn-navy{background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff;box-shadow:0 10px 24px rgba(24,32,64,.3)}
+.btn small{font-weight:700;font-size:.82rem;opacity:.88}
+.btn-head{padding:10px 20px;font-size:.95rem}
+.hero{padding:52px 0 30px}
+.kicker{color:var(--red);font-weight:900;letter-spacing:.14em;font-size:1rem}
+.hero h1{font-size:clamp(3.4rem,11vw,6.2rem);font-weight:900;color:var(--navy);line-height:1.02}
+.hero h2{font-size:clamp(1.9rem,6vw,3.1rem);font-weight:900;color:var(--red);line-height:1.25;border-bottom:6px solid var(--navy);display:inline-block;padding-bottom:8px}
+.hero p.lead{margin-top:20px;font-size:clamp(1.08rem,3.4vw,1.35rem);font-weight:700;color:#4c473c;max-width:680px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.cta .btn{flex:1 1 260px}
+.note{margin-top:14px;color:var(--muted);font-weight:700;font-size:.95rem}
+.exam{margin:34px 0 8px;background:var(--paper);border:2px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 16px 38px rgba(24,32,64,.13)}
+.exam .photo{min-height:300px}
+.exam .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.exam .facts{padding:30px 30px 22px}
+.aplus{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:1.3rem;border-radius:10px;padding:2px 26px;margin-bottom:14px}
+.fact{padding:10px 0;border-bottom:1px dashed var(--line)}
+.fact:last-child{border-bottom:0}
+.fact b{display:block;color:var(--navy);font-size:1.28rem;font-weight:900;line-height:1.35}
+.fact span{color:var(--muted);font-weight:700}
+section{padding:44px 0 8px}
+.sec-kicker{color:var(--red);font-weight:900;letter-spacing:.1em;font-size:.92rem}
+section h2.title{color:var(--navy);font-size:clamp(1.7rem,5vw,2.4rem);font-weight:900;line-height:1.3}
+section p.intro{color:#4c473c;font-weight:600;max-width:760px;margin-top:8px;font-size:1.05rem}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:24px}
+.unit{background:var(--paper);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.unit img{width:100%;height:110px;object-fit:cover;display:block}
+.unit div{padding:12px 16px 16px}
+.unit b{color:var(--red);font-weight:900;font-size:.88rem}
+.unit h3{color:var(--navy);font-size:1.02rem;font-weight:900;line-height:1.4;direction:ltr;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:24px}
+.card .num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;font-weight:900;font-size:1.15rem;margin-bottom:12px}
+.card:nth-child(even) .num{background:var(--red)}
+.card h3{color:var(--navy);font-size:1.22rem;font-weight:900}
+.card p{color:#55504a;font-weight:600;margin-top:6px}
+.steps{margin-top:24px;display:grid;gap:14px}
+.step{display:flex;gap:18px;align-items:flex-start;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:20px 22px}
+.step .n{flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900}
+.step h3{color:var(--navy);font-size:1.25rem;font-weight:900}
+.step p{color:#55504a;font-weight:600}
+.lesson-note{margin-top:18px;background:#f3ead2;border:2px dashed #d9c48f;border-radius:16px;padding:18px 22px;font-weight:700;color:#5a4d2a}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:24px}
+.dl .card{padding:28px}
+.dl .tag{display:inline-block;font-weight:900;font-size:.85rem;border-radius:999px;padding:3px 16px;margin-bottom:12px}
+.tag-red{background:#fbe3e3;color:var(--red)}
+.tag-navy{background:#e1e6f5;color:var(--navy)}
+.dl h3{font-size:1.45rem}
+.dl ul{list-style:none;margin:14px 0 20px;display:grid;gap:8px;color:#55504a;font-weight:600}
+.dl ul li::before{content:"✓ ";color:var(--red);font-weight:900}
+.dl .btn{width:100%}
+.faq{margin-top:24px;display:grid;gap:12px}
+details{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px 22px}
+summary{cursor:pointer;font-weight:900;color:var(--navy);font-size:1.08rem}
+details p{color:#55504a;font-weight:600;margin-top:8px}
+.final{margin:52px 0 0;background:linear-gradient(160deg,var(--navy2),var(--navy));border-radius:24px;padding:42px 30px;text-align:center;color:#fff}
+.final h2{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:900}
+.final p{color:#c9d2f2;font-weight:700;margin:10px auto 24px;max-width:560px}
+.final .cta{justify-content:center;margin-top:0}
+.final .btn{flex:0 1 340px}
+.final .btn-navy{background:#fff;color:var(--navy);box-shadow:none}
+footer{padding:34px 0 44px;text-align:center;color:var(--muted);font-weight:700}
+footer b{color:var(--navy)}
+@media(max-width:640px){
+  header.site nav a:not(.btn){display:none}
+  .exam{grid-template-columns:1fr}
+  .exam .photo{min-height:220px;max-height:280px}
+  .hero{padding-top:36px}
+  .step{padding:16px}
+  .step .n{width:46px;height:46px;font-size:1.25rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<header class="site">
+  <div class="wrap">
+    <img src="icons/icon-192.png" alt="أيقونة تطبيق 2Bac" width="52" height="52">
+    <div class="brand"><b>2Bac</b><span>إنجليزي تانية بكالوريا</span></div>
+    <nav>
+      <a href="#idea">فكرة التطبيق</a>
+      <a href="#how">إزاي تستخدمه</a>
+      <a href="#download" class="btn btn-red btn-head">حمّل التطبيق</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="kicker" dir="ltr" style="text-align:right">ENGLISH EXAM</p>
+    <h1 dir="ltr" style="text-align:right">2Bac</h1>
+    <h2>إنجليزي تانية بكالوريا</h2>
+    <p class="lead">كتاب المعاصر اتحوّل لتطبيق تفاعلي: شرح ونطق وأسئلة وتحديات — من غير زحمة. المنهج كله في جيبك، درس ورا درس، لحد ما توصل للامتحان وانت جاهز.</p>
+    <div class="cta">
+      <a class="btn btn-red" href="English-2-Baccalaureate.apk" download>حمّل APK مباشرة — أوفلاين <small>أندرويد · 13.9 MB · v3.4</small></a>
+      <a class="btn btn-navy" href="./">افتح نسخة الويب PWA <small>من غير تثبيت</small></a>
+    </div>
+    <p class="note">من غير حساب ومن غير تسجيل دخول — نزّل وابدأ على طول، وتقدمك بيتحفظ على جهازك.</p>
+
+    <div class="exam">
+      <div class="facts">
+        <span class="aplus" dir="ltr">A+</span>
+        <div class="fact"><b>5 وحدات • 20 درسًا</b><span>منهج المعاصر — الترم الأول كاملًا</span></div>
+        <div class="fact"><b>987 كلمة</b><span>بنطق أمريكي مسجل وجملة مثال لكل كلمة</span></div>
+        <div class="fact"><b>تحدي لكل درس</b><span>واختبار لكل وحدة قبل خط النهاية</span></div>
+        <div class="fact"><b>1,115 مقطع صوت</b><span>كلمات وأمثلة قواعد بصوت واضح</span></div>
+      </div>
+      <div class="photo"><img src="img/lesson-1.1.webp" alt="من دروس التطبيق: Social Media and Self-Image" loading="eager"></div>
+    </div>
+  </div>
+
+  <section id="idea">
+    <p class="sec-kicker">فكرة التطبيق</p>
+    <h2 class="title">المنهج كله… في رحلة من خمسة عوالم</h2>
+    <p class="intro">كل وحدة عالم، وكل درس محطة على الطريق. كل الدروس مفتوحة للإطلاع من أول يوم — مفيش قفل ولا انتظار — لكن الدرس ما بيتحسبش «خلص» إلا لما تنجح في تحديه، فتقدمك اللي شايفه حقيقي مش مجرد تصفح. نجوم وXP وسلسلة أيام بيخلوك ترجع تكمل كل يوم.</p>
+    <div class="units">
+      <div class="unit"><img src="img/lesson-1.1.webp" alt="" loading="lazy"><div><b>الوحدة 1</b><h3>Living Well in a Complex World</h3></div></div>
+      <div class="unit"><img src="img/lesson-2.1.webp" alt="" loading="lazy"><div><b>الوحدة 2</b><h3>Leisure Time</h3></div></div>
+      <div class="unit"><img src="img/lesson-3.1.webp" alt="" loading="lazy"><div><b>الوحدة 3</b><h3>Echoes of the Past</h3></div></div>
+      <div class="unit"><img src="img/lesson-4.1.webp" alt="" loading="lazy"><div><b>الوحدة 4</b><h3>The Power of Choice</h3></div></div>
+      <div class="unit"><img src="img/lesson-5.1.webp" alt="" loading="lazy"><div><b>الوحدة 5</b><h3>The Greenhouse Effect</h3></div></div>
+    </div>
+  </section>
+
+  <section id="features">
+    <p class="sec-kicker">جوّه كل درس</p>
+    <h2 class="title">أربع صفحات… وتحدي يثبّت كل حاجة</h2>
+    <div class="grid">
+      <div class="card"><span class="num">1</span><h3>الكلمات وساحة الكلمات</h3><p>كلمات الدرس بمعانيها ونطقها وجملة مثال مظللة، وساحة ألعاب قصيرة لحفظها: فلاش بالسحب، مطابقة ضد الوقت، أكمل الجملة، وكلماتك الصعبة بتتجمع لوحدها لحد ما تتقنها.</p></div>
+      <div class="card"><span class="num">2</span><h3>القاعدة بالتفصيل</h3><p>كل جزء من القاعدة في بطاقة لوحده، شرح بالإنجليزي مع ترجمة عربية بسيطة جنب كل نقطة ومثال، وعلامة «فهمت الجزء ده»، واختبار قاعدة 16 سؤالًا في صفحة خاصة بيه.</p></div>
+      <div class="card"><span class="num">3</span><h3>القراءة</h3><p>نص الدرس بصورة جميلة وأهم الكلمات مظللة في مكانها، وبعدها أسئلة على النص بتصحيح فوري وشرح لكل إجابة.</p></div>
+      <div class="card"><span class="num">4</span><h3>الكتابة</h3><p>شرح مفصل لكل نقطة بالإنجليزي والعربي، عبارات جاهزة، نموذج كامل، و10 أسئلة على الدرس بأسلوب أسئلة الكتاب.</p></div>
+      <div class="card"><span class="num">5</span><h3>تحدي الدرس واختبار الوحدة</h3><p>20 سؤالًا على الدرس نفسه في آخره، ومحطة اختبار وحدة 20 سؤالًا على الوحدة كلها قبل خط النهاية — مع مراجعة أخطائك بعد كل محاولة.</p></div>
+      <div class="card"><span class="num">6</span><h3>تقدمك قدام عينيك</h3><p>نجوم وXP ومستوى وسلسلة أيام، بحث في الكلمات والدروس والقواعد، مراجعة متباعدة للكلمات، وضع ليلي، وأصوات حركات تقدر تكتمها.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <p class="sec-kicker">طريقة الاستخدام</p>
+    <h2 class="title">ثلاث خطوات وتبدأ</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div><h3>نزّل التطبيق</h3><p>حمّل ملف APK مباشرة من الصفحة دي وثبّته على موبايل الأندرويد — بيشتغل أوفلاين بالكامل بعد التثبيت. أو افتح نسخة الويب PWA من المتصفح وجرّب فورًا، وتقدر تثبّتها على الشاشة الرئيسية من قائمة المتصفح.</p></div></div>
+      <div class="step"><span class="n">2</span><div><h3>اختر وحدتك ودرسك</h3><p>من الرئيسية دوس «كمّل رحلتك» عشان تكمل من مكان ما وقفت، أو ادخل أي وحدة واختار أي درس — كل الدروس مفتوحة للإطلاع، مش لازم تخلص درس عشان تدخل اللي بعده.</p></div></div>
+      <div class="step"><span class="n">3</span><div><h3>اتعلم والعب واختبر</h3><p>جوّه الدرس أربع بطاقات: الكلمات، القاعدة، القراءة، الكتابة — كل واحدة بتفتح في صفحة لوحدها وزر الرجوع بيرجعك للدرس. وفي الآخر تحدي الدرس: انجح فيه عشان المحطة تتعلم إنها خلصت وتاخد نجومك وXP.</p></div></div>
+    </div>
+    <p class="lesson-note">نصيحة مذاكرة: ابدأ بساحة الكلمات خمس دقايق، بعدين القاعدة جزء جزء وعلّم «فهمت»، واختم بتحدي الدرس. ولو غلطت، راجع أخطائك وحاول تاني — نتيجتك الأفضل هي اللي بتتحفظ.</p>
+  </section>
+
+  <section id="download">
+    <p class="sec-kicker">التحميل المباشر</p>
+    <h2 class="title">اختر نسختك وابدأ دلوقتي</h2>
+    <div class="dl">
+      <div class="card">
+        <span class="tag tag-red">الأفضل للمذاكرة اليومية</span>
+        <h3>تطبيق أندرويد APK</h3>
+        <ul>
+          <li>بيشتغل أوفلاين بالكامل: صوت وصور ومنهج جوّه التطبيق</li>
+          <li>من غير حساب ومن غير إعلانات</li>
+          <li>الحجم 13.9 MB — الإصدار v3.4</li>
+        </ul>
+        <a class="btn btn-red" href="English-2-Baccalaureate.apk" download>حمّل APK مباشرة</a>
+        <p class="note">بعد التحميل افتح الملف وثبّته. لو الموبايل طلب إذن التثبيت من المتصفح، وافق مرة واحدة وكمل.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-navy">جرّب فورًا</span>
+        <h3>نسخة الويب PWA</h3>
+        <ul>
+          <li>بتفتح من المتصفح على الموبايل واللابتوب</li>
+          <li>تقدر تثبّتها على الشاشة الرئيسية زي أي تطبيق</li>
+          <li>ونزّل أي وحدة من جوّاها للاستخدام بدون نت</li>
+        </ul>
+        <a class="btn btn-navy" href="./">افتح نسخة الويب</a>
+        <p class="note">أول زيارة خفيفة وسريعة، والمحتوى بيتحمّل على قد استخدامك.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <p class="sec-kicker">أسئلة سريعة</p>
+    <h2 class="title">قبل ما تبدأ</h2>
+    <div class="faq">
+      <details><summary>التطبيق بيشتغل من غير نت؟</summary><p>نسخة APK أيوه، بالكامل: المنهج والصوت والصور جوّه التطبيق. نسخة الويب بتشتغل أونلاين، وتقدر تنزّل كل وحدة لوحدها من جوّه التطبيق عشان تشتغل بدون نت بعد كده.</p></details>
+      <details><summary>محتاج أعمل حساب أو أسجل دخول؟</summary><p>لا. مفيش حسابات ولا تسجيل دخول، وتقدمك بيتحفظ على جهازك نفسه. ومن صفحة «تقدمي» تقدر تعمل نسخة احتياطية من تقدمك وتسترجعها وقت ما تحب.</p></details>
+      <details><summary>الدرس بيتحسب خلص إمتى؟</summary><p>لما تنجح في تحدي الدرس (12 من 20 على الأقل). تصفح الأقسام لوحده مش كفاية، عشان نجومك تعبّر عن فهم حقيقي. وكل درس تقدر تعيد تحديه وتحسّن نتيجتك.</p></details>
+      <details><summary>المحتوى منين؟</summary><p>من كتاب المعاصر — إنجليزي تانية ثانوي (بكالوريا)، الترم الأول: 5 وحدات و20 درسًا، بكلمات الكتاب وقواعده وموضوعات قراءته وكتابته.</p></details>
+      <details><summary>أنا مدرس، أقدر أشاركه مع طلابي؟</summary><p>أيوه، ابعتلهم لينك الصفحة دي وكل طالب يختار APK أو نسخة الويب. التطبيق مناسب للطالب يذاكر لوحده، وللمعلم يعرض منه في الحصة.</p></details>
+    </div>
+  </section>
+
+  <div class="final">
+    <h2>جاهز تبدأ الرحلة؟</h2>
+    <p>خمس وحدات، عشرين محطة، وتحدي في آخر كل درس. أول محطة مستنياك.</p>
+    <div class="cta">
+      <a class="btn btn-red" href="English-2-Baccalaureate.apk" download>حمّل APK — أوفلاين</a>
+      <a class="btn btn-navy" href="./">افتح نسخة الويب</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>2Bac — إنجليزي تانية بكالوريا</b><br>
+    Mr. Mohamed Gamal · منهج المعاصر — الترم الأول · 5 وحدات · 20 درسًا · 987 كلمة
+  </div>
+</footer>
+</body>
+</html>
