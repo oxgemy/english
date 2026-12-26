@@ -661,6 +661,50 @@ body.dark .nav button{color:#bed7cd}body.dark .nav button.on{color:#ffc107;backg
   .playCircle{flex-basis:64px;width:64px;height:64px;font-size:25px}
   .unitA .uImg{flex-basis:31%}.unitA .uBody{padding:14px 13px 12px}.unitA .chev{flex-basis:26px}
 }
+
+/* ---- v3.3 vocab arena: mature secondary-school gamification ---- */
+.arenaEntry{width:100%;text-align:right;border:0;border-radius:18px;padding:17px 18px;margin:0 0 16px;background:linear-gradient(125deg,#073d3a,#0b5a50 62%,#123f5a);color:#fff;display:flex;align-items:center;gap:15px;box-shadow:0 14px 30px #073d3a2b}
+.arenaEntry:active{transform:scale(.99)}
+.arenaEntry .aeBody{flex:1;min-width:0}.arenaEntry h3{margin:0;font-size:19px;line-height:1.45}.arenaEntry p{margin:3px 0 0;color:#d7eee7;font-size:13.5px;line-height:1.7;font-weight:700}
+.arenaRing{--p:0;flex:0 0 62px;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ffc107 calc(var(--p)*1%),rgba(255,255,255,.18) 0);position:relative}
+.arenaRing:before{content:'';position:absolute;inset:6px;border-radius:50%;background:#084640}.arenaRing b{position:relative;z-index:1;font-size:14px}
+.arenaHero{background:linear-gradient(135deg,#062f2c,#0b5a50 58%,#123f5a);color:#fff;border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 16px 34px #073d3a2b}
+.arenaHero h2{margin:0 0 5px;font-size:23px}.arenaHero p{margin:0;color:#d7eee7;line-height:1.8;font-weight:700;font-size:14px}
+.arenaTop{display:flex;align-items:center;gap:16px}.arenaTop .arenaRing{flex-basis:82px;width:82px;height:82px}.arenaTop .arenaRing b{font-size:17px}
+.arenaStats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.arenaStat{background:#fff;border:1.5px solid #dbe7e2;border-radius:14px;padding:10px 5px;text-align:center}.arenaStat b{display:block;font-size:18px;color:#084640}.arenaStat span{font-size:11.5px;color:#5a6d66;font-weight:800}
+.arenaModes{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:12px 0 16px}
+.arenaMode{text-align:right;background:#fff;border:1.5px solid #dbe7e2;border-top:4px solid var(--ac,#0f766e);border-radius:16px;padding:15px;min-height:132px;box-shadow:0 8px 20px #173b3312}
+.arenaMode:active{transform:scale(.985)}.arenaMode .amKicker{font-size:11px;font-weight:900;color:var(--ac,#0f766e);letter-spacing:.4px}.arenaMode h3{margin:3px 0 5px;font-size:17px;color:#12332e}.arenaMode p{margin:0;color:#5a6d66;font-size:13px;line-height:1.7;font-weight:700}.arenaMode .amBest{display:block;margin-top:9px;font-size:12px;font-weight:900;color:#8a5a00}
+.arenaPanel{background:#fff;border:1.5px solid #dbe7e2;border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:0 10px 24px #173b3310}
+.arenaPanel h3{margin:0 0 8px;font-size:17px;color:#084640}.arenaPanel p{color:#5a6d66;line-height:1.8;font-weight:700;font-size:14px}
+.hardList{display:grid;gap:8px}.hardRow{display:flex;align-items:center;gap:10px;border:1px solid #f0d9b5;background:#fffaf0;border-radius:12px;padding:9px 11px}.hardRow .wordBody{flex:1;min-width:0}.hardRow small{color:#8a5a00;font-weight:900;white-space:nowrap}
+.arenaHud{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.arenaChip{background:#eef7f4;border:1.5px solid #cfe3dc;color:#084640;border-radius:999px;padding:7px 13px;font-weight:900;font-size:13px}.arenaChip.gold{background:#fff7e0;border-color:#f0d98c;color:#7c4a03}.arenaChip.time{background:#eef2ff;border-color:#c7d2fe;color:#3730a3}
+.flashCard{position:relative;min-height:330px;border-radius:20px;background:linear-gradient(155deg,#073d3a,#0b5a50 60%,#123f5a);color:#fff;padding:24px 20px 76px;text-align:center;box-shadow:0 18px 38px #073d3a30;touch-action:pan-y;user-select:none;overflow:hidden}
+.flashCard:before{content:'';position:absolute;width:220px;height:220px;border-radius:50%;border:34px solid rgba(255,193,7,.13);left:-90px;top:-90px}
+.flashCard .fcLevel{position:relative;display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 13px;font-size:12px;font-weight:900}
+.flashWord{position:relative;direction:ltr;font-size:38px;font-weight:900;line-height:1.25;margin:42px 0 8px;overflow-wrap:break-word}
+.flashPos{position:relative;color:#ffd54f;font-weight:900;direction:ltr}
+.flashReveal{position:relative;margin-top:24px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:15px}
+.flashReveal .meaning{font-size:21px;font-weight:900}.flashReveal .ex{direction:ltr;text-align:left;line-height:1.75;margin-top:9px;color:#eef7f2;font-size:15px}.flashReveal mark{background:#ffc107;color:#322300;border-radius:4px;padding:0 3px}
+.flashHint{position:relative;margin-top:34px;color:#d7eee7;font-weight:800;line-height:1.8}
+.flashAudio{position:absolute;inset-inline-start:16px;bottom:16px;width:52px;height:52px;border-radius:50%;border:0;background:#ffc107;color:#322300;font-size:20px;font-weight:900;z-index:2}
+.flashFlip{position:absolute;inset-inline-end:16px;bottom:16px;min-height:52px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;padding:0 18px;font-weight:900;z-index:2}
+.arenaActions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:13px}.arenaActions button{min-height:58px;border-radius:15px;border:2px solid #cfe3dc;background:#fff;font-weight:900;font-size:16px}.arenaActions .still{border-color:#f3b3a7;color:#b91c1c;background:#fff7f4}.arenaActions .know{border:0;background:#0f766e;color:#fff;box-shadow:0 5px 0 #084640}
+.matchGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.matchCol{display:grid;gap:10px;align-content:start}.matchCol h3{margin:0;text-align:center;font-size:14px;color:#5a6d66}
+.matchBtn{min-height:64px;border-radius:14px;border:2px solid #dbe7e2;background:#fff;padding:9px;font-weight:900;line-height:1.55;overflow-wrap:break-word}.matchBtn.en{direction:ltr}.matchBtn.sel{border-color:#f59e0b;background:#fff7e0;transform:scale(1.02)}.matchBtn.done{border-color:#16a34a;background:#dcfce7;color:#166534;opacity:.72}.matchBtn.bad{border-color:#dc2626;background:#fee2e2;color:#991b1b}
+.sentenceBox{direction:ltr;text-align:left;background:#f7fbff;border:1.5px solid #dbeafe;border-radius:16px;padding:19px;font-size:19px;line-height:1.85;font-weight:700;margin-bottom:14px}.sentenceBlank{display:inline-block;min-width:92px;border-bottom:3px solid #f59e0b;color:#b45309;text-align:center;font-weight:900}
+.arenaOpts{display:grid;gap:10px}.arenaOpt{min-height:56px;border-radius:14px;border:2px solid #dbe7e2;background:#fff;padding:10px 15px;font-weight:900;direction:ltr;text-align:left}.arenaOpt.right{border-color:#16a34a;background:#dcfce7;color:#166534}.arenaOpt.wrong{border-color:#dc2626;background:#fee2e2;color:#991b1b}.arenaOpt:disabled{opacity:1}
+.arenaFeedback{margin-top:13px;border-radius:14px;padding:14px 16px;line-height:1.8;font-weight:800}.arenaFeedback.good{background:#dcfce7;color:#166534}.arenaFeedback.bad{background:#fee2e2;color:#991b1b}
+.arenaPrimary{width:100%;min-height:56px;border:0;border-radius:15px;background:#0f766e;color:#fff;font-weight:900;font-size:16px;margin-top:13px;box-shadow:0 5px 0 #084640}.arenaGhost{width:100%;min-height:52px;border-radius:15px;border:2px solid #cfe3dc;background:#fff;color:#084640;font-weight:900;margin-top:10px}
+.arenaDone{text-align:center;padding:8px 2px}.arenaDone .score{font-size:46px;font-weight:900;color:#084640;line-height:1.2}.arenaDone p{color:#5a6d66;line-height:1.85;font-weight:800}
+body.dark .arenaStat,body.dark .arenaMode,body.dark .arenaPanel,body.dark .matchBtn,body.dark .arenaOpt,body.dark .arenaGhost,body.dark .arenaActions button{background:#162b24;border-color:#2a463b;color:#e8f2ee}
+body.dark .arenaStat b,body.dark .arenaMode h3,body.dark .arenaPanel h3,body.dark .arenaDone .score{color:#99f6e4}
+body.dark .arenaStat span,body.dark .arenaMode p,body.dark .arenaPanel p,body.dark .matchCol h3,body.dark .arenaDone p{color:#b7cdc4}
+body.dark .hardRow{background:#2b2410;border-color:#92600a}body.dark .sentenceBox{background:#10201a;border-color:#2a463b;color:#e8f2ee}
+body.dark .matchBtn.sel{background:#2b2410}body.dark .matchBtn.done,body.dark .arenaOpt.right{background:#14532d;color:#dcfce7}body.dark .matchBtn.bad,body.dark .arenaOpt.wrong{background:#4c1d1d;color:#fee2e2}
+@media(max-width:360px){.arenaStats{grid-template-columns:repeat(2,1fr)}.arenaModes{grid-template-columns:1fr}.flashWord{font-size:32px}.matchGrid{gap:10px}.matchBtn{font-size:14px;padding:7px}}
+@media(min-width:900px){.arenaModes{grid-template-columns:repeat(4,1fr)}.arenaMode{min-height:150px}.flashCard{max-width:640px;margin:auto}.arenaActions{max-width:640px;margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -713,7 +757,7 @@ function sanitizeState(raw){
   raw=plainObj(raw);
   const st={v:3,done:{},challenge:{},lessonChallenge:{},best:{grammarEx:{},reading:{},writingEx:{}},
     known:{},writing:{},quiz:{},unitQuiz:{},reading:{},grammarEx:{},writingEx:{},visited:{},
-    understood:{},writingChecks:{},attempts:{},legacyXpBonus:0,installLater:0,dark:false,uiSound:true,activity:{},review:{}};
+    understood:{},writingChecks:{},attempts:{},legacyXpBonus:0,installLater:0,dark:false,uiSound:true,activity:{},review:{},arena:{words:{},best:{}}};
   const flagMap=(dst,src)=>{Object.keys(plainObj(src)).forEach(k=>{if(plainObj(src)[k])dst[String(k)]=1;});};
   flagMap(st.known,raw.known);flagMap(st.understood,raw.understood);flagMap(st.writingChecks,raw.writingChecks);
   Object.keys(plainObj(raw.writing)).forEach(k=>{if(typeof raw.writing[k]==='string')st.writing[k]=raw.writing[k].slice(0,20000);});
@@ -749,6 +793,11 @@ function sanitizeState(raw){
   Object.keys(plainObj(raw.activity)).forEach(k=>{if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&raw.activity[k])st.activity[k]=1;});
   Object.keys(plainObj(raw.review)).forEach(k=>{const d=plainObj(raw.review[k]);
     if(d&&typeof d==='object')st.review[String(k)]={box:num(d.box,0,3),due:num(d.due,0,Date.now()+365*86400000)};});
+  const rawArena=plainObj(raw.arena);
+  Object.keys(plainObj(rawArena.words)).forEach(k=>{const d=plainObj(rawArena.words[k]);
+    if(d&&typeof d==='object')st.arena.words[String(k)]={level:num(d.level,0,5),correct:num(d.correct,0,100000),
+      wrong:num(d.wrong,0,100000),misses:num(d.misses,0,100000),last:num(d.last,0,Date.now()+86400000)};});
+  Object.keys(plainObj(rawArena.best)).forEach(k=>{st.arena.best[String(k)]=num(rawArena.best[k],0,100000);});
   st._wasV2=raw.v===2;st._wasV3=raw.v===3;
   return st;
 }
@@ -825,7 +874,7 @@ const knownCount=()=>Object.keys(state.known).length;
 const understoodCount=()=>Object.keys(state.understood||{}).length;
 const xp=()=>Object.values(state.challenge).reduce((s,d)=>s+d.xp,0)
   +Object.values(state.lessonChallenge||{}).reduce((s,d)=>s+d.xp,0)+bestXp()
-  +Math.min(100,knownCount())+Math.min(80,understoodCount()*2)+(state.legacyXpBonus||0);
+  +Math.min(100,knownCount())+Math.min(80,understoodCount()*2)+arenaXp()+(state.legacyXpBonus||0);
 const level=()=>Math.floor(xp()/200)+1;
 const starsHtml=n=>'<span class="stars" role="img" aria-label="'+n+' من 3 نجوم">'+'★'.repeat(n)+'<span class="off" aria-hidden="true">'+'★'.repeat(3-n)+'</span></span>';
 const isUnlocked=()=>true; /* all lessons open for browsing; stars/XP still earned by finishing */
@@ -947,6 +996,7 @@ function dueReviewHtml(){
 function reviewWord(k,knownIt){
   const cur=(state.review||{})[k]||{box:0};
   scheduleReview(k,knownIt?Math.min(3,cur.box+1):0);
+  recordArena(k,knownIt);
   if(knownIt)state.known[k]=1;
   recordActivity();save();rerenderInPlace();
   toast(knownIt?'تمام! المراجعة الجاية بعد '+REVIEW_DAYS[state.review[k].box]+' يوم 🔁':'ولا يهمك، هنقابلها بكرة تاني 💪');
@@ -1073,7 +1123,7 @@ function rewardReviewMistakes(){
   if(histDepth>0)history.back();else{reward=null;rerenderInPlace();}
 }
 /* ---------- v2.6: offline unit download (Cache Storage) ---------- */
-const OFFLINE_CACHE='bac2-v23-runtime';
+const OFFLINE_CACHE='bac2-v24-runtime';
 let offlineStatus={},manifestCache=null;
 const fmtBytes=b=>!b?'':b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
 function manifestEntry(manifest,unit){
@@ -1258,7 +1308,7 @@ window.addEventListener('scroll',()=>{
     try{history.replaceState(entryState(),'',location.hash);}catch(e){}},200);
 },{passive:true});
 function navigate(v,t,mode){
-  stopAllTimers();partialDialog=null;
+  stopAllTimers();stopArenaTimer();partialDialog=null;
   rememberScroll();
   view=v;if(t)tab=t;reward=null;stopAudio();
   if(mode==='push'){histDepth++;try{history.pushState(entryState({scroll:0}),'',hashFor(v,tab));}catch(e){}}
@@ -1302,10 +1352,11 @@ function openGrammarTest(){
   navigate({name:'section',u:view.u,l:view.l},'grammarTest','push');
 }
 function backToGrammar(){goBack(()=>navigate({name:'section',u:view.u,l:view.l},'grammar','replace'));}
+function backToVocab(){stopArenaTimer();goBack(()=>navigate({name:'section',u:view.u,l:view.l},'vocab','replace'));}
 function backBtn(action,label){return '<button class="back" aria-label="'+(label||'رجوع')+'" onclick="'+action+'">‹</button>';}
 window.addEventListener('popstate',e=>{
   if(!booted)return;
-  stopAudio();stopAllTimers();partialDialog=null;
+  stopAudio();stopAllTimers();stopArenaTimer();partialDialog=null;
   const st=e.state||null;
   if(st&&st.view){view=st.view;tab=st.tab||'vocab';
     if(typeof st.grammarPage==='number')grammarPage=st.grammarPage;
@@ -1327,7 +1378,7 @@ function parseHash(){
     let rest=parts.slice(1),foundTab=null,gp=0;
     const last=rest[rest.length-1],prev=rest[rest.length-2];
     if(prev==='grammar'&&/^\d+$/.test(last)){foundTab='grammar';gp=Math.max(0,parseInt(last,10)-1);rest=rest.slice(0,-2);}
-    else if(['vocab','grammar','grammar-test','reading','writing','quiz'].includes(last)&&rest.length>1){
+    else if(['vocab','arena','grammar','grammar-test','reading','writing','quiz'].includes(last)&&rest.length>1){
       foundTab=(last==='grammar-test'?'grammarTest':last);rest=rest.slice(0,-1);
     }
     const id=rest.join('/');
@@ -1399,7 +1450,7 @@ function homeHtml(){
     +'<div class="topActions">'+soundBtnHtml()+darkBtnHtml()+'<div class="avatar" aria-hidden="true"><img src="icons/icon-192.png" alt=""></div></div></div>'
     +'<h1 dir="ltr">2Bac<span class="gold">إنجليزي تانية بكالوريا</span></h1>'
     +'<p class="heroSub">رحلة من خمسة عوالم… كل محطة تقربك من الامتحان</p>'
-    +'<p class="heroBrand">Mr. Mohamed Gamal · v3.2</p></div></section>'
+    +'<p class="heroBrand">Mr. Mohamed Gamal · v3.3</p></div></section>'
     +nextHtml
     +'<div class="homeHud">'+hudHtml()+'</div>'
     +dueReviewHtml()+installCardHtml()
@@ -1552,6 +1603,12 @@ function sectionHtml(){
       +'<button class="ghostBtn" onclick="backToGrammar()">‹ رجوع لشرح القاعدة</button>'
       +'<button class="ghostBtn" onclick="backToLesson()">‹ رجوع للدرس '+esc(l.id)+'</button>';
   }
+  if(tab==='arena'){
+    return '<div class="head secHead">'+backBtn('backToVocab()','رجوع للكلمات')
+      +'<div><h1>ساحة الكلمات</h1><p>الدرس '+esc(l.id)+' · <span dir="ltr">'+esc(l.title)+'</span></p></div></div>'
+      +'<section class="panel" id="panel">'+arenaHtml(l)+'</section>'
+      +'<button class="ghostBtn" onclick="backToVocab()">‹ رجوع لكلمات الدرس '+esc(l.id)+'</button>';
+  }
   const m=MISSIONS.find(x=>x[0]===tab)||MISSIONS[0];
   return '<div class="head secHead">'+backBtn('backToLesson()','رجوع للدرس')
     +'<div><h1>'+m[3]+' '+m[1]+'</h1><p>الدرس '+esc(l.id)+' · <span dir="ltr">'+esc(l.title)+'</span></p></div></div>'
@@ -1573,7 +1630,7 @@ function vocabHtml(l){
       +'</div>';
   }).join('');
   const playLabel=playQueue?'⏸ وقّف التشغيل':'▶ شغّل الكل';
-  return '<h2>🔊 الكلمات</h2>'
+  return '<h2>🔊 الكلمات</h2>'+arenaEntryHtml(l)
     +'<div class="toolbar"><button class="tool" id="playAllBtn" data-label="▶ شغّل الكل" data-fkey="playAll" onclick="playAll(\'vocab\')">'+playLabel+'</button>'
     +'<button class="tool'+(hideMeanings?' on':'')+'" data-fkey="hideMean" aria-pressed="'+hideMeanings+'" onclick="toggleHideMeanings()">'+(hideMeanings?'👀 اظهر المعاني':'🙈 اخفي المعاني')+'</button></div>'
     +'<p class="countLine">عارف '+knownHere+' من '+l.vocab.length+' كلمة · كل كلمة عارفها +1 XP لحد 100'+(hideMeanings?' · دوس على أي كلمة (أو Enter) عشان تشوف معناها':'')+'</p>'
@@ -1582,10 +1639,292 @@ function vocabHtml(l){
 function revealMeaning(i){if(revealed[i])delete revealed[i];else revealed[i]=1;rerenderInPlace('reveal-'+i);}
 function toggleHideMeanings(){hideMeanings=!hideMeanings;revealed={};rerenderInPlace('hideMean');}
 function toggleKnown(k){
-  if(state.known[k]){delete state.known[k];if(state.review)delete state.review[k];}
-  else{state.known[k]=1;scheduleReview(k,0);recordActivity();}
+  if(state.known[k]){delete state.known[k];if(state.review)delete state.review[k];
+    const aw=arenaWord(k);aw.level=Math.min(aw.level,1);aw.misses++;aw.last=Date.now();}
+  else{state.known[k]=1;scheduleReview(k,0);recordActivity();
+    const aw=arenaWord(k);aw.level=Math.max(aw.level,2);aw.last=Date.now();}
   save();rerenderInPlace('known-'+k.split(':').pop());
 }
+
+/* ---------- v3.3: vocab arena (secondary-school gamification) ----------
+   One entry inside the lesson vocabulary page. Four mature training
+   modes share one mastery model: level 0 new, 1-2 learning, 3-5 mastered.
+   Wrong answers automatically collect a word into «كلماتي الصعبة»;
+   correct answers raise mastery and reduce its hard count. Arena XP is
+   1 XP per mastered word, capped at 150, so replaying cannot farm XP. */
+let arena=null,arenaTimer=null,flashPointer=null;
+function arenaStore(){state.arena=state.arena||{words:{},best:{}};state.arena.words=state.arena.words||{};state.arena.best=state.arena.best||{};return state.arena;}
+function arenaWord(k){const a=arenaStore();if(!a.words[k])a.words[k]={level:0,correct:0,wrong:0,misses:0,last:0};return a.words[k];}
+function arenaLevel(k){const w=arenaStore().words[k];return w?w.level:0;}
+function seedArenaForKnown(){let seeded=false;Object.keys(state.known||{}).forEach(k=>{
+  if(!arenaStore().words[k]){const box=(state.review&&state.review[k]&&state.review[k].box)||0;
+    arenaStore().words[k]={level:box>=2?3:2,correct:0,wrong:0,misses:0,last:0};seeded=true;}});return seeded;}
+function arenaEntries(lesson){
+  if(lesson)return lesson.vocab.map((v,i)=>({k:lesson.id+':'+i,lesson:lesson,v:v,i:i}));
+  return allLessons().flatMap(x=>x.lesson.vocab.map((v,i)=>({k:x.lesson.id+':'+i,lesson:x.lesson,v:v,i:i})));
+}
+function arenaStats(lesson){
+  const rows=arenaEntries(lesson);let mastered=0,learning=0,hard=0;
+  rows.forEach(x=>{const w=arenaStore().words[x.k],lv=w?w.level:0;
+    if(lv>=3)mastered++;else if(lv>0)learning++;
+    if(w&&w.misses>0&&lv<3)hard++;});
+  return {total:rows.length,mastered:mastered,learning:learning,hard:hard,
+    fresh:rows.length-mastered-learning,pct:rows.length?Math.round(mastered/rows.length*100):0};
+}
+function arenaMasteredCount(){return arenaStats(null).mastered;}
+function arenaXp(){return Math.min(150,arenaMasteredCount());}
+function arenaHardEntries(){
+  return arenaEntries(null).filter(x=>{const w=arenaStore().words[x.k];return w&&w.misses>0&&w.level<3;})
+    .sort((a,b)=>(arenaStore().words[b.k].misses-arenaStore().words[a.k].misses)
+      ||(arenaStore().words[b.k].last-arenaStore().words[a.k].last));
+}
+function recordArena(k,correct){
+  const w=arenaWord(k);w.last=Date.now();
+  if(correct){w.correct++;w.level=Math.min(5,w.level+1);w.misses=Math.max(0,w.misses-1);
+    if(w.level>=2){state.known[k]=1;if(!state.review||!state.review[k])scheduleReview(k,0);}}
+  else{w.wrong++;w.misses++;w.level=Math.max(0,w.level-1);}
+  recordActivity();return w;
+}
+function arenaBest(mode,lessonId){return arenaStore().best[mode+':'+lessonId]||0;}
+function recordArenaBest(mode,lessonId,score){
+  const key=mode+':'+lessonId,prev=arenaStore().best[key]||0;
+  if(score>prev)arenaStore().best[key]=score;
+  return Math.max(prev,score);
+}
+function arenaShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function arenaPriority(rows){
+  return rows.slice().sort((a,b)=>{
+    const wa=arenaStore().words[a.k]||{level:0,misses:0},wb=arenaStore().words[b.k]||{level:0,misses:0};
+    return ((wb.misses>0&&wb.level<3)-(wa.misses>0&&wa.level<3))||(wa.level-wb.level)||(Math.random()-.5);
+  });
+}
+function arenaEntryHtml(l){
+  const st=arenaStats(l),hard=arenaHardEntries().length;
+  return '<button class="arenaEntry" data-fkey="arenaEntry" onclick="openSection(\'arena\')" aria-label="افتح ساحة الكلمات">'
+    +'<span class="arenaRing" style="--p:'+st.pct+'" aria-hidden="true"><b>'+st.pct+'%</b></span>'
+    +'<span class="aeBody"><h3>ساحة الكلمات</h3><p>فلاش بالسحب · مطابقة ضد الوقت · أكمل الجملة · كلماتي الصعبة'
+    +(hard?' ('+hard+')':'')+'<br>أتقنت '+st.mastered+' من '+st.total+' كلمة في الدرس ده</p></span>'
+    +'<span aria-hidden="true" style="font-size:24px">‹</span></button>';
+}
+function arenaModeCard(mode,kicker,title,desc,color,l){
+  const best=arenaBest(mode,l.id);
+  return '<button class="arenaMode" style="--ac:'+color+'" data-fkey="arena-'+mode+'" onclick="startArena(\''+mode+'\')">'
+    +'<span class="amKicker">'+kicker+'</span><h3>'+title+'</h3><p>'+desc+'</p>'
+    +'<span class="amBest">'+(best?'أفضل نتيجة: '+best:'ابدأ أول جولة')+'</span></button>';
+}
+function arenaHubHtml(l){
+  const st=arenaStats(l),all=arenaStats(null),hard=arenaHardEntries();
+  const hardRows=hard.slice(0,6).map(x=>{const w=arenaStore().words[x.k];
+    return '<div class="hardRow"><button class="sound" data-src="'+vocabAudio(x.lesson,x.i)+'" aria-label="اسمع نطق '+esc(x.v.w)+'" aria-pressed="false" onclick="playAudio(\''+vocabAudio(x.lesson,x.i)+'\',this)">▶</button>'
+      +'<div class="wordBody"><b lang="en" dir="ltr">'+esc(x.v.w)+'</b><span class="meaning">'+esc(x.v.ar)+' · درس '+esc(x.lesson.id)+'</span></div>'
+      +'<small>غلط '+w.misses+' مرة</small></div>';}).join('');
+  return '<section class="arenaHero"><div class="arenaTop">'
+    +'<span class="arenaRing" style="--p:'+st.pct+'" role="img" aria-label="إتقان كلمات الدرس '+st.pct+' بالمئة"><b>'+st.pct+'%</b></span>'
+    +'<div><h2>تدرّب لحد ما الكلمة تثبت</h2><p>كل إجابة صح ترفع إتقان الكلمة، وكل غلطة تبعتها تلقائيًا لقائمة كلماتك الصعبة. الإتقان بيتحسب من أدائك الحقيقي، مش من علامة بتحطها بنفسك.</p></div></div></section>'
+    +'<div class="arenaStats">'
+    +'<div class="arenaStat"><b>'+st.mastered+'</b><span>متقنة في الدرس</span></div>'
+    +'<div class="arenaStat"><b>'+st.learning+'</b><span>لسه بتتعلمها</span></div>'
+    +'<div class="arenaStat"><b>'+hard.length+'</b><span>كلمات صعبة</span></div>'
+    +'<div class="arenaStat"><b>'+all.mastered+'/'+all.total+'</b><span>إتقان المنهج</span></div></div>'
+    +'<div class="arenaModes">'
+    +arenaModeCard('flash','FLASH · 15','فلاش بالسحب','اسحب يمين لو عارفها وشمال لو لسه، واقلب البطاقة للمعنى والمثال.','#0f766e',l)
+    +arenaModeCard('match','MATCH · 60s','المطابقة السريعة','وصّل 6 كلمات بمعانيها قبل ما الوقت يخلص.','#2563eb',l)
+    +arenaModeCard('sentence','CONTEXT · 10','أكمل الجملة','اختار الكلمة الناقصة من جملة المثال، زي سياق الامتحان.','#9333ea',l)
+    +arenaModeCard('hard','HARD WORDS','كلماتي الصعبة',hard.length?'راجع '+hard.length+' كلمة غلطت فيها لحد ما تخرج من القائمة.':'مفيش كلمات صعبة دلوقتي. أي غلطة هتظهر هنا تلقائيًا.','#ea580c',l)
+    +'</div>'
+    +'<section class="arenaPanel"><h3>خريطة الإتقان</h3><p>أتقنت '+all.mastered+' من '+all.total+' كلمة في المنهج كله ('+all.pct+'%) · مكافأة الإتقان '+arenaXp()+' XP من حد أقصى 150. محطاتك الجاية: 100 ثم 250 ثم 500 كلمة متقنة.</p>'
+    +'<span class="bar"><i style="width:'+all.pct+'%"></i></span></section>'
+    +(hard.length?'<section class="arenaPanel"><h3>كلماتي الصعبة</h3><p>دي الكلمات اللي محتاجة تركيزك دلوقتي، مرتبة بعدد مرات الغلط.</p><div class="hardList">'+hardRows+'</div>'
+      +(hard.length>6?'<p>و'+(hard.length-6)+' كلمة تانية في جولة المراجعة.</p>':'')
+      +'<button class="arenaPrimary" onclick="startArena(\'hard\')">ابدأ مراجعة الكلمات الصعبة</button></section>':'');
+}
+function startArena(mode){
+  stopArenaTimer();stopAudio();
+  const l=UNITS[view.u].lessons[view.l];
+  if(mode==='hard'&&!arenaHardEntries().length){toast('مفيش كلمات صعبة دلوقتي، برافو عليك');return;}
+  let queue=[];
+  if(mode==='match'){
+    const seenW=new Set(),seenA=new Set();
+    queue=arenaPriority(arenaEntries(l)).filter(x=>{
+      const w=x.v.w.toLowerCase(),a=x.v.ar.trim();
+      if(seenW.has(w)||seenA.has(a))return false;seenW.add(w);seenA.add(a);return true;
+    }).slice(0,6);
+  }else if(mode==='sentence'){
+    queue=arenaPriority(arenaEntries(l).filter(x=>l.vocabExamples&&l.vocabExamples[x.i])).slice(0,10)
+      .map(x=>{
+        const seen=new Set([x.v.w.toLowerCase()]),opts=[x];
+        arenaShuffle(arenaEntries(l)).forEach(y=>{const w=y.v.w.toLowerCase();
+          if(opts.length<4&&!seen.has(w)){seen.add(w);opts.push(y);}});
+        return Object.assign({},x,{options:arenaShuffle(opts)});
+      });
+  }else if(mode==='hard'){
+    queue=arenaHardEntries().slice(0,15);
+  }else{
+    queue=arenaPriority(arenaEntries(l)).slice(0,15);
+  }
+  arena={mode:mode,lessonId:l.id,queue:queue,index:0,flipped:false,score:0,correct:0,wrong:0,
+    combo:0,bestCombo:0,done:false,selectedWord:null,matched:{},badPair:null,
+    meanings:mode==='match'?arenaShuffle(queue):[],seconds:60,answered:null,startedAt:Date.now()};
+  rerenderInPlace('arenaFirst');
+  ensureArenaTimer();
+}
+function arenaExit(){stopArenaTimer();arena=null;rerenderInPlace('arena-flash');}
+function arenaFinish(){
+  if(!arena||arena.done)return;
+  stopArenaTimer();arena.done=true;
+  if(arena.mode==='match')arena.score=Math.max(0,Object.keys(arena.matched).length*100+arena.seconds*5-arena.wrong*15);
+  else if(arena.mode==='sentence')arena.score=arena.correct*10+arena.bestCombo*2;
+  else arena.score=arena.correct*10+arena.bestCombo*2;
+  arena.best=recordArenaBest(arena.mode,arena.lessonId,arena.score);
+  recordActivity();save();uiSound('complete');
+}
+function arenaDoneHtml(l){
+  const total=arena.mode==='match'?arena.queue.length:arena.queue.length;
+  const title=arena.mode==='match'?'خلصت المطابقة':arena.mode==='sentence'?'خلصت أكمل الجملة':arena.mode==='hard'?'خلصت مراجعة الصعب':'خلصت جولة الفلاش';
+  return '<section class="arenaPanel arenaDone"><p>'+title+'</p><div class="score">'+arena.score+'</div>'
+    +'<p>صح '+arena.correct+' من '+total+' · أطول سلسلة إجابات صح '+arena.bestCombo
+    +'<br>أفضل نتيجة ليك في الوضع ده: '+arena.best+' · كلمات صعبة متبقية: '+arenaHardEntries().length+'</p>'
+    +'<button class="arenaPrimary" data-fkey="arenaFirst" onclick="startArena(\''+arena.mode+'\')">العب جولة جديدة</button>'
+    +'<button class="arenaGhost" onclick="arenaExit()">رجوع لساحة الكلمات</button>'
+    +'<button class="arenaGhost" onclick="backToVocab()">رجوع لقائمة الكلمات</button></section>';
+}
+function arenaHudHtml(label){
+  const total=arena.queue.length,current=Math.min(arena.index+1,total);
+  return '<div class="arenaHud"><span class="arenaChip">'+label+'</span>'
+    +(arena.mode==='match'?'<span class="arenaChip time" id="arenaClock" aria-live="off">⏱ '+arena.seconds+' ثانية</span>'
+      :'<span class="arenaChip">'+current+' من '+total+'</span>')
+    +'<span class="arenaChip gold">سلسلة صح ×'+arena.combo+'</span>'
+    +'<span class="arenaChip">صح '+arena.correct+'</span></div>'
+    +'<span class="bar" style="margin-bottom:14px"><i style="width:'+Math.round((arena.mode==='match'?Object.keys(arena.matched).length:arena.index)/Math.max(1,total)*100)+'%"></i></span>';
+}
+function flashHtml(l){
+  const x=arena.queue[arena.index];if(!x){arenaFinish();return arenaDoneHtml(l);}
+  const lv=arenaLevel(x.k),ex=x.lesson.vocabExamples&&x.lesson.vocabExamples[x.i];
+  const exHtml=ex?esc(ex).replace(/\[\[([^\]]+)\]\]/g,'<mark>$1</mark>'):'';
+  return arenaHudHtml(arena.mode==='hard'?'كلماتي الصعبة':'فلاش بالسحب')
+    +'<article class="flashCard" id="flashCard" aria-label="بطاقة كلمة '+esc(x.v.w)+'">'
+    +'<span class="fcLevel">إتقان '+lv+'/5 · درس '+esc(x.lesson.id)+'</span>'
+    +'<div class="flashWord" lang="en">'+esc(x.v.w)+'</div>'
+    +(arena.flipped
+      ?'<div class="flashReveal"><div class="meaning">'+esc(x.v.ar)+'</div>'+(exHtml?'<div class="ex" lang="en">'+exHtml+'</div>':'')+'</div>'
+      :'<p class="flashHint">حاول تفتكر المعنى قبل ما تقلب البطاقة.<br>اسحب يمين لو عارفها، وشمال لو لسه.</p>')
+    +'<button class="flashAudio" data-src="'+vocabAudio(x.lesson,x.i)+'" aria-label="اسمع نطق '+esc(x.v.w)+'" aria-pressed="false" onclick="playAudio(\''+vocabAudio(x.lesson,x.i)+'\',this)">▶</button>'
+    +'<button class="flashFlip" data-fkey="arenaFirst" aria-pressed="'+arena.flipped+'" onclick="flipFlash()">'+(arena.flipped?'اخفي المعنى':'اقلب البطاقة')+'</button></article>'
+    +'<div class="arenaActions"><button class="still" onclick="answerFlash(false)">لسه ←</button>'
+    +'<button class="know" onclick="answerFlash(true)">عارفها →</button></div>'
+    +'<button class="arenaGhost" onclick="arenaExit()">خروج من الجولة</button>';
+}
+function flipFlash(){arena.flipped=!arena.flipped;rerenderInPlace('arenaFirst');}
+function answerFlash(knownIt){
+  const x=arena.queue[arena.index];if(!x)return;
+  recordArena(x.k,knownIt);
+  if(knownIt){arena.correct++;arena.combo++;arena.bestCombo=Math.max(arena.bestCombo,arena.combo);uiSound('correct');}
+  else{arena.wrong++;arena.combo=0;uiSound('wrong');}
+  arena.index++;arena.flipped=false;save();
+  if(arena.index>=arena.queue.length)arenaFinish();
+  rerenderInPlace('arenaFirst');
+}
+function matchHtml(l){
+  const matchedCount=Object.keys(arena.matched).length;
+  const words=arena.queue.map(x=>'<button lang="en" data-fkey="match-'+x.i+'" '
+    +(arena.matched[x.k]?'disabled':'')+' aria-pressed="'+(arena.selectedWord===x.k)+'" '
+    +'class="matchBtn en'+(arena.selectedWord===x.k?' sel':'')+(arena.matched[x.k]?' done':'')+(arena.badPair===x.k?' bad':'')+'" '
+    +'onclick="pickMatchWord(\''+x.k+'\')">'+esc(x.v.w)+(arena.matched[x.k]?' ✓':'')+'</button>').join('');
+  const meanings=arena.meanings.map(x=>'<button data-fkey="mean-'+x.i+'" '
+    +(arena.matched[x.k]?'disabled':'')+' class="matchBtn'+(arena.matched[x.k]?' done':'')+(arena.badPair===x.k?' bad':'')+'" '
+    +'onclick="pickMatchMeaning(\''+x.k+'\')">'+esc(x.v.ar)+(arena.matched[x.k]?' ✓':'')+'</button>').join('');
+  return arenaHudHtml('المطابقة السريعة')
+    +'<p class="countLine" aria-live="polite">'+(arena.selectedWord?'دلوقتي اختار معنى الكلمة اللي حددتها.':'اختار كلمة، وبعدها اختار معناها. كل غلطة بتنقص من نتيجتك وتبعت الكلمة لقائمة الصعب.')+'</p>'
+    +'<div class="matchGrid"><div class="matchCol"><h3>الكلمة</h3>'+words+'</div>'
+    +'<div class="matchCol"><h3>المعنى</h3>'+meanings+'</div></div>'
+    +'<p class="countLine">وصلت '+matchedCount+' من '+arena.queue.length+' · أخطاء '+arena.wrong+'</p>'
+    +'<button class="arenaGhost" onclick="arenaExit()">خروج من الجولة</button>';
+}
+function pickMatchWord(k){if(arena.matched[k])return;arena.selectedWord=k;arena.badPair=null;rerenderInPlace();}
+function pickMatchMeaning(k){
+  if(!arena.selectedWord){toast('اختار كلمة الأول');return;}
+  if(arena.matched[k])return;
+  if(arena.selectedWord===k){
+    arena.matched[k]=1;arena.correct++;arena.combo++;arena.bestCombo=Math.max(arena.bestCombo,arena.combo);
+    recordArena(k,true);arena.selectedWord=null;arena.badPair=null;uiSound('correct');
+    if(Object.keys(arena.matched).length>=arena.queue.length)arenaFinish();
+  }else{
+    arena.wrong++;arena.combo=0;arena.badPair=k;recordArena(arena.selectedWord,false);uiSound('wrong');
+  }
+  save();rerenderInPlace();
+}
+function stopArenaTimer(){if(arenaTimer){clearInterval(arenaTimer);arenaTimer=null;}}
+function ensureArenaTimer(){
+  if(!arena||arena.mode!=='match'||arena.done||arenaTimer||tab!=='arena')return;
+  arenaTimer=setInterval(()=>{
+    if(!arena||arena.mode!=='match'||arena.done){stopArenaTimer();return;}
+    arena.seconds=Math.max(0,arena.seconds-1);
+    const el=document.getElementById('arenaClock');
+    if(el)el.textContent='⏱ '+arena.seconds+' ثانية';
+    if(arena.seconds<=0){arenaFinish();rerenderInPlace('arenaFirst');}
+  },1000);
+}
+function sentenceHtml(l){
+  const x=arena.queue[arena.index];if(!x){arenaFinish();return arenaDoneHtml(l);}
+  const ex=x.lesson.vocabExamples[x.i]||'';
+  const blank=esc(ex).replace(/\[\[[^\]]+\]\]/g,'<span class="sentenceBlank">________</span>');
+  const answered=arena.answered!==null&&arena.answered!==undefined;
+  const opts=x.options.map((o,oi)=>{
+    const cls=answered?(o.k===x.k?' right':oi===arena.answered?' wrong':''):'';
+    return '<button class="arenaOpt'+cls+'" lang="en" data-fkey="arenaOpt-'+oi+'" '+(answered?'disabled':'')
+      +' onclick="answerSentence('+oi+')">'+esc(o.v.w.replace(/\s*\([^)]*\)\s*$/,''))+'</button>';
+  }).join('');
+  return arenaHudHtml('أكمل الجملة')
+    +'<div class="sentenceBox" lang="en">'+blank+'</div>'
+    +'<div class="arenaOpts">'+opts+'</div>'
+    +(answered?'<div class="arenaFeedback '+(arena.answeredCorrect?'good':'bad')+'" aria-live="polite">'
+      +(arena.answeredCorrect?'إجابة صحيحة. ':'الإجابة الصحيحة هي <b lang="en">'+esc(x.v.w.replace(/\s*\([^)]*\)\s*$/,''))+'</b>. ')
+      +'معناها: '+esc(x.v.ar)+'</div>'
+      +'<button class="arenaPrimary" data-fkey="arenaFirst" onclick="nextSentence()">'
+      +(arena.index+1>=arena.queue.length?'شوف النتيجة':'السؤال اللي بعده')+'</button>':'')
+    +'<button class="arenaGhost" onclick="arenaExit()">خروج من الجولة</button>';
+}
+function answerSentence(oi){
+  const x=arena.queue[arena.index];if(!x||arena.answered!==null)return;
+  arena.answered=oi;arena.answeredCorrect=x.options[oi].k===x.k;
+  recordArena(x.k,arena.answeredCorrect);
+  if(arena.answeredCorrect){arena.correct++;arena.combo++;arena.bestCombo=Math.max(arena.bestCombo,arena.combo);uiSound('correct');}
+  else{arena.wrong++;arena.combo=0;uiSound('wrong');}
+  save();rerenderInPlace('arenaFirst');
+}
+function nextSentence(){
+  arena.index++;arena.answered=null;arena.answeredCorrect=false;
+  if(arena.index>=arena.queue.length)arenaFinish();
+  rerenderInPlace('arenaFirst');
+}
+function arenaHtml(l){
+  if(!arena||arena.lessonId!==l.id)return arenaHubHtml(l);
+  if(arena.done)return arenaDoneHtml(l);
+  if(arena.mode==='match')return matchHtml(l);
+  if(arena.mode==='sentence')return sentenceHtml(l);
+  return flashHtml(l);
+}
+function arenaProgressHtml(){
+  const all=arenaStats(null),hard=arenaHardEntries().length;
+  return '<section class="arenaPanel"><h3>إتقان الكلمات</h3><p>أتقنت '+all.mastered+' من '+all.total
+    +' كلمة ('+all.pct+'%) · بتتعلم '+all.learning+' · كلمات صعبة '+hard
+    +' · مكافأة الإتقان '+arenaXp()+' XP من 150. افتح أي درس ثم الكلمات ثم ساحة الكلمات عشان تتدرب.</p>'
+    +'<span class="bar"><i style="width:'+all.pct+'%"></i></span></section>';
+}
+/* Flash swipe: horizontal gesture only; vertical page scroll stays native. */
+document.addEventListener('pointerdown',e=>{
+  const card=e.target&&e.target.closest?e.target.closest('#flashCard'):null;
+  if(!card||e.target.closest('button'))return;
+  flashPointer={x:e.clientX,y:e.clientY,id:e.pointerId};
+});
+document.addEventListener('pointerup',e=>{
+  if(!flashPointer||e.pointerId!==flashPointer.id)return;
+  const dx=e.clientX-flashPointer.x,dy=e.clientY-flashPointer.y;flashPointer=null;
+  if(!arena||(arena.mode!=='flash'&&arena.mode!=='hard')||arena.done)return;
+  if(Math.abs(dx)>=55&&Math.abs(dx)>Math.abs(dy)*1.4)answerFlash(dx>0);
+  else if(Math.abs(dx)<8&&Math.abs(dy)<8)flipFlash();
+});
+
 const NO_GRAMMAR=['1.3','2.1','4.2','4.3','5.4/5.5'];
 function grammarHtml(l){
   const g=l.grammar,e=(l.enrich&&l.enrich.grammar)||null;
@@ -2083,6 +2422,7 @@ function unitTestHtml(){
     +'<button class="ghostBtn" onclick="backToUnit()">‹ رجوع لخريطة العالم '+u.unit+'</button>';
 }
 function panelHtml(l){
+  if(tab==='arena')return arenaHtml(l);
   if(tab==='vocab')return vocabHtml(l);
   if(tab==='grammar')return grammarHtml(l);
   if(tab==='grammarTest')return grammarTestHtml(l);
@@ -2186,7 +2526,8 @@ function progressHtml(){
   const badges=[
     ['🚀','أول درس ناجح',done>=1],['🔥','5 دروس ناجحة',done>=5],['💪','10 دروس ناجحة',done>=10],
     ['🏆','كل الدروس',done>=total],['📚','50 كلمة',known>=50],['🧠','200 كلمة',known>=200],
-    ['🎯','تحدي كامل 20/20',perfect],['⭐','12 نجمة',totalStars()>=12],['👑','عالم كامل',fullUnits>=1]
+    ['🎯','تحدي كامل 20/20',perfect],['⭐','12 نجمة',totalStars()>=12],['👑','عالم كامل',fullUnits>=1],
+    ['◆','100 كلمة متقنة',arenaMasteredCount()>=100],['◆','250 كلمة متقنة',arenaMasteredCount()>=250],['◆','500 كلمة متقنة',arenaMasteredCount()>=500]
   ];
   return '<div class="head">'+backBtn("backToHome()")+'<div><h1>تقدمي 📈</h1><p>نجومك ومستواك وشاراتك · '+streakText()+' متتالية.</p></div></div>'
     +hudHtml()
@@ -2202,6 +2543,7 @@ function progressHtml(){
     +'<p class="countLine">اختبارات وحدات ناجحة: '+challengesDone+' من '+UNITS.length
     +' · الدرس بيكمل بالنجاح في تحدي الدرس ('+PASS_SCORE+'/20)، وXP النجوم من أفضل نتيجة ناجحة بس من غير تكرار، غير XP أفضل نتائج الاختبارات وعلامات «عارفها/فهمت» بحد أقصى.'
     +(state.legacyXpBonus?' · شاملة '+state.legacyXpBonus+' XP مكافأة نقل من النظام القديم.':'')+'</p>'
+    +arenaProgressHtml()
     +'<div class="sectionTitle"><h2>شاراتي 🏅</h2><span>'+badges.filter(b=>b[2]).length+' من '+badges.length+'</span></div>'
     +'<div class="badges">'+badges.map(b=>'<div class="badge'+(b[2]?'':' locked')+'"><span aria-hidden="true">'+b[0]+'</span>'+b[1]+'</div>').join('')+'</div>'
     +'<div class="sectionTitle"><h2>تقدم العوالم 🗺️</h2></div>'
@@ -2231,7 +2573,7 @@ function importProgress(input){
     const raw=(parsed&&parsed.state)?parsed.state:parsed;
     if(!raw||typeof raw!=='object'||Array.isArray(raw)){toast('الملف ده مش نسخة احتياطية صالحة ❌');return;}
     if(!confirm('استيراد النسخة دي هيستبدل تقدمك الحالي على الجهاز. أكمل؟'))return;
-    state=migrateState(sanitizeState(raw));seedReviewForKnown();applyDark();
+    state=migrateState(sanitizeState(raw));seedReviewForKnown();seedArenaForKnown();applyDark();
     reward=null;lastReward=null;save();rerenderInPlace();
     toast('رجع تقدمك من النسخة الاحتياطية ✅');
   }).catch(()=>toast('معرفناش نقرا الملف ❌'));
@@ -2269,7 +2611,7 @@ function render(opts){
     :lessonHtml();
   app.innerHTML=body+rewardHtml()+partialHtml();
   if(view.name==='unit'&&UNITS[view.u])ensureOfflineCheck(UNITS[view.u].unit);
-  renderNav();
+  renderNav();ensureArenaTimer();
   app.querySelectorAll('.en,.opt,.lessonTitle,.readText,.qaEnTxt,.wBodyEn,.wordEx,.gtEn,.qaChipEn')
     .forEach(el=>{if(!el.getAttribute('lang'))el.setAttribute('lang','en');});
   syncAudioButtons();
@@ -2350,7 +2692,7 @@ async function boot(){
     const units=await Promise.all([1,2,3,4,5].map(loadUnitData));
     if(units.some(u=>!u||!Array.isArray(u.lessons)||!u.lessons.length))throw new Error('bad unit data');
     UNITS=units.slice().sort((a,b)=>(a.unit||0)-(b.unit||0));
-    if(!migrated){state=migrateState(state);migrated=true;seedReviewForKnown();applyDark();save();}
+    if(!migrated){state=migrateState(state);migrated=true;seedReviewForKnown();seedArenaForKnown();applyDark();save();}
     booted=true;
     parseHash();
     histDepth=0;
