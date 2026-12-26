@@ -4,6 +4,7 @@
   "description": "محطات ونجوم ونقاط: كلمات وقواعد وقراءة وكتابة وتحديات — Mr. Mohamed Gamal",
   "lang": "ar",
   "dir": "rtl",
+  "id": "./",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
@@ -27,6 +28,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
