@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>إنجليزي 2 بكالوريا — لعبة المحطات</title>
-<meta name="description" content="تطبيق إنجليزي تانية بكالوريا: محطات ونجوم ونقاط، كلمات وقواعد وقراءة وكتابة وتحديات. Mr. Mohamed Gamal">
+<title>2Bac</title>
+<meta name="description" content="2Bac — تطبيق إنجليزي تانية بكالوريا: محطات ونجوم ونقاط، كلمات وقواعد وقراءة وكتابة وتحديات. Mr. Mohamed Gamal">
+<meta name="application-name" content="2Bac">
+<meta name="apple-mobile-web-app-title" content="2Bac">
 <meta name="theme-color" content="#0b4f46">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -468,8 +470,8 @@ h1:focus,h1:focus-visible{outline:none}
 .bootBox p{color:#46584f;font-weight:800;line-height:1.9}
 .bootSpin{font-size:52px;animation:float 1.6s ease-in-out infinite}
 .topActions{display:flex;gap:9px;align-items:center;flex:none}
-.darkBtn{width:48px;height:48px;min-height:48px;flex:0 0 48px;border-radius:14px;border:1.5px solid #cfe3dc;background:#fff;color:#0b4f46;font-weight:900;padding:0;display:grid;place-items:center;font-size:20px;line-height:1}
-.darkBtn svg{width:31px;height:31px;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
+.darkBtn,.soundBtn{width:48px;height:48px;min-height:48px;flex:0 0 48px;border-radius:14px;border:1.5px solid #cfe3dc;background:#fff;color:#0b4f46;font-weight:900;padding:0;display:grid;place-items:center;font-size:20px;line-height:1}
+.darkBtn svg,.soundBtn svg{width:31px;height:31px;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
 .shareBtn{min-height:52px;border-radius:999px;border:1.5px solid #99d5c9;background:#ecf7f4;color:#0b4f46;font-weight:900;padding:6px 18px}
 .lessonTools{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 16px}
 .lessonTools .shareBtn{flex:1}
@@ -545,7 +547,7 @@ body.dark .keyChip small{color:#fcd34d}
 body.dark mark.kw{background:linear-gradient(transparent 55%,#92600a 55%);color:#fff7e0}
 body.dark .nav{background:rgba(13,31,26,.98);border-top-color:#2a463b}
 body.dark .nav button{color:#b7cdc4}body.dark .nav button.on{color:#5eead4;background:#123528}
-body.dark .back,body.dark .ghostBtn,body.dark .darkBtn,body.dark .timerBtn,body.dark .pageDot{background:#162b24;border-color:#2a463b;color:#5eead4}
+body.dark .back,body.dark .ghostBtn,body.dark .darkBtn,body.dark .soundBtn,body.dark .timerBtn,body.dark .pageDot{background:#162b24;border-color:#2a463b;color:#5eead4}
 body.dark .tool,body.dark .shareBtn,body.dark .pager button,body.dark .backupBox .row button{background:#123528;border-color:#1f6b4a;color:#99f6e4}
 body.dark .tool.on{background:#0f766e;color:#fff}
 body.dark .scoreChip{background:#123528;color:#99f6e4}
@@ -603,7 +605,7 @@ body.dark .qTag{background:#1e1b4b;color:#c7d2fe}
 .homeTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .bacBadge{background:#ffc107;color:#322300;font-weight:900;border-radius:999px;padding:7px 22px;font-size:16px;letter-spacing:.4px;box-shadow:0 10px 22px #00000033;direction:ltr}
 .homeTop .topActions{gap:8px}
-.homeTop .darkBtn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45);color:#fff;backdrop-filter:blur(6px)}
+.homeTop .darkBtn,.homeTop .soundBtn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45);color:#fff;backdrop-filter:blur(6px)}
 .homeTop .avatar{box-shadow:0 10px 22px #00000033}
 .homeHero h1{font-size:56px;font-weight:900;line-height:1.18;margin:52px 0 0;text-shadow:0 4px 22px #00000066}
 .homeHero h1 .gold{display:block;color:#ffd54f;font-size:43px}
@@ -640,7 +642,7 @@ body.dark .continueA,body.dark .unitA{background:#162b24;color:#e8f2ee}
 body.dark .continueA h2,body.dark .unitA h3,body.dark .worldsTitle h2{color:#e8f2ee}
 body.dark .continueA .cNext,body.dark .continueA .cMeta,body.dark .unitA .uEn,body.dark .worldsTitle span{color:#b7cdc4}
 body.dark .continueA .bar,body.dark .unitA .bar{background:#2a463b}
-body.dark .homeTop .darkBtn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45);color:#fff}
+body.dark .homeTop .darkBtn,.homeTop .soundBtn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45);color:#fff}
 /* floating dark nav (design A) */
 .nav{bottom:calc(12px + env(safe-area-inset-bottom));width:min(402px,calc(100% - 28px));background:#083d3a;border:0;border-radius:30px;box-shadow:0 18px 38px #073d3a55;padding:8px 12px}
 .nav button{color:#bed7cd;border-radius:22px;min-height:54px}
@@ -662,7 +664,7 @@ body.dark .nav button{color:#bed7cd}body.dark .nav button.on{color:#ffc107;backg
 </style>
 </head>
 <body>
-<main class="app" id="app"><div class="bootBox" role="status" aria-live="polite"><div class="bootSpin" aria-hidden="true">⭐</div><h1>إنجليزي 2 بكالوريا</h1><p>جاري تحميل المنهج…</p></div></main>
+<main class="app" id="app"><div class="bootBox" role="status" aria-live="polite"><div class="bootSpin" aria-hidden="true">⭐</div><h1>2Bac</h1><p>جاري تحميل المنهج…</p></div></main>
 <nav class="nav" id="nav" aria-label="التنقل الرئيسي"></nav>
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script>
@@ -711,7 +713,7 @@ function sanitizeState(raw){
   raw=plainObj(raw);
   const st={v:3,done:{},challenge:{},lessonChallenge:{},best:{grammarEx:{},reading:{},writingEx:{}},
     known:{},writing:{},quiz:{},unitQuiz:{},reading:{},grammarEx:{},writingEx:{},visited:{},
-    understood:{},writingChecks:{},attempts:{},legacyXpBonus:0,installLater:0,dark:false,activity:{},review:{}};
+    understood:{},writingChecks:{},attempts:{},legacyXpBonus:0,installLater:0,dark:false,uiSound:true,activity:{},review:{}};
   const flagMap=(dst,src)=>{Object.keys(plainObj(src)).forEach(k=>{if(plainObj(src)[k])dst[String(k)]=1;});};
   flagMap(st.known,raw.known);flagMap(st.understood,raw.understood);flagMap(st.writingChecks,raw.writingChecks);
   Object.keys(plainObj(raw.writing)).forEach(k=>{if(typeof raw.writing[k]==='string')st.writing[k]=raw.writing[k].slice(0,20000);});
@@ -743,6 +745,7 @@ function sanitizeState(raw){
   st.legacyXpBonus=num(raw.legacyXpBonus,0,200);
   st.installLater=num(raw.installLater,0,Date.now()+86400000);
   st.dark=!!raw.dark;
+  st.uiSound=raw.uiSound!==false; /* movement sounds on unless muted */
   Object.keys(plainObj(raw.activity)).forEach(k=>{if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&raw.activity[k])st.activity[k]=1;});
   Object.keys(plainObj(raw.review)).forEach(k=>{const d=plainObj(raw.review[k]);
     if(d&&typeof d==='object')st.review[String(k)]={box:num(d.box,0,3),due:num(d.due,0,Date.now()+365*86400000)};});
@@ -837,6 +840,74 @@ const SUN_SVG='<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><de
 function darkBtnHtml(){const label=state.dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي';
   return '<button class="darkBtn" data-fkey="darkBtn" aria-pressed="'+!!state.dark+'" aria-label="'+label+'" title="'+label+'" onclick="toggleDark()">'+(state.dark?SUN_SVG:MOON_SVG)+'</button>';}
 function toggleDark(){state.dark=!state.dark;applyDark();save();rerenderInPlace('darkBtn');}
+
+/* ---------- v3.2: UI movement sounds (synthesized, no audio files) ----------
+   tap / swipe / toggle / correct / wrong / complete. Pronunciation clips
+   are untouched. Muted state persists in state.uiSound; when muted,
+   uiSound() is a no-op. Short and quiet, created lazily on the first
+   user gesture so autoplay policies are respected. */
+let uiAudioCtx=null,lastUiSoundAt=0;
+function uiTone(freqA,freqB,delay,dur,type,vol){
+  const t0=uiAudioCtx.currentTime+delay;
+  const o=uiAudioCtx.createOscillator(),g=uiAudioCtx.createGain();
+  o.type=type||'sine';
+  o.frequency.setValueAtTime(freqA,t0);
+  o.frequency.exponentialRampToValueAtTime(Math.max(40,freqB),t0+dur);
+  g.gain.setValueAtTime(0.0001,t0);
+  g.gain.exponentialRampToValueAtTime(vol||0.10,t0+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+  o.connect(g);g.connect(uiAudioCtx.destination);
+  o.start(t0);o.stop(t0+dur+0.02);
+}
+function uiSound(kind){
+  if(state.uiSound===false)return;
+  const now=Date.now();
+  if(kind==='tap'&&now-lastUiSoundAt<50)return;
+  lastUiSoundAt=now;
+  try{
+    if(!uiAudioCtx){
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return;
+      uiAudioCtx=new AC();
+    }
+    if(uiAudioCtx.state==='suspended')uiAudioCtx.resume();
+    if(kind==='tap')uiTone(660,520,0,0.07,'sine',0.07);
+    else if(kind==='swipe')uiTone(320,720,0,0.14,'triangle',0.07);
+    else if(kind==='toggle'){uiTone(520,520,0,0.06,'sine',0.08);uiTone(780,780,0.06,0.08,'sine',0.08);}
+    else if(kind==='correct'){uiTone(523,523,0,0.09,'sine',0.10);uiTone(659,659,0.08,0.09,'sine',0.10);uiTone(784,784,0.16,0.14,'sine',0.11);}
+    else if(kind==='wrong')uiTone(220,150,0,0.20,'triangle',0.09);
+    else if(kind==='complete'){[523,659,784,1047].forEach((f,i)=>uiTone(f,f,i*0.11,0.16,'sine',0.11));uiTone(1319,1319,0.46,0.24,'sine',0.10);}
+  }catch(e){}
+}
+const SPEAKER_SVG='<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 19v10h7l11 9V10L15 19H8Z" fill="#0b4f46"/><path d="M30 17c3.2 3.4 3.2 10.6 0 14M34.5 13.5c5.4 5.8 5.4 15.2 0 21" fill="none" stroke="#0b4f46" stroke-width="3.4" stroke-linecap="round"/></svg>';
+const MUTED_SVG='<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 19v10h7l11 9V10L15 19H8Z" fill="#8aa39a"/><path d="M31 18l10 12M41 18L31 30" stroke="#c2410c" stroke-width="3.6" stroke-linecap="round"/></svg>';
+function soundBtnHtml(){const on=state.uiSound!==false;
+  const label=on?'كتم أصوات الحركة':'تشغيل أصوات الحركة';
+  return '<button class="soundBtn" data-fkey="soundBtn" aria-pressed="'+on+'" aria-label="'+label+'" title="'+label+'" onclick="toggleUiSound()">'+(on?SPEAKER_SVG:MUTED_SVG)+'</button>';}
+function toggleUiSound(){
+  state.uiSound=state.uiSound===false;
+  save();rerenderInPlace('soundBtn');
+  if(state.uiSound){uiSound('toggle');toast('أصوات الحركة شغالة 🔊');}
+  else toast('أصوات الحركة مكتومة 🔇');
+}
+document.addEventListener('click',e=>{
+  const el=e.target&&e.target.closest?e.target.closest('button,a,[role="button"]'):null;
+  if(!el||el.disabled||el.getAttribute('aria-disabled')==='true')return;
+  if(el.classList.contains('opt')||el.classList.contains('sound')||el.id==='playAllBtn')return;
+  if(el.classList.contains('darkBtn')||el.classList.contains('soundBtn')
+     ||el.classList.contains('known')||el.classList.contains('qaUnder')
+     ||el.classList.contains('wCheck')||el.classList.contains('reviewBtn')
+     ||el.classList.contains('timerBtn')||el.classList.contains('tool')
+     ||el.closest('.dueBtns')){uiSound('toggle');return;}
+  if(el.closest('.nav')||el.classList.contains('unitA')||el.classList.contains('station')
+     ||el.classList.contains('continueA')||el.classList.contains('back')
+     ||el.classList.contains('ghostBtn')||el.classList.contains('qaDot')
+     ||el.classList.contains('qaNext')||el.classList.contains('qaPrev')
+     ||el.classList.contains('hitBody')||el.closest('.pager')
+     ||el.closest('.menu')){uiSound('swipe');return;}
+  uiSound('tap');
+},true);
+
 const dayKey=(d)=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 function recordActivity(){state.activity=state.activity||{};state.activity[dayKey()]=1;}
 function currentStreak(){
@@ -894,15 +965,15 @@ async function shareText(title,text){
 }
 function shareLesson(){
   const u=UNITS[view.u],l=u.lessons[view.l];
-  shareText('إنجليزي 2 بكالوريا','📚 درس '+l.id+': '+l.title+' — عالم '+u.unit+' في تطبيق إنجليزي 2 بكالوريا (Mr. Mohamed Gamal)');
+  shareText('2Bac','📚 درس '+l.id+': '+l.title+' — عالم '+u.unit+' في تطبيق 2Bac (Mr. Mohamed Gamal)');
 }
 function shareProgress(){
-  shareText('تقدمي في إنجليزي 2 بكالوريا','🏆 تقدمي في إنجليزي 2 بكالوريا: '+xp()+' XP · ⭐ '+totalStars()+' نجمة · '+streakText()+' متتالية · خلّصت '+doneCount()+' من '+allLessons().length+' درس وعارف '+knownCount()+' كلمة 💪');
+  shareText('تقدمي في 2Bac','🏆 تقدمي في 2Bac: '+xp()+' XP · ⭐ '+totalStars()+' نجمة · '+streakText()+' متتالية · خلّصت '+doneCount()+' من '+allLessons().length+' درس وعارف '+knownCount()+' كلمة 💪');
 }
 function shareResult(){
   if(!reward)return;
   const what=reward.kind==='unit'?'اختبار وحدة عالم '+reward.unit:'تحدي درس '+reward.lessonId;
-  shareText('نتيجة '+what,'🎯 نتيجتي في '+what+': '+reward.score+' من '+reward.total+' · '+'★'.repeat(reward.stars)+' في تطبيق إنجليزي 2 بكالوريا 💪');
+  shareText('نتيجة '+what,'🎯 نتيجتي في '+what+': '+reward.score+' من '+reward.total+' · '+'★'.repeat(reward.stars)+' في تطبيق 2Bac 💪');
 }
 /* ---------- v2.6: quiz pagination / review-mistakes / timer / partial finish ---------- */
 let quizPage={},reviewOnly={},quizCtx={},timerState={},partialDialog=null;
@@ -945,7 +1016,7 @@ function toggleTimer(store,total){
     if(t.left<=0){t.left=0;stopTimer(store);
       if(el){el.textContent='⏱ 00:00';el.classList.add('expired');}
       const btn=document.getElementById('timerBtn-'+store);if(btn){btn.textContent='⏱ شغّل المؤقّت';btn.classList.remove('on');btn.setAttribute('aria-pressed','false');}
-      toast('⏰ خلص الوقت! كمّل إجابتك عادي، مفيش تسليم تلقائي.');
+      uiSound('wrong');toast('⏰ خلص الوقت! كمّل إجابتك عادي، مفيش تسليم تلقائي.');
       return;}
     if(el)el.textContent='⏱ '+fmtTime(t.left);
   },1000);
@@ -1002,7 +1073,7 @@ function rewardReviewMistakes(){
   if(histDepth>0)history.back();else{reward=null;rerenderInPlace();}
 }
 /* ---------- v2.6: offline unit download (Cache Storage) ---------- */
-const OFFLINE_CACHE='bac2-v22-runtime';
+const OFFLINE_CACHE='bac2-v23-runtime';
 let offlineStatus={},manifestCache=null;
 const fmtBytes=b=>!b?'':b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
 function manifestEntry(manifest,unit){
@@ -1324,11 +1395,11 @@ function homeHtml(){
       +'<span class="playCircle" aria-hidden="true">🏆</span></button>';
   }
   return '<section class="homeHero"><img src="img/lesson-3.1.webp" alt="">'
-    +'<div class="homeHeroIn"><div class="homeTop"><span class="bacBadge">2 BAC</span>'
-    +'<div class="topActions">'+darkBtnHtml()+'<div class="avatar" aria-hidden="true"><img src="icons/icon-192.png" alt=""></div></div></div>'
-    +'<h1>إنجليزي<span class="gold">تانية بكالوريا</span></h1>'
+    +'<div class="homeHeroIn"><div class="homeTop"><span class="bacBadge">2Bac</span>'
+    +'<div class="topActions">'+soundBtnHtml()+darkBtnHtml()+'<div class="avatar" aria-hidden="true"><img src="icons/icon-192.png" alt=""></div></div></div>'
+    +'<h1 dir="ltr">2Bac<span class="gold">إنجليزي تانية بكالوريا</span></h1>'
     +'<p class="heroSub">رحلة من خمسة عوالم… كل محطة تقربك من الامتحان</p>'
-    +'<p class="heroBrand">Mr. Mohamed Gamal · v3.1</p></div></section>'
+    +'<p class="heroBrand">Mr. Mohamed Gamal · v3.2</p></div></section>'
     +nextHtml
     +'<div class="homeHud">'+hudHtml()+'</div>'
     +dueReviewHtml()+installCardHtml()
@@ -1733,6 +1804,7 @@ function answerQ(store,qi,oi,btn){
   state[store][key]=state[store][key]||[];
   if(state[store][key][qi]!==undefined&&state[store][key][qi]!==null)return;
   state[store][key][qi]=oi;
+  uiSound(oi===qs[qi].answer?'correct':'wrong');
   recordActivity();
   const s=scoreOf(store,l);
   let xpGain=0;
@@ -2052,6 +2124,7 @@ function doFinishChallenge(store){
     isNew:!prev,improved:improved,next:nextInUnit,lessonId:l.id,unit:u.unit};
   rememberScroll();histDepth++;
   try{history.pushState(entryState({scroll:0,reward:true}),'',hashFor(view,tab)+'/reward');}catch(e){}
+  uiSound(passed?'complete':'wrong');
   render({focusKey:'rewardPrimary'});window.scrollTo(0,0);
 }
 function rewardStay(){ /* close reward via history so back/forward stay consistent */
@@ -2117,7 +2190,7 @@ function progressHtml(){
   ];
   return '<div class="head">'+backBtn("backToHome()")+'<div><h1>تقدمي 📈</h1><p>نجومك ومستواك وشاراتك · '+streakText()+' متتالية.</p></div></div>'
     +hudHtml()
-    +'<div class="lessonTools">'+darkBtnHtml()+'<button class="shareBtn" onclick="shareProgress()">📤 شارك تقدمك</button></div>'
+    +'<div class="lessonTools">'+soundBtnHtml()+darkBtnHtml()+'<button class="shareBtn" onclick="shareProgress()">📤 شارك تقدمك</button></div>'
     +'<section class="levelCard"><h2>🏆 المستوى '+level()+'</h2>'
     +'<p>فاضلك '+(200-intoLevel)+' نقطة XP وتوصل للمستوى '+(level()+1)+'</p>'
     +'<span class="bar"><i style="width:'+Math.round(intoLevel/200*100)+'%"></i></span></section>'
@@ -2141,11 +2214,11 @@ function progressHtml(){
     +'<input type="file" id="importFile" accept="application/json,.json" hidden onchange="importProgress(this)"></section>';
 }
 function exportProgress(){
-  const payload={app:'bac2-english',version:3,exportedAt:new Date().toISOString(),state:state};
+  const payload={app:'2Bac',version:3,exportedAt:new Date().toISOString(),state:state};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
-  a.download='bac2-progress-backup.json';
+  a.download='2Bac-progress-backup.json';
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   toast('نزلت النسخة الاحتياطية ✅');
@@ -2165,8 +2238,8 @@ function importProgress(input){
 }
 function resetProgress(){
   if(!confirm('متأكد؟ تصفير التقدم هيمسح النجوم وXP والكلمات والكتابة المحفوظة على الجهاز ده، ومش هينفع يرجع إلا من نسخة احتياطية.'))return;
-  const keepInstall=state.installLater,keepDark=state.dark;
-  state=sanitizeState({});delete state._wasV2;delete state._wasV3;state.installLater=keepInstall;state.dark=keepDark;applyDark();
+  const keepInstall=state.installLater,keepDark=state.dark,keepUiSound=state.uiSound!==false;
+  state=sanitizeState({});delete state._wasV2;delete state._wasV3;state.installLater=keepInstall;state.dark=keepDark;state.uiSound=keepUiSound;applyDark();
   reward=null;lastReward=null;save();rerenderInPlace();
   toast('اتصفّر التقدم، بداية جديدة 💪');
 }
@@ -2271,7 +2344,7 @@ async function loadUnitData(n){
   }
 }
 async function boot(){
-  app.innerHTML='<div class="bootBox" role="status" aria-live="polite"><div class="bootSpin" aria-hidden="true">⭐</div><h1>إنجليزي 2 بكالوريا</h1><p>جاري تحميل المنهج…</p></div>';
+  app.innerHTML='<div class="bootBox" role="status" aria-live="polite"><div class="bootSpin" aria-hidden="true">⭐</div><h1>2Bac</h1><p>جاري تحميل المنهج…</p></div>';
   navEl.innerHTML='';
   try{
     const units=await Promise.all([1,2,3,4,5].map(loadUnitData));
