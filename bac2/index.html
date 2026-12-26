@@ -670,8 +670,8 @@ body.dark .nav button{color:#bed7cd}body.dark .nav button.on{color:#ffc107;backg
   .unitA .uImg{flex-basis:31%}.unitA .uBody{padding:14px 13px 12px}.unitA .chev{flex-basis:26px}
 }
 
-/* ---- v3.4 vocab arena: mature secondary-school gamification ---- */
-/* v3.4 arena entry: design A hero green/gold */
+/* ---- v3.5 vocab arena: mature secondary-school gamification ---- */
+/* v3.5 arena entry: design A hero green/gold */
 .arenaEntry{width:100%;text-align:right;border:0;border-radius:26px;padding:20px 20px 18px;margin:0 0 18px;position:relative;overflow:hidden;background:radial-gradient(circle at 88% -10%,rgba(255,193,7,.28),transparent 42%),radial-gradient(circle at 4% 112%,rgba(20,145,155,.45),transparent 46%),linear-gradient(135deg,#06302c,#0b5a50 58%,#0a4a52);color:#fff;display:block;box-shadow:0 18px 38px #073d3a38}
 .arenaEntry:active{transform:scale(.99)}
 .arenaEntry .aeTop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative;z-index:1}
@@ -726,6 +726,278 @@ body.dark .hardRow{background:#2b2410;border-color:#92600a}body.dark .sentenceBo
 body.dark .matchBtn.sel{background:#2b2410}body.dark .matchBtn.done,body.dark .arenaOpt.right{background:#14532d;color:#dcfce7}body.dark .matchBtn.bad,body.dark .arenaOpt.wrong{background:#4c1d1d;color:#fee2e2}
 @media(max-width:360px){.arenaStats{grid-template-columns:repeat(2,1fr)}.arenaModes{grid-template-columns:1fr}.flashWord{font-size:32px}.matchGrid{gap:10px}.matchBtn{font-size:14px;padding:7px}}
 @media(min-width:900px){.arenaModes{grid-template-columns:repeat(4,1fr)}.arenaMode{min-height:150px}.flashCard{max-width:640px;margin:auto}.arenaActions{max-width:640px;margin-inline:auto}}
+
+/* ===== v3.5 design system (design-review pass) =====
+   Type scale: 32 display / 22 screen title / 16 body / 13 metadata / 11 caption.
+   Palette locked: primary #0E7C6B, reward amber #E9A23B (reward only),
+   paper #FAF8F3, surface #fff, tint #E7F3EF, ink #0B2B27,
+   secondary #55665F, border #E1E9E4. Radii 12/16/999, two shadows. */
+:root{color-scheme:light;--primary:#0E7C6B;--primary-dark:#0B4F46;--reward:#E9A23B;--paper:#FAF8F3;--surface:#fff;--tint:#E7F3EF;--ink:#0B2B27;--secondary:#55665F;--border:#E1E9E4;--shadow-soft:0 4px 14px rgba(11,43,39,.07);--shadow-lift:0 12px 28px rgba(11,43,39,.14)}
+body{background:#E9EFEA;color:var(--ink);font-size:16px;line-height:1.7}
+body.dark{color-scheme:dark}
+.app{background:var(--paper);padding:calc(16px + env(safe-area-inset-top)) 16px calc(88px + env(safe-area-inset-bottom))}
+.app:before{display:none}
+h1,.head h1,.unitHead h1,.secHead h1{font-size:22px;font-weight:800;line-height:1.4}
+.panel h2,.sectionTitle h2,.worldsTitle h2,.lessonTitle{font-size:22px;font-weight:800}
+body,p,li,.card,.q .qtext,.opt{font-size:16px}
+.sub,.head p,.meta,.countLine,.hint,.hubHint,.unit p,.unitA .uEn,.menu .sub2,.arenaMode p,.arenaPanel p,.offlineBox p,.backupBox p,.dueCard>p,.install p,.qaDotsHint,.writeMeta,.stat span,.pill span,.station p,.continueA .cNext,.continueA .cMeta,.sectionTitle span,.worldsTitle span,.hitBody span,.word .meaning,.arenaStat span{font-size:13px;color:var(--secondary);line-height:1.7}
+.brand{font-size:16px;font-weight:800}.brand small{font-size:13px;color:var(--secondary)}
+/* one card pattern */
+.unit,.unitA,.word,.card,.point,.q,.stat,.badge,.hit,.install,.dueCard,.offlineBox,.backupBox,.arenaPanel,.arenaStat,.continueA,.menu button,.readText,.wCard,.wIntro,.gCard,.coreBox,.noGrammar,.keyChip,.matchBtn,.arenaOpt,.example,.modelBox{border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-soft);background:var(--surface)}
+.pill{border:1px solid var(--border);border-top:3px solid var(--primary);border-radius:12px;box-shadow:var(--shadow-soft);background:var(--surface);font-size:16px;font-weight:800}
+.pill span{font-weight:700}
+.stat b{font-size:22px;color:var(--primary-dark)}
+.bar{height:6px;background:var(--tint);border-radius:999px}
+.bar i{background:var(--primary)}
+.missionBar i,.qaBar,.gBar,.wRoad i{height:6px}
+.missionBar i.on,.qaBar i,.gBar i,.wRoad i.on{background:var(--primary)}
+.qaBar,.gBar{background:var(--tint)}
+.stars{color:#B97A14}.stars .off{color:#C9D6D0}
+.pct{color:var(--primary-dark);font-size:13px}
+.search{border:1px solid var(--border);border-radius:12px;min-height:48px}
+.search:focus,textarea.write:focus{outline:2px solid var(--primary)}
+/* buttons: primary 48 / secondary 44 */
+.doneBtn,.qaUnder,.qaNext,.arenaPrimary,.offlineBtn,.bigBtn,.qaTestBtn,.install .go{min-height:48px;border-radius:12px;font-size:16px;font-weight:800;box-shadow:var(--shadow-soft)}
+.doneBtn,.qaUnder,.arenaPrimary,.offlineBtn{background:var(--primary);color:#fff}
+.qaNext{background:var(--reward);color:#2B1A00}
+.qaTestBtn{background:var(--primary);color:#fff}
+.ghostBtn,.tool,.shareBtn,.pager button,.arenaGhost,.install .later,.backupBox .row button{min-height:44px;border-radius:12px;font-weight:700}
+.tool,.shareBtn{background:var(--tint);border:1px solid var(--border);color:var(--primary-dark)}
+.tool.on{background:var(--primary);color:#fff}
+.lessonTools .shareBtn,.progressTools .shareBtn{background:none;border:0;color:var(--primary-dark);text-decoration:underline;flex:none;padding-inline:8px}
+.offlineBtn{background:var(--surface);color:var(--primary-dark);border:1.5px solid var(--primary)}
+.offlineBtn:disabled{background:var(--tint);color:var(--secondary);border-color:var(--border)}
+.back{background:var(--tint);color:var(--primary-dark);border-radius:12px}
+.back svg{width:24px;height:24px;display:block}
+.darkBtn,.soundBtn{border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+/* bottom nav: flat 64px bar, never covers content (app padding-bottom 88) */
+.nav{bottom:0;width:min(720px,100%);background:rgba(255,255,255,.98);border-top:1px solid var(--border);border-radius:0;box-shadow:none;padding:6px 12px calc(6px + env(safe-area-inset-bottom))}
+.nav button{color:var(--secondary);font-size:13px;font-weight:700;min-height:52px;border-radius:12px}
+.nav button i{display:grid;place-items:center;line-height:1}
+.nav button svg{width:24px;height:24px;display:block}
+.nav button.on{color:var(--primary-dark);background:var(--tint)}
+body.dark .nav{background:rgba(13,31,26,.98);border-top:1px solid #2A463B}
+body.dark .nav button{color:#B7CDC4}body.dark .nav button.on{color:#5EEAD4;background:#123528}
+/* home: smaller hero, labelled primary continue */
+.homeHero{min-height:300px;margin:calc(-16px - env(safe-area-inset-top)) -16px 0;border-radius:0 0 16px 16px;box-shadow:var(--shadow-lift)}
+.homeHeroIn{padding:calc(16px + env(safe-area-inset-top)) 16px 64px}
+.homeHero h1{font-size:32px;font-weight:800;margin-top:32px}
+.homeHero h1 .gold{font-size:22px;color:#F5C15C}
+.homeHero .heroSub{font-size:16px}
+.homeHero .heroBrand{font-size:13px;color:#D7EEE7}
+.bacBadge{background:var(--reward);font-size:13px;padding:4px 16px}
+.continueA{display:block;margin:-48px 0 16px;padding:16px;border-radius:16px;box-shadow:var(--shadow-lift);text-align:right}
+.continueA h2{font-size:22px;font-weight:800;color:var(--ink)}
+.continueA .bar{height:6px;background:var(--tint)}
+.continueA .bar i{background:var(--primary)}
+.continueBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;background:var(--primary);color:#fff;font-size:16px;font-weight:800;box-shadow:var(--shadow-soft)}
+.continueBtn svg{width:20px;height:20px}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hud .pill:last-child{grid-column:span 3}
+.arenaStats{grid-template-columns:repeat(3,1fr)}
+.arenaStat:last-child{grid-column:span 3}
+.arenaStat b{font-size:22px;color:var(--primary-dark)}
+.unitA{min-height:104px;border-radius:16px}
+.unitA .uNum{background:var(--reward);color:#2B1A00}
+.unitA h3{font-size:16px;font-weight:800;color:var(--ink)}
+.unitA .chev{color:var(--primary)}
+.hero{height:128px;border-radius:16px;margin-bottom:12px}
+.meta{margin:4px 0 12px}
+.menu{gap:8px}
+.menu button{border-top:3px solid var(--primary);border-radius:16px;padding:12px;min-height:104px;background:var(--surface)}
+.menu button.wide{background:var(--primary-dark);border-color:var(--primary-dark);color:#fff;min-height:88px}
+.menu .ic{width:40px;height:40px;border-radius:12px;background:var(--tint);color:var(--primary-dark);margin-bottom:4px}
+.menu button.wide .ic{background:rgba(255,255,255,.16);color:#fff}
+.menu .ic svg{width:24px;height:24px;display:block}
+.menu b{font-size:16px;font-weight:800}
+.menu .go2{font-size:13px;font-weight:700;color:var(--primary-dark);display:inline-flex;align-items:center;gap:4px}
+.menu .go2 svg{width:16px;height:16px}
+.menu button.wide .go2{color:#F5C15C}
+.menu .tick{background:var(--primary);border-radius:999px}
+.lessonTools{margin-bottom:8px;justify-content:flex-start}
+/* sticky quiz bar: compact stays compact, no transition on answer updates */
+.stickyBar{border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lift);padding:12px}
+.stickyBar.compact{padding:6px 12px;border-radius:12px}
+.stickyBar.noTrans,.stickyBar.noTrans .stickyExtra{transition:none!important}
+.stickyStats{font-size:13px;font-weight:700;color:var(--primary-dark)}
+.timerTxt{background:var(--tint);color:var(--primary-dark);font-size:13px}
+.timerBtn{min-height:44px;border:1px solid var(--border);color:var(--primary-dark);font-size:13px}
+.timerBtn.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.pageDot{border:1.5px solid var(--border);color:var(--primary-dark);border-radius:999px}
+.pageDot.cur{background:var(--primary);color:#fff;border-color:var(--primary)}
+.pageDot.done{border-color:var(--reward);background:#FDF3E0;color:#7C4A03}
+.reviewBtn{min-height:44px;border:1.5px solid var(--primary);background:var(--surface);color:var(--primary-dark);font-size:13px}
+.reviewBtn.on{background:var(--primary);color:#fff}
+.q{padding:16px;border-radius:16px}
+.qTag{background:var(--tint);color:var(--primary-dark);font-size:11px}
+.opt{border:1.5px solid var(--border);border-radius:12px;background:var(--surface);min-height:48px}
+.opt.right{background:#DFF2E7;border-color:var(--primary)}
+.opt.wrong{background:#FDECEA;border-color:#C2410C}
+.why{background:#FDF6E3;color:#5B4300;font-size:16px;border-radius:12px}
+.scoreChip{background:var(--tint);color:var(--primary-dark);font-size:13px;font-weight:700}
+.pager button svg,.ghostBtn svg,.qaNext svg{display:inline-block;width:18px;height:18px;vertical-align:-3px}
+.moreInfo{margin:0 0 12px;color:var(--secondary);font-size:13px}
+.moreInfo summary{cursor:pointer;font-weight:700;color:var(--primary-dark);min-height:44px;display:flex;align-items:center}
+.moreInfo p{margin:0 0 8px;font-size:13px;line-height:1.8}
+/* grammar part cards: smaller, lesson image behind a readable scrim */
+.qaTop h3{font-size:22px;color:var(--primary-dark);font-weight:800}
+.qaXp{background:var(--reward);color:#2B1A00;font-size:13px;box-shadow:none}
+.qaHero{min-height:148px;border-radius:16px;margin-bottom:12px;box-shadow:var(--shadow-lift)}
+.qaHero .cap{background:linear-gradient(120deg,rgba(6,48,42,.95),rgba(11,79,70,.92));border-top:3px solid var(--reward);padding:10px 12px}
+.qaHero .cap b{font-size:16px;font-weight:800}
+.qaHero .cap span{background:var(--reward);color:#2B1A00;font-size:13px;border-radius:999px}
+.qaDot{width:48px;height:48px;border:1.5px solid var(--border);background:var(--surface);color:var(--primary-dark);box-shadow:var(--shadow-soft);font-size:16px;font-weight:800}
+.qaDot.done{background:#FDF3E0;border-color:var(--reward);color:#7C4A03;box-shadow:var(--shadow-soft)}
+.qaDot.cur{background:var(--primary);border-color:var(--primary-dark);color:#fff;box-shadow:var(--shadow-lift)}
+.qaDot.test{background:var(--reward);border-color:#B97A14;color:#2B1A00;box-shadow:var(--shadow-soft)}
+.qaDot.test.cur{background:var(--primary);border-color:var(--primary-dark);color:#fff;box-shadow:var(--shadow-lift)}
+.qaPart{font-size:13px;color:var(--secondary);font-weight:700;margin-bottom:8px}
+.qaHeads{background:linear-gradient(120deg,rgba(6,48,42,.95),rgba(14,124,107,.9)),var(--qaImg,none) center/cover;border:1px solid var(--primary-dark);border-radius:16px;padding:10px 12px;margin-bottom:8px;box-shadow:var(--shadow-soft)}
+.qaCard.done .qaHeads{background:linear-gradient(120deg,rgba(6,48,42,.95),rgba(14,124,107,.9)),var(--qaImg,none) center/cover;border-color:var(--primary-dark)}
+.qaChipEn{font-size:16px;font-weight:800}
+.qaChipAr{background:var(--reward);color:#2B1A00;font-size:13px;padding:4px 12px}
+.qaCard.done .qaChipAr{background:#fff;color:var(--primary-dark)}
+.qaPoint,.qaExItem{background:linear-gradient(rgba(255,255,255,.93),rgba(255,255,255,.9)),var(--qaImg,none) center/cover;border:1px solid var(--border);border-inline-start:4px solid var(--primary);border-radius:16px;padding:12px 14px;margin-bottom:8px;box-shadow:var(--shadow-soft)}
+.qaEnTxt,.qaExItem .qaEnTxt{font-size:16px;line-height:1.7;color:var(--ink);hyphens:none}
+.qaArTxt,.qaExItem .qaArTxt{font-size:16px;line-height:1.9;color:#36544B;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
+.qaFormula{background:#FDF6E3;border:1px solid #EAD9A8;border-radius:16px;padding:12px;margin-top:12px}
+.qaFormula b{font-size:16px;color:#5B4300}
+.qaFormula span{font-size:13px;color:#7C4A03}
+.qaXpNote{color:#7C4A03;font-size:13px;font-weight:700}
+.qaExHead{margin:12px 0 8px}
+.qaExChip{background:var(--primary);font-size:13px;padding:4px 16px;box-shadow:none}
+.qaActions{gap:8px}
+.qaUnder.on{background:var(--primary)}
+.qaPrev{font-size:13px;color:var(--secondary);min-height:44px}
+.gtCard{background:linear-gradient(125deg,var(--primary-dark),var(--primary));border-radius:16px;padding:16px;box-shadow:var(--shadow-lift)}
+.gtCard h2{font-size:22px;font-weight:800}
+.gtCard p{font-size:13px;font-weight:700}
+.gtCard .moreInfo{color:#D7EEE7}.gtCard .moreInfo summary{color:#fff}
+body.dark .qaPoint,body.dark .qaExItem{background:linear-gradient(rgba(16,36,30,.94),rgba(16,36,30,.92)),var(--qaImg,none) center/cover;border-color:#2A463B}
+body.dark .qaEnTxt,body.dark .qaExItem .qaEnTxt{color:#E8F2EE}
+body.dark .qaArTxt,body.dark .qaExItem .qaArTxt{color:#B7CDC4}
+/* vocab rating circles (Mohamed: happy / thinking / sad, stacked) */
+.word{padding:12px;border-radius:16px;align-items:center}
+.word b{font-size:16px}
+.wordEx{font-size:13px;color:var(--secondary);line-height:1.7}
+.wordEx mark.exHl{background:#BFE8D6;color:#064E3B;font-weight:700;border-radius:4px}
+.sound{background:var(--tint);color:var(--primary-dark);border-radius:999px}
+.rateCol{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.rateBtn{width:48px;height:48px;border-radius:999px;border:2px solid var(--border);background:var(--surface);font-size:24px;line-height:1;display:grid;place-items:center;padding:0;opacity:.55;transition:transform .15s,opacity .15s,border-color .15s,background .15s}
+.rateBtn:active{transform:scale(.94)}
+.rateBtn.sel{opacity:1;transform:scale(1.08);box-shadow:var(--shadow-lift)}
+.rateBtn.sel-happy{border-color:var(--primary);background:var(--tint)}
+.rateBtn.sel-medium{border-color:var(--reward);background:#FDF3E0}
+.rateBtn.sel-hard{border-color:#C2410C;background:#FDECEA}
+body.dark .rateBtn{background:#10201A;border-color:#2A463B}
+body.dark .rateBtn.sel-happy{background:#123528}body.dark .rateBtn.sel-medium{background:#2B2410}body.dark .rateBtn.sel-hard{background:#3A1D16}
+.word.rated-hard{border-color:#EBC4B8}
+.word.rated-medium{border-color:#EAD9A8}
+/* arena: entry hero stays noticeable; mode cards image-like */
+.arenaEntry{border-radius:16px;padding:16px;box-shadow:var(--shadow-lift);background:radial-gradient(circle at 88% -10%,rgba(233,162,59,.3),transparent 42%),linear-gradient(135deg,#06302C,var(--primary-dark) 58%,var(--primary))}
+.arenaEntry h3{font-size:32px;font-weight:800}
+.arenaEntry .aeSub{color:#F5C15C;font-size:16px;font-weight:800}
+.arenaEntry .aeDesc{font-size:13px;color:#D7EEE7}
+.arenaEntry .aeBadge{background:var(--reward);color:#2B1A00;font-size:13px;box-shadow:none}
+.arenaEntry .aeMode{font-size:13px}
+.arenaEntry .aeMastered{font-size:13px}
+.arenaEntry .aeArrow{background:var(--reward);width:48px;height:48px;flex-basis:48px}
+.arenaHero{border-radius:16px;padding:16px;background:linear-gradient(135deg,#06302C,var(--primary-dark) 60%,var(--primary));box-shadow:var(--shadow-lift)}
+.arenaHero h2{font-size:22px;font-weight:800}
+.arenaHero p{font-size:13px;color:#D7EEE7}
+.arenaModes{gap:8px}
+.arenaMode{position:relative;overflow:hidden;text-align:right;color:#fff;border:0;border-radius:16px;padding:16px;min-height:176px;display:flex;flex-direction:column;box-shadow:var(--shadow-lift);background:linear-gradient(165deg,rgba(6,48,42,.9),rgba(14,124,107,.78) 62%,rgba(11,79,70,.92)),var(--amImg,none) center/cover}
+.arenaMode.mode-match{background:linear-gradient(165deg,rgba(6,48,42,.92),rgba(18,84,74,.8) 62%,rgba(6,48,42,.94)),var(--amImg,none) center/cover}
+.arenaMode.mode-sentence{background:linear-gradient(165deg,rgba(11,43,39,.92),rgba(14,124,107,.72) 60%,rgba(11,79,70,.94)),var(--amImg,none) center/cover}
+.arenaMode.mode-hard{background:linear-gradient(165deg,rgba(59,36,4,.9),rgba(146,96,10,.78) 62%,rgba(59,36,4,.94)),var(--amImg,none) center/cover}
+.arenaMode .amKicker{font-size:11px;font-weight:800;color:#F5C15C;letter-spacing:.4px}
+.arenaMode h3{font-size:22px;font-weight:800;color:#fff;margin:4px 0}
+.arenaMode p{font-size:13px;color:#E7F3EF;line-height:1.7;font-weight:700}
+.arenaMode .amBest{display:block;margin-top:auto;padding-top:12px;font-size:13px;font-weight:700;color:#F5C15C}
+.arenaMode .amCta{display:inline-flex;align-items:center;gap:6px;margin-top:8px;align-self:flex-start;background:#fff;color:var(--primary-dark);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800}
+.arenaMode .amCta svg{width:16px;height:16px}
+body.dark .arenaMode{color:#fff}
+.flashCard{border-radius:16px;min-height:300px;background:linear-gradient(155deg,#06302C,var(--primary-dark) 60%,var(--primary))}
+.flashWord{font-size:32px;font-weight:800}
+.arenaChip{background:var(--tint);border:1px solid var(--border);color:var(--primary-dark);font-size:13px}
+.arenaChip.gold{background:#FDF3E0;border-color:#EAD9A8;color:#7C4A03}
+.arenaChip.time{background:var(--tint);border-color:var(--border);color:var(--primary-dark)}
+.matchBtn{border-radius:12px}
+.sentenceBox{background:var(--tint);border:1px solid var(--border);border-radius:16px;font-size:16px;line-height:1.7}
+.arenaOpt{border-radius:12px}
+.arenaActions button{min-height:48px;border-radius:12px}
+.arenaActions .know{background:var(--primary)}
+.hardRow{border:1px solid #EAD9A8;background:#FDF8EC;border-radius:12px}
+.hardRow small{color:#7C4A03;font-size:13px}
+/* reading / writing / map demoted rainbow */
+.readHero{border-radius:16px;margin-bottom:12px;box-shadow:var(--shadow-soft)}
+.readHero img{height:152px}
+.readText{border-radius:16px;padding:16px;font-size:16px;line-height:1.7;max-width:34em;hyphens:none}
+.keyChip{border:1px solid #EAD9A8;background:#FDF8EC;border-radius:12px;color:#5B4300;font-size:13px}
+.keyChip small{color:#7C4A03;font-size:13px}
+.wHero{min-height:176px;border-radius:16px;margin-bottom:12px;box-shadow:var(--shadow-lift)}
+.wHero h3{font-size:22px;font-weight:800}
+.wHero .kick{background:var(--reward);color:#2B1A00;font-size:13px}
+.wHero p{font-size:13px}
+.wCard{border-top:3px solid var(--primary)}
+.wHead .num{background:var(--primary)}
+.wHead h3{color:var(--primary-dark);font-size:16px;font-weight:800}
+.wHead .arChip{background:var(--primary);font-size:13px}
+.wBodyEn,.wBodyAr{font-size:16px;line-height:1.7}
+.wBodyAr{line-height:1.9;color:#36544B}
+.wQuizHead{background:linear-gradient(120deg,var(--primary-dark),var(--primary));border-radius:16px;padding:16px;box-shadow:var(--shadow-soft)}
+.wQuizHead h3{font-size:22px;font-weight:800}
+.wQuizHead p{font-size:13px;color:#D7EEE7}
+.wPractice{background:linear-gradient(150deg,var(--primary-dark),var(--primary));border-radius:16px;padding:16px;box-shadow:var(--shadow-lift)}
+.wPractice h3{font-size:22px;font-weight:800}
+.wPractice p{font-size:13px;color:#D7EEE7}
+.wCheck{min-height:48px;border:1.5px solid var(--primary);color:var(--primary-dark);border-radius:12px;font-size:16px;font-weight:800}
+.wCheck.on{background:var(--primary);border-color:var(--primary)}
+.map{border-radius:16px;box-shadow:var(--shadow-soft)}
+.station.testStation .dot{background:radial-gradient(circle at 32% 28%,#F5C15C,var(--reward) 74%);border-color:#FDF3E0;color:#2B1A00;box-shadow:0 8px 0 #B97A14,var(--shadow-lift)}
+.station.done .dot{background:radial-gradient(circle at 32% 28%,#F5C15C,var(--reward) 74%);color:#2B1A00;box-shadow:0 8px 0 #B97A14,var(--shadow-lift)}
+.station.current .dot{background:radial-gradient(circle at 32% 28%,#2AA98C,var(--primary) 72%);box-shadow:0 8px 0 var(--primary-dark),0 0 0 12px rgba(14,124,107,.25),var(--shadow-lift)}
+.playTag{background:var(--reward);color:#2B1A00;font-size:13px}
+.mapFinish{background:var(--reward);color:#2B1A00}
+.levelCard{background:linear-gradient(135deg,var(--primary-dark),var(--primary));border-radius:16px;padding:16px;box-shadow:var(--shadow-lift)}
+.levelCard h2{font-size:22px;font-weight:800}
+.levelCard p{font-size:13px;color:#D7EEE7}
+.levelCard .bar i{background:var(--reward)}
+.badge{border-radius:12px;font-size:13px}
+.badge .bState{display:block;font-size:11px;font-weight:800;color:var(--primary-dark);margin-top:4px}
+.badge.locked{opacity:.45}
+.badge.locked .bState{color:var(--secondary)}
+.celebrateCard{border-radius:16px;box-shadow:var(--shadow-lift)}
+.celebrateCard h2{font-size:22px;font-weight:800}
+.celebrateCard .primary{background:var(--primary)}
+.celebrateCard .second{background:var(--tint);color:var(--primary-dark)}
+.toast{bottom:calc(88px + env(safe-area-inset-bottom));background:var(--ink);font-size:13px;border-radius:12px}
+.reward{background:#FDF3E0;color:#7C4A03;font-size:13px}
+.install{background:#FDF8EC;border:1px solid #EAD9A8}
+.install h2{font-size:16px;font-weight:800}
+.dueCard{background:#FDF8EC;border:1px solid #EAD9A8}
+.dueCard h2{font-size:16px;font-weight:800;color:#7C4A03}
+.dueBtns button{min-height:44px;border:1.5px solid var(--primary);color:var(--primary-dark);font-size:13px}
+.dueBtns button.yes{background:var(--primary);color:#fff}
+.noGrammar{border-top:3px solid var(--reward);border-radius:16px;padding:16px}
+.noGrammar h3{font-size:22px;font-weight:800;color:#7C4A03}
+.noGrammar p{font-size:16px;color:var(--secondary)}
+.noGrammar .ngBtns button{background:var(--primary);border-radius:12px;min-height:48px}
+.noGrammar .ngBtns button.alt{background:var(--tint);color:var(--primary-dark);border:1px solid var(--border)}
+/* bidi isolation */
+.en,[dir="ltr"]{unicode-bidi:isolate}
+.readText,.qaEnTxt,.wBodyEn,.wordEx,.sentenceBox{hyphens:none}
+/* desktop: sidebar nav + wide content, no floating mobile column */
+@media(min-width:700px){.app{max-width:720px;padding-inline:24px}.stats{grid-template-columns:1fr 1fr}.badges{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1024px){
+  .app{max-width:1040px;padding-inline:296px 40px}
+  .nav{left:auto;right:0;top:0;bottom:0;width:256px;transform:none;display:flex;flex-direction:column;gap:8px;padding:24px 16px;border-top:0;border-inline-end:1px solid var(--border);background:var(--surface)}
+  .nav button{display:flex;align-items:center;gap:12px;justify-content:flex-start;padding:0 16px;min-height:52px;font-size:16px}
+  .homeHero{margin-inline:-40px}
+  .arenaModes{grid-template-columns:repeat(2,1fr)}
+  .toast{bottom:24px}
+}
+@media(max-width:360px){.homeHero h1{font-size:32px}.homeHero h1 .gold{font-size:22px}.arenaModes{grid-template-columns:1fr}.rateBtn{width:44px;height:44px}}
 </style>
 </head>
 <body>
@@ -736,7 +1008,7 @@ body.dark .matchBtn.sel{background:#2b2410}body.dark .matchBtn.done,body.dark .a
 'use strict';
 let UNITS=[];
 let booted=false,migrated=false;
-const COLORS=['#0f766e','#2563eb','#9333ea','#ea580c','#16a34a'];
+const COLORS=['#0E7C6B','#0E7C6B','#0E7C6B','#0E7C6B','#0E7C6B']; /* locked palette v3.5 */
 const LS_KEY='bac2-game-v1';
 const app=document.getElementById('app'),navEl=document.getElementById('nav'),toastEl=document.getElementById('toast');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -778,7 +1050,7 @@ function sanitizeState(raw){
   raw=plainObj(raw);
   const st={v:3,done:{},challenge:{},lessonChallenge:{},best:{grammarEx:{},reading:{},writingEx:{}},
     known:{},writing:{},quiz:{},unitQuiz:{},reading:{},grammarEx:{},writingEx:{},visited:{},
-    understood:{},writingChecks:{},attempts:{},legacyXpBonus:0,installLater:0,dark:false,uiSound:true,activity:{},review:{},arena:{words:{},best:{}}};
+    understood:{},writingChecks:{},attempts:{},legacyXpBonus:0,installLater:0,dark:false,darkSet:false,ratings:{},uiSound:true,activity:{},review:{},arena:{words:{},best:{}}};
   const flagMap=(dst,src)=>{Object.keys(plainObj(src)).forEach(k=>{if(plainObj(src)[k])dst[String(k)]=1;});};
   flagMap(st.known,raw.known);flagMap(st.understood,raw.understood);flagMap(st.writingChecks,raw.writingChecks);
   Object.keys(plainObj(raw.writing)).forEach(k=>{if(typeof raw.writing[k]==='string')st.writing[k]=raw.writing[k].slice(0,20000);});
@@ -809,7 +1081,9 @@ function sanitizeState(raw){
   Object.keys(plainObj(raw.attempts)).forEach(k=>{st.attempts[k]=num(raw.attempts[k],0,100000);});
   st.legacyXpBonus=num(raw.legacyXpBonus,0,200);
   st.installLater=num(raw.installLater,0,Date.now()+86400000);
-  st.dark=!!raw.dark;
+  st.darkSet=raw.darkSet===true;st.dark=st.darkSet?!!raw.dark:false; /* v3.5: light is the default always; dark only after an explicit toggle (darkSet), never from the system */
+  Object.keys(plainObj(raw.ratings)).forEach(k=>{const v=raw.ratings[k];if(v==='happy'||v==='medium'||v==='hard')st.ratings[String(k)]=v;});
+  Object.keys(st.known).forEach(k=>{if(!st.ratings[k])st.ratings[k]='happy';}); /* migrate old عارفها marks to the happy circle */
   st.uiSound=raw.uiSound!==false; /* movement sounds on unless muted */
   Object.keys(plainObj(raw.activity)).forEach(k=>{if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&raw.activity[k])st.activity[k]=1;});
   Object.keys(plainObj(raw.review)).forEach(k=>{const d=plainObj(raw.review[k]);
@@ -909,7 +1183,7 @@ const MOON_SVG='<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><d
 const SUN_SVG='<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><radialGradient id="tmSun" cx="38%" cy="34%" r="78%"><stop offset="0%" stop-color="#fffde7"/><stop offset="38%" stop-color="#ffe082"/><stop offset="72%" stop-color="#ffb300"/><stop offset="100%" stop-color="#ef6c00"/></radialGradient></defs><g stroke="#f59e0b" stroke-width="3" stroke-linecap="round"><path d="M24 3v5M24 40v5M3 24h5M40 24h5M9.2 9.2l3.5 3.5M35.3 35.3l3.5 3.5M38.8 9.2l-3.5 3.5M12.7 35.3l-3.5 3.5"/></g><circle cx="24" cy="24" r="11.5" fill="url(#tmSun)" stroke="#e65100" stroke-width="1.1"/><ellipse cx="19.5" cy="19" rx="4.6" ry="3.2" fill="#fffde7" opacity=".75" transform="rotate(-28 19.5 19)"/></svg>';
 function darkBtnHtml(){const label=state.dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي';
   return '<button class="darkBtn" data-fkey="darkBtn" aria-pressed="'+!!state.dark+'" aria-label="'+label+'" title="'+label+'" onclick="toggleDark()">'+(state.dark?SUN_SVG:MOON_SVG)+'</button>';}
-function toggleDark(){state.dark=!state.dark;applyDark();save();rerenderInPlace('darkBtn');}
+function toggleDark(){state.dark=!state.dark;state.darkSet=true;applyDark();save();rerenderInPlace('darkBtn');}
 
 /* ---------- v3.2: UI movement sounds (synthesized, no audio files) ----------
    tap / swipe / toggle / correct / wrong / complete. Pronunciation clips
@@ -1064,13 +1338,15 @@ function reviewBtnHtml(store,qs,lessonId){
     +(reviewOnly[store]?'↩️ عرض كل الأسئلة':'🔍 راجع أخطائي ('+wrong+')')+'</button>';
 }
 let stickyCompactBound=false;
+function updateStickyCompact(){
+  document.querySelectorAll('.stickyBar').forEach(bar=>{
+    const r=bar.getBoundingClientRect();
+    bar.classList.toggle('compact',r.top<=14&&window.scrollY>40);});
+}
 function bindStickyCompact(){
   if(stickyCompactBound)return;stickyCompactBound=true;
   let ticking=false;
-  const update=()=>{ticking=false;
-    document.querySelectorAll('.stickyBar').forEach(bar=>{
-      const r=bar.getBoundingClientRect();
-      bar.classList.toggle('compact',r.top<=14&&window.scrollY>40);});};
+  const update=()=>{ticking=false;updateStickyCompact();};
   window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
   window.addEventListener('resize',update);
 }
@@ -1155,7 +1431,7 @@ function rewardReviewMistakes(){
   if(histDepth>0)history.back();else{reward=null;rerenderInPlace();}
 }
 /* ---------- v2.6: offline unit download (Cache Storage) ---------- */
-const OFFLINE_CACHE='bac2-v25-runtime';
+const OFFLINE_CACHE='bac2-v26-runtime';
 let offlineStatus={},manifestCache=null;
 const fmtBytes=b=>!b?'':b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
 function manifestEntry(manifest,unit){
@@ -1385,7 +1661,9 @@ function openGrammarTest(){
 }
 function backToGrammar(){goBack(()=>navigate({name:'section',u:view.u,l:view.l},'grammar','replace'));}
 function backToVocab(){stopArenaTimer();goBack(()=>navigate({name:'section',u:view.u,l:view.l},'vocab','replace'));}
-function backBtn(action,label){return '<button class="back" aria-label="'+(label||'رجوع')+'" onclick="'+action+'">‹</button>';}
+const ARROW_LEFT='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M15.5 3.5 7 12l8.5 8.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ARROW_RIGHT='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M8.5 3.5 17 12l-8.5 8.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function backBtn(action,label){return '<button class="back" aria-label="'+(label||'رجوع')+'" onclick="'+action+'">'+ARROW_RIGHT+'</button>';}
 window.addEventListener('popstate',e=>{
   if(!booted)return;
   stopAudio();stopAllTimers();stopArenaTimer();partialDialog=null;
@@ -1422,8 +1700,16 @@ function parseHash(){
 }
 function rerenderInPlace(focusKey){
   const y=window.scrollY;
+  const wasCompact=!!document.querySelector('.stickyBar.compact');
   render({preserveFocus:true,focusKey:focusKey});
+  /* v3.5: restore compact synchronously before paint, with no height
+     transition, then recalculate immediately at the restored scrollY —
+     the bar must never render expanded and animate closed. */
+  const bar=document.querySelector('.stickyBar');
+  if(bar&&wasCompact){bar.classList.add('noTrans','compact');}
   window.scrollTo(0,y);
+  if(bar){updateStickyCompact();
+    requestAnimationFrame(()=>bar.classList.remove('noTrans'));}
 }
 /* ---------- shared pieces ---------- */
 function hudHtml(){
@@ -1463,26 +1749,24 @@ function homeHtml(){
   const pct=total?Math.round(done/total*100):0;
   let nextHtml;
   if(next){
-    nextHtml='<button class="continueA" onclick="openLesson('+next.u+','+next.l+')" aria-label="كمّل رحلتك: درس '+esc(next.lesson.id)+' '+esc(next.lesson.title)+'">'
-      +'<span class="cBody"><h2>كمّل رحلتك</h2>'
-      +'<p class="cNext">الدرس '+esc(next.lesson.id)+' · عالم '+next.unit.unit+' · <span class="en" lang="en">'+esc(next.lesson.title)+'</span></p>'
+    nextHtml='<section class="continueA"><h2>كمّل رحلتك</h2>'
+      +'<p class="cNext">الدرس '+esc(next.lesson.id)+' · عالم '+next.unit.unit+' · <span class="en" lang="en" dir="ltr">'+esc(next.lesson.title)+'</span></p>'
       +'<span class="bar"><i style="width:'+pct+'%"></i></span>'
-      +'<span class="cMeta"><span>'+done+' من '+total+' درس ناجح</span><span>تحدي الدرس 20 سؤال · النجاح من '+PASS_SCORE+' ⭐</span></span></span>'
-      +'<span class="playCircle" aria-hidden="true">▶</span></button>';
+      +'<span class="cMeta"><span>'+done+' من '+total+' درس ناجح</span><span>تحدي الدرس 20 سؤال · النجاح من '+PASS_SCORE+'</span></span>'
+      +'<button class="continueBtn" onclick="openLesson('+next.u+','+next.l+')" aria-label="'+(done?'كمّل الدرس':'ابدأ الدرس')+' '+esc(next.lesson.id)+' '+esc(next.lesson.title)+'">'+(done?'كمّل الدرس':'ابدأ الدرس')+' '+ARROW_LEFT+'</button></section>';
   }else{
-    nextHtml='<button class="continueA" onclick="go(\'progress\')" aria-label="شوف إنجازك">'
-      +'<span class="cBody"><h2>خلّصت كل المحطات 🏆</h2>'
-      +'<p class="cNext">برافو عليك، نجحت في تحديات الدروس كلها 🎉</p>'
+    nextHtml='<section class="continueA"><h2>خلّصت كل المحطات</h2>'
+      +'<p class="cNext">برافو عليك، نجحت في تحديات الدروس كلها</p>'
       +'<span class="bar"><i style="width:100%"></i></span>'
-      +'<span class="cMeta"><span>'+total+' من '+total+' محطة</span><span>شوف إنجازك</span></span></span>'
-      +'<span class="playCircle" aria-hidden="true">🏆</span></button>';
+      +'<span class="cMeta"><span>'+total+' من '+total+' محطة</span><span>شوف إنجازك</span></span>'
+      +'<button class="continueBtn" onclick="go(\'progress\')">شوف إنجازك '+ARROW_LEFT+'</button></section>';
   }
   return '<section class="homeHero"><img src="img/lesson-3.1.webp" alt="">'
     +'<div class="homeHeroIn"><div class="homeTop"><span class="bacBadge">2Bac</span>'
     +'<div class="topActions">'+soundBtnHtml()+darkBtnHtml()+'<div class="avatar" aria-hidden="true"><img src="icons/icon-192.png" alt=""></div></div></div>'
     +'<h1 dir="ltr">2Bac<span class="gold">إنجليزي تانية بكالوريا</span></h1>'
     +'<p class="heroSub">رحلة من خمسة عوالم… كل محطة تقربك من الامتحان</p>'
-    +'<p class="heroBrand">Mr. Mohamed Gamal · v3.4</p></div></section>'
+    +'<p class="heroBrand">Mr. Mohamed Gamal · v3.5</p></div></section>'
     +nextHtml
     +'<div class="homeHud">'+hudHtml()+'</div>'
     +dueReviewHtml()+installCardHtml()
@@ -1593,12 +1877,18 @@ function unitHtml(){
     +'<p class="hint">كل المستويات مفتوحة للإطلاع 👀 الدرس بيكمل لما تنجح في تحدي الدرس ('+PASS_SCORE+' من 20 على الأقل)، وآخر محطة قبل خط النهاية هي اختبار الوحدة ⭐</p>';
 }
 /* ---------- lesson ---------- */
+const MISSION_ICONS={
+  vocab:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM16 4v3h3M8.5 12h7M8.5 16h5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  grammar:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4h6v4a2.5 2.5 0 1 0 4 2h1v10H4V10h1a2.5 2.5 0 1 0 4-2z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  reading:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zm0 0v14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  writing:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14.5 6.5l3 3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  quiz:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>'};
 const MISSIONS=[
-  ['vocab','الكلمات','بالنطق الصوتي','🔊','#0f766e','#ecf7f4'],
-  ['grammar','القاعدة','شرح وأمثلة','🧩','#4f46e5','#eef2ff'],
-  ['reading','القراءة','نص وأسئلة','📖','#2563eb','#eff6ff'],
-  ['writing','الكتابة','شرح ونموذج و10 أسئلة','✍️','#db2777','#fdf2f8'],
-  ['quiz','تحدي الدرس','20 سؤال على الدرس ده بس · النجاح من 12','🎯','#f59e0b','#fff7e0']
+  ['vocab','الكلمات','بالنطق الصوتي','','#0E7C6B','#E7F3EF'],
+  ['grammar','القاعدة','شرح وأمثلة','','#0E7C6B','#E7F3EF'],
+  ['reading','القراءة','نص وأسئلة','','#0E7C6B','#E7F3EF'],
+  ['writing','الكتابة','شرح ونموذج و10 أسئلة','','#0E7C6B','#E7F3EF'],
+  ['quiz','تحدي الدرس','20 سؤال على الدرس ده بس · النجاح من 12','','#E9A23B','#FDF3E0']
 ];
 function missionDone(l,key){
   if(key==='quiz')return lessonDone(l);
@@ -1611,8 +1901,8 @@ function lessonHtml(){
     const sub=m[0]==='vocab'?l.vocab.length+' كلمة بالنطق وجملة مثال':m[0]==='quiz'?'20 سؤال على الدرس ده بس · النجاح من '+PASS_SCORE+' · حتى +50 XP':m[0]==='reading'?l.reading.questions.length+' أسئلة على النص':m[0]==='grammar'&&NO_GRAMMAR.includes(l.id)?'الدرس ده ملهوش قاعدة':m[0]==='writing'&&NO_WRITING.test(l.writing.title)?'ملهوش قسم كتابة مستقل · تطبيق ومراجعة':m[2];
     return '<button class="'+(idx===4?'wide':'')+'" style="--mc:'+m[4]+';--mb:'+m[5]+'" onclick="openSection(\''+m[0]+'\')" aria-label="افتح صفحة '+m[1]+'">'
       +(missionDone(l,m[0])?'<span class="tick">✓</span>':'')
-      +'<span class="ic" aria-hidden="true">'+m[3]+'</span><b>'+m[1]+'</b><span class="sub2">'+sub+'</span>'
-      +'<span class="go2">افتح الصفحة ‹</span></button>';
+      +'<span class="ic" aria-hidden="true">'+MISSION_ICONS[m[0]]+'</span><b>'+m[1]+'</b><span class="sub2">'+sub+'</span>'
+      +'<span class="go2">افتح الصفحة '+ARROW_LEFT+'</span></button>';
   }).join('');
   return '<div class="head">'+backBtn('backToUnit()')
     +'<div><h1>الدرس '+esc(l.id)+'</h1><p>'+(l.section?'<span dir="ltr">'+esc(l.section)+'</span> · ':'')+'عالم '+u.unit+'</p></div></div>'
@@ -1622,7 +1912,7 @@ function lessonHtml(){
     +(lessonDone(l)?' · ✓ نجحت في تحدي الدرس '+d.score+'/20 '+starsHtml(d.stars)
       :d?' · أفضل نتيجة في تحدي الدرس '+d.score+'/20 ولسه ما نجحتش':'')+'</p>'
     +'<div class="missionBar" aria-hidden="true">'+MISSIONS.map(m=>'<i class="'+(missionDone(l,m[0])?'on':'')+'"></i>').join('')+'</div>'
-    +'<div class="lessonTools"><button class="shareBtn" onclick="shareLesson()">📤 شارك الدرس</button></div>'
+    +'<div class="lessonTools"><button class="shareBtn" onclick="shareLesson()">شارك الدرس</button></div>'
     +'<div class="menu">'+menus+'</div>'
     +'<p class="hubHint">دوس على أي قسم وهيفتح في صفحة لوحده، وزر الرجوع هيرجعك للدرس 👆</p>';
 }
@@ -1630,55 +1920,83 @@ function sectionHtml(){
   const u=UNITS[view.u],l=u.lessons[view.l];
   if(tab==='grammarTest'){
     return '<div class="head secHead">'+backBtn('backToGrammar()','رجوع لشرح القاعدة')
-      +'<div><h1>اختبار القاعدة</h1><p>الدرس '+esc(l.id)+' · <span dir="ltr">'+esc(l.title)+'</span></p></div></div>'
+      +'<div><h1>اختبار القاعدة</h1><p>عالم '+u.unit+' · الدرس '+esc(l.id)+' · قسم القاعدة · <span dir="ltr" lang="en">'+esc(l.title)+'</span></p></div></div>'
       +'<section class="panel" id="panel">'+grammarTestHtml(l)+'</section>'
-      +'<button class="ghostBtn" onclick="backToGrammar()">‹ رجوع لشرح القاعدة</button>'
-      +'<button class="ghostBtn" onclick="backToLesson()">‹ رجوع للدرس '+esc(l.id)+'</button>';
+      +'<button class="ghostBtn" onclick="backToGrammar()">'+ARROW_RIGHT+' رجوع لشرح القاعدة</button>'
+      +'<button class="ghostBtn" onclick="backToLesson()">'+ARROW_RIGHT+' رجوع للدرس '+esc(l.id)+'</button>';
   }
   if(tab==='arena'){
     return '<div class="head secHead">'+backBtn('backToVocab()','رجوع للكلمات')
-      +'<div><h1>ساحة الكلمات</h1><p>الدرس '+esc(l.id)+' · <span dir="ltr">'+esc(l.title)+'</span></p></div></div>'
+      +'<div><h1>ساحة الكلمات</h1><p>عالم '+u.unit+' · الدرس '+esc(l.id)+' · قسم الكلمات · <span dir="ltr" lang="en">'+esc(l.title)+'</span></p></div></div>'
       +'<section class="panel" id="panel">'+arenaHtml(l)+'</section>'
-      +'<button class="ghostBtn" onclick="backToVocab()">‹ رجوع لكلمات الدرس '+esc(l.id)+'</button>';
+      +'<button class="ghostBtn" onclick="backToVocab()">'+ARROW_RIGHT+' رجوع لكلمات الدرس '+esc(l.id)+'</button>';
   }
   const m=MISSIONS.find(x=>x[0]===tab)||MISSIONS[0];
   return '<div class="head secHead">'+backBtn('backToLesson()','رجوع للدرس')
-    +'<div><h1>'+m[3]+' '+m[1]+'</h1><p>الدرس '+esc(l.id)+' · <span dir="ltr">'+esc(l.title)+'</span></p></div></div>'
+    +'<div><h1>'+m[1]+'</h1><p>عالم '+u.unit+' · الدرس '+esc(l.id)+' · قسم '+m[1]+' · <span dir="ltr" lang="en">'+esc(l.title)+'</span></p></div></div>'
     +'<section class="panel" id="panel">'+panelHtml(l)+'</section>'
-    +'<button class="ghostBtn" onclick="backToLesson()">‹ رجوع للدرس '+esc(l.id)+'</button>';
+    +'<button class="ghostBtn" onclick="backToLesson()">'+ARROW_RIGHT+' رجوع للدرس '+esc(l.id)+'</button>';
 }
 function vocabHtml(l){
   const knownHere=l.vocab.filter((v,i)=>state.known[l.id+':'+i]).length;
   const rows=l.vocab.map((v,i)=>{
     const k=l.id+':'+i,known=!!state.known[k];
+    const rating=(state.ratings&&state.ratings[k])||(known?'happy':null);
     const hidden=hideMeanings&&!revealed[i];
-    return '<div class="word'+(known?' knownRow':'')+'" id="word-'+i+'">'
+    const rateBtn=(r,face,label)=>'<button type="button" class="rateBtn'+(rating===r?' sel sel-'+r:'')+'" data-fkey="rate-'+i+'-'+r+'" aria-pressed="'+(rating===r)+'" aria-label="'+label+': '+esc(v.w)+'" title="'+label+'" onclick="rateWord(\''+k+'\',\''+r+'\')">'+face+'</button>';
+    return '<div class="word'+(known?' knownRow':'')+(rating?' rated-'+rating:'')+'" id="word-'+i+'">'
       +'<button class="sound" id="vs-'+i+'" data-src="'+vocabAudio(l,i)+'" data-fkey="vs-'+i+'" aria-label="اسمع نطق '+esc(v.w)+'" aria-pressed="false" onclick="playAudio(\''+vocabAudio(l,i)+'\',this)">▶</button>'
       +'<div class="wordBody" '+(hideMeanings?'tabindex="0" role="button" data-fkey="reveal-'+i+'" aria-pressed="'+!!revealed[i]+'" aria-label="'+(hidden?'اظهر معنى ':'اخفي معنى ')+esc(v.w)+'" onclick="revealMeaning('+i+')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();revealMeaning('+i+');}"':'')+'>'
       +'<b lang="en" dir="ltr">'+esc(v.w)+'</b><span class="meaning'+(hidden?' hiddenMean':'')+'"'+(hidden?' aria-hidden="true"':'')+'>'+esc(v.ar)+'</span>'
       +((l.vocabExamples&&l.vocabExamples[i])?'<div class="wordEx" lang="en">'+esc(l.vocabExamples[i]).replace(/\[\[([^\]]+)\]\]/g,'<mark class="exHl">$1</mark>')+'</div>':'')
       +'</div>'
-      +'<button class="known'+(known?' on':'')+'" data-fkey="known-'+i+'" aria-label="'+(known?'شيل علامة عارفها عن ':'علّم إني عارف ')+esc(v.w)+'" aria-pressed="'+known+'" onclick="toggleKnown(\''+k+'\')">'+(known?'✓ عارفها':'عارفها؟')+'</button>'
-      +'</div>';
+      +'<div class="rateCol" role="group" aria-label="قيّم معرفتك بكلمة '+esc(v.w)+'">'
+      +rateBtn('happy','😊','عارفها كويس')
+      +rateBtn('medium','🤔','عارفها نص نص، لسه بتعلمها')
+      +rateBtn('hard','😞','كلمة صعبة عليّا')
+      +'</div></div>';
   }).join('');
   const playLabel=playQueue?'⏸ وقّف التشغيل':'▶ شغّل الكل';
-  return '<h2>🔊 الكلمات</h2>'+arenaEntryHtml(l)
+  return '<h2>الكلمات</h2>'+arenaEntryHtml(l)
     +'<div class="toolbar"><button class="tool" id="playAllBtn" data-label="▶ شغّل الكل" data-fkey="playAll" onclick="playAll(\'vocab\')">'+playLabel+'</button>'
     +'<button class="tool'+(hideMeanings?' on':'')+'" data-fkey="hideMean" aria-pressed="'+hideMeanings+'" onclick="toggleHideMeanings()">'+(hideMeanings?'👀 اظهر المعاني':'🙈 اخفي المعاني')+'</button></div>'
-    +'<p class="countLine">عارف '+knownHere+' من '+l.vocab.length+' كلمة · كل كلمة عارفها +1 XP لحد 100'+(hideMeanings?' · دوس على أي كلمة (أو Enter) عشان تشوف معناها':'')+'</p>'
+    +'<p class="countLine">عارف '+knownHere+' من '+l.vocab.length+' كلمة · قيّم كل كلمة: 😊 عارفها · 🤔 نص نص · 😞 صعبة</p>'
+    +'<details class="moreInfo"><summary>تفاصيل التقييم وXP</summary><p>😊 بتعلّم الكلمة عارفها (+1 XP لحد 100) وترفع إتقانها. 🤔 يعني لسه بتتعلمها. 😞 بتبعتها لقائمة كلماتي الصعبة عشان تراجعها في الساحة.'+(hideMeanings?' دوس على أي كلمة (أو Enter) عشان تشوف معناها.':'')+'</p></details>'
     +'<div class="vocabGrid">'+rows+'</div>';
 }
 function revealMeaning(i){if(revealed[i])delete revealed[i];else revealed[i]=1;rerenderInPlace('reveal-'+i);}
 function toggleHideMeanings(){hideMeanings=!hideMeanings;revealed={};rerenderInPlace('hideMean');}
-function toggleKnown(k){
-  if(state.known[k]){delete state.known[k];if(state.review)delete state.review[k];
-    const aw=arenaWord(k);aw.level=Math.min(aw.level,1);aw.misses++;aw.last=Date.now();}
-  else{state.known[k]=1;scheduleReview(k,0);recordActivity();
-    const aw=arenaWord(k);aw.level=Math.max(aw.level,2);aw.last=Date.now();}
-  save();rerenderInPlace('known-'+k.split(':').pop());
+function toggleKnown(k){rateWord(k,state.known[k]?'medium':'happy');}
+/* v3.5 self-rating circles: happy=known, medium=learning, hard=hard list.
+   Saved in state.ratings; integrated with known/review/mastery/hard-words
+   without touching XP caps (known XP still capped at 100, arena at 150). */
+function rateWord(k,rating){
+  state.ratings=state.ratings||{};
+  const prev=state.ratings[k]||(state.known[k]?'happy':null);
+  const aw=arenaWord(k);aw.last=Date.now();
+  if(prev===rating){ /* tap again to clear the rating */
+    delete state.ratings[k];
+    if(rating==='happy'){delete state.known[k];if(state.review)delete state.review[k];aw.level=Math.min(aw.level,1);}
+    save();rerenderInPlace('rate-'+k.split(':').pop()+'-'+rating);return;
+  }
+  state.ratings[k]=rating;
+  if(rating==='happy'){
+    state.known[k]=1;
+    if(!state.review||!state.review[k])scheduleReview(k,0);
+    aw.level=Math.max(aw.level,2);aw.misses=0;
+  }else if(rating==='medium'){
+    delete state.known[k];if(state.review)delete state.review[k];
+    aw.level=Math.max(1,Math.min(aw.level,2));
+  }else{ /* hard */
+    delete state.known[k];if(state.review)delete state.review[k];
+    aw.level=Math.min(aw.level,1);
+    if(prev!=='hard')aw.misses++;
+  }
+  recordActivity();save();
+  rerenderInPlace('rate-'+k.split(':').pop()+'-'+rating);
 }
 
-/* ---------- v3.4: vocab arena (secondary-school gamification) ----------
+/* ---------- v3.5: vocab arena (secondary-school gamification) ----------
    One entry inside the lesson vocabulary page. Four mature training
    modes share one mastery model: level 0 new, 1-2 learning, 3-5 mastered.
    Wrong answers automatically collect a word into «كلماتي الصعبة»;
@@ -1698,22 +2016,26 @@ function arenaEntries(lesson){
 function arenaStats(lesson){
   const rows=arenaEntries(lesson);let mastered=0,learning=0,hard=0;
   rows.forEach(x=>{const w=arenaStore().words[x.k],lv=w?w.level:0;
+    const rating=state.ratings&&state.ratings[x.k];
     if(lv>=3)mastered++;else if(lv>0)learning++;
-    if(w&&w.misses>0&&lv<3)hard++;});
+    if(rating==='hard'||(w&&w.misses>0&&lv<3&&rating!=='happy'&&rating!=='medium'))hard++;});
   return {total:rows.length,mastered:mastered,learning:learning,hard:hard,
     fresh:rows.length-mastered-learning,pct:rows.length?Math.round(mastered/rows.length*100):0};
 }
 function arenaMasteredCount(){return arenaStats(null).mastered;}
 function arenaXp(){return Math.min(150,arenaMasteredCount());}
 function arenaHardEntries(){
-  return arenaEntries(null).filter(x=>{const w=arenaStore().words[x.k];return w&&w.misses>0&&w.level<3;})
-    .sort((a,b)=>(arenaStore().words[b.k].misses-arenaStore().words[a.k].misses)
-      ||(arenaStore().words[b.k].last-arenaStore().words[a.k].last));
+  return arenaEntries(null).filter(x=>{const w=arenaStore().words[x.k];
+      const rating=state.ratings&&state.ratings[x.k];
+      return rating==='hard'||(w&&w.misses>0&&w.level<3&&rating!=='happy'&&rating!=='medium');})
+    .sort((a,b)=>(((arenaStore().words[b.k]||{}).misses||0)-((arenaStore().words[a.k]||{}).misses||0))
+      ||(((arenaStore().words[b.k]||{}).last||0)-((arenaStore().words[a.k]||{}).last||0)));
 }
 function recordArena(k,correct){
   const w=arenaWord(k);w.last=Date.now();
   if(correct){w.correct++;w.level=Math.min(5,w.level+1);w.misses=Math.max(0,w.misses-1);
-    if(w.level>=2){state.known[k]=1;if(!state.review||!state.review[k])scheduleReview(k,0);}}
+    if(w.level>=2){state.known[k]=1;if(!state.review||!state.review[k])scheduleReview(k,0);}
+    if(w.level>=3){state.ratings=state.ratings||{};state.ratings[k]='happy';}}
   else{w.wrong++;w.misses++;w.level=Math.max(0,w.level-1);}
   recordActivity();return w;
 }
@@ -1745,29 +2067,30 @@ function arenaEntryHtml(l){
 }
 function arenaModeCard(mode,kicker,title,desc,color,l){
   const best=arenaBest(mode,l.id);
-  return '<button class="arenaMode" style="--ac:'+color+'" data-fkey="arena-'+mode+'" onclick="startArena(\''+mode+'\')">'
+  return '<button class="arenaMode mode-'+mode+'" style="--ac:'+color+';--amImg:url(\''+imgSrc(l)+'\')" data-fkey="arena-'+mode+'" onclick="startArena(\''+mode+'\')" aria-label="ابدأ '+title+'">'
     +'<span class="amKicker">'+kicker+'</span><h3>'+title+'</h3><p>'+desc+'</p>'
-    +'<span class="amBest">'+(best?'أفضل نتيجة: '+best:'ابدأ أول جولة')+'</span></button>';
+    +'<span class="amBest">'+(best?'أفضل نتيجة: '+best:'لسه ما لعبتش الجولة دي')+'</span>'
+    +'<span class="amCta">ابدأ الجولة '+ARROW_LEFT+'</span></button>';
 }
 function arenaHubHtml(l){
   const st=arenaStats(l),all=arenaStats(null),hard=arenaHardEntries();
   const hardRows=hard.slice(0,6).map(x=>{const w=arenaStore().words[x.k];
     return '<div class="hardRow"><button class="sound" data-src="'+vocabAudio(x.lesson,x.i)+'" aria-label="اسمع نطق '+esc(x.v.w)+'" aria-pressed="false" onclick="playAudio(\''+vocabAudio(x.lesson,x.i)+'\',this)">▶</button>'
       +'<div class="wordBody"><b lang="en" dir="ltr">'+esc(x.v.w)+'</b><span class="meaning">'+esc(x.v.ar)+' · درس '+esc(x.lesson.id)+'</span></div>'
-      +'<small>غلط '+w.misses+' مرة</small></div>';}).join('');
+      +'<small>'+(w&&w.misses?'غلط '+w.misses+' مرة':'علّمتها صعبة 😞')+'</small></div>';}).join('');
   return '<section class="arenaHero"><div class="arenaTop">'
     +'<span class="arenaRing" style="--p:'+st.pct+'" role="img" aria-label="إتقان كلمات الدرس '+st.pct+' بالمئة"><b>'+st.pct+'%</b></span>'
-    +'<div><h2>تدرّب لحد ما الكلمة تثبت</h2><p>كل إجابة صح ترفع إتقان الكلمة، وكل غلطة تبعتها تلقائيًا لقائمة كلماتك الصعبة. الإتقان بيتحسب من أدائك الحقيقي، مش من علامة بتحطها بنفسك.</p></div></div></section>'
+    +'<div><h2>تدرّب لحد ما الكلمة تثبت</h2><p>إجابة صح ترفع الإتقان، وغلطة تبعت الكلمة لقائمة الصعب.</p></div></div></section>'
     +'<div class="arenaStats">'
     +'<div class="arenaStat"><b>'+st.mastered+'</b><span>متقنة في الدرس</span></div>'
     +'<div class="arenaStat"><b>'+st.learning+'</b><span>لسه بتتعلمها</span></div>'
     +'<div class="arenaStat"><b>'+hard.length+'</b><span>كلمات صعبة</span></div>'
-    +'<div class="arenaStat"><b>'+all.mastered+'/'+all.total+'</b><span>إتقان المنهج</span></div></div>'
+    +'<div class="arenaStat"><b>'+all.mastered+' / '+all.total+'</b><span>إتقان المنهج</span></div></div>'
     +'<div class="arenaModes">'
     +arenaModeCard('flash','FLASH · 15','فلاش بالسحب','اسحب يمين لو عارفها وشمال لو لسه، واقلب البطاقة للمعنى والمثال.','#0f766e',l)
-    +arenaModeCard('match','MATCH · 60s','المطابقة السريعة','وصّل 6 كلمات بمعانيها قبل ما الوقت يخلص.','#2563eb',l)
-    +arenaModeCard('sentence','CONTEXT · 10','أكمل الجملة','اختار الكلمة الناقصة من جملة المثال، زي سياق الامتحان.','#9333ea',l)
-    +arenaModeCard('hard','HARD WORDS','كلماتي الصعبة',hard.length?'راجع '+hard.length+' كلمة غلطت فيها لحد ما تخرج من القائمة.':'مفيش كلمات صعبة دلوقتي. أي غلطة هتظهر هنا تلقائيًا.','#ea580c',l)
+    +arenaModeCard('match','MATCH · 60s','المطابقة السريعة','وصّل 6 كلمات بمعانيها قبل ما الوقت يخلص.','#0E7C6B',l)
+    +arenaModeCard('sentence','CONTEXT · 10','أكمل الجملة','اختار الكلمة الناقصة من جملة المثال، زي سياق الامتحان.','#0E7C6B',l)
+    +arenaModeCard('hard','HARD WORDS','كلماتي الصعبة',hard.length?'راجع '+hard.length+' كلمة غلطت فيها لحد ما تخرج من القائمة.':'مفيش كلمات صعبة دلوقتي. أي غلطة هتظهر هنا تلقائيًا.','#E9A23B',l)
     +'</div>'
     +'<section class="arenaPanel"><h3>خريطة الإتقان</h3><p>أتقنت '+all.mastered+' من '+all.total+' كلمة في المنهج كله ('+all.pct+'%) · مكافأة الإتقان '+arenaXp()+' XP من حد أقصى 150. محطاتك الجاية: 100 ثم 250 ثم 500 كلمة متقنة.</p>'
     +'<span class="bar"><i style="width:'+all.pct+'%"></i></span></section>'
@@ -1847,8 +2170,8 @@ function flashHtml(l){
       :'<p class="flashHint">حاول تفتكر المعنى قبل ما تقلب البطاقة.<br>اسحب يمين لو عارفها، وشمال لو لسه.</p>')
     +'<button class="flashAudio" data-src="'+vocabAudio(x.lesson,x.i)+'" aria-label="اسمع نطق '+esc(x.v.w)+'" aria-pressed="false" onclick="playAudio(\''+vocabAudio(x.lesson,x.i)+'\',this)">▶</button>'
     +'<button class="flashFlip" data-fkey="arenaFirst" aria-pressed="'+arena.flipped+'" onclick="flipFlash()">'+(arena.flipped?'اخفي المعنى':'اقلب البطاقة')+'</button></article>'
-    +'<div class="arenaActions"><button class="still" onclick="answerFlash(false)">لسه ←</button>'
-    +'<button class="know" onclick="answerFlash(true)">عارفها →</button></div>'
+    +'<div class="arenaActions"><button class="still" onclick="answerFlash(false)">لسه</button>'
+    +'<button class="know" onclick="answerFlash(true)">عارفها</button></div>'
     +'<button class="arenaGhost" onclick="arenaExit()">خروج من الجولة</button>';
 }
 function flipFlash(){arena.flipped=!arena.flipped;rerenderInPlace('arenaFirst');}
@@ -1984,25 +2307,25 @@ function grammarHtml(l){
   let h='<div class="qaTop"><h3 class="en">Grammar Quest</h3><span class="qaXp">'+xp()+' XP</span></div>'
     +'<div class="qaHero"><img src="'+imgSrc(l)+'" alt="" style="object-position:center '+(20+grammarPage%5*15)+'%" loading="lazy"><div class="cap"><b class="en">'+esc(titleEn)+'</b>'+(titleAr?'<span lang="ar">'+esc(titleAr)+'</span>':'')+'</div></div>'
     +'<nav class="qaDots" aria-label="التنقل بين أجزاء القاعدة">'+e.sections.map((sec2,i)=>{const dn=!!state.understood[l.id+':g'+i];return '<button type="button" class="qaDot'+(dn?' done':'')+(i===grammarPage?' cur':'')+'"'+(i===grammarPage?' aria-current="true"':'')+' data-fkey="gdot-'+i+'" aria-label="الجزء '+(i+1)+' من '+e.sections.length+': '+esc(sec2.titleEn)+(dn?' (فهمته)':'')+'" title="'+esc(sec2.titleEn)+'" onclick="grammarJump('+i+')">'+(i+1)+(dn?'<small aria-hidden="true">✓</small>':'')+'</button>';}).join('')
-    +'<button type="button" class="qaDot test" aria-label="اختبار القاعدة" title="اختبار القاعدة" onclick="openGrammarTest()">🏆</button></nav>'
-    +'<p class="qaDotsHint">اضغط أي رقم للتنقل بين الأجزاء · 🏆 لصفحة الاختبار</p>'
+    +'<button type="button" class="qaDot test" aria-label="اختبار القاعدة" title="اختبار القاعدة" onclick="openGrammarTest()">★</button></nav>'
+    +'<p class="qaDotsHint">اضغط أي رقم للتنقل بين الأجزاء · الزر الذهبي لصفحة الاختبار</p>'
     +'<p class="qaPart en">Part '+(grammarPage+1)+' of '+e.sections.length+' · '+esc(shortLabel.toUpperCase())+'</p>'
     +'<div class="qaBar"><i style="width:'+Math.round((grammarPage+1)/e.sections.length*100)+'%"></i></div>';
   {
     const i=grammarPage,understood=!!state.understood[l.id+':g'+i];
     const lines=String(sec.bodyEn||'').split('\n').map(x=>x.replace(/^•\s*/,'').trim()).filter(Boolean);
-    h+='<section class="qaCard'+(understood?' done':'')+'">'
-      +'<div class="qaHeads"><span class="qaChipEn en">'+esc(sec.titleEn)+'</span><span class="qaChipAr" lang="ar">'+(understood?'✅ فهمتها':'الجزء '+(i+1))+'</span></div>'
+    h+='<section class="qaCard'+(understood?' done':'')+'" style="--qaImg:url(\''+imgSrc(l)+'\')">'
+      +'<div class="qaHeads"><span class="qaChipEn en">'+esc(sec.titleEn)+'</span><span class="qaChipAr" lang="ar">'+(understood?'فهمتها ✓':'الجزء '+(i+1))+'</span></div>'
       +lines.map((x,pi)=>'<div class="qaPoint"><div class="qaEnTxt">'+esc(x)+'</div>'+((sec.pointsAr&&sec.pointsAr[pi])?'<div class="qaArTxt" lang="ar">'+esc(sec.pointsAr[pi])+'</div>':'')+'</div>').join('')
       +(sec.formula?'<div class="qaFormula"><b>'+esc(sec.formula)+'</b><span lang="ar">الصيغة اللي تحفظها وتطبقها</span></div>':'')
       +'<p class="qaXpNote">+2 XP when you understand (up to 80) ⭐ · فهمت '+doneParts+' من '+e.sections.length+'</p></section>'
-      +'<section class="qaExample"><div class="qaExHead"><span class="qaExChip en">Examples</span><span>أمثلة مترجمة</span></div>'
+      +'<section class="qaExample" style="--qaImg:url(\''+imgSrc(l)+'\')"><div class="qaExHead"><span class="qaExChip en">Examples</span><span>أمثلة مترجمة</span></div>'
       +(sec.examples||[]).map((x,ei)=>'<div class="qaExItem"><div class="qaEnTxt">'+esc(x)+'</div>'+(sec.examplesAr&&sec.examplesAr[ei]?'<div class="qaArTxt" lang="ar">'+esc(sec.examplesAr[ei])+'</div>':'')+'</div>').join('')
       +'</section>'
-      +'<div class="qaActions"><button class="qaUnder'+(understood?' on':'')+'" data-fkey="underBtn" aria-pressed="'+understood+'" onclick="toggleUnderstood(\''+l.id+'\','+i+')">'+(understood?'✅ فهمت الجزء ده':'فهمت الجزء ده')+'</button>'
+      +'<div class="qaActions"><button class="qaUnder'+(understood?' on':'')+'" data-fkey="underBtn" aria-pressed="'+understood+'" onclick="toggleUnderstood(\''+l.id+'\','+i+')">'+(understood?'فهمت الجزء ده ✓':'فهمت الجزء ده')+'</button>'
       +(i===e.sections.length-1
-        ?'<button class="qaNext" onclick="openGrammarTest()">🏆 الاختبار</button></div>'
-        :'<button class="qaNext" onclick="grammarGo(1)">التالي ‹</button></div>')
+        ?'<button class="qaNext" onclick="openGrammarTest()">الاختبار '+ARROW_LEFT+'</button></div>'
+        :'<button class="qaNext" onclick="grammarGo(1)">التالي '+ARROW_LEFT+'</button></div>')
       +'<button class="qaPrev en" '+(i===0?'disabled':'')+' onclick="grammarGo(-1)">Previous</button>';
     if(i===e.sections.length-1){
     if(e.traps&&e.traps.length)h+='<h2 class="en">Watch out — traps!</h2>'+e.traps.slice(0,3).map(t=>'<div class="trap en"><div class="wrong">✗ '+esc(t.wrong)+'</div><div class="right">✓ '+esc(t.right)+'</div><div>'+esc(t.noteEn)+'</div></div>').join('');
@@ -2013,7 +2336,7 @@ function grammarHtml(l){
         +'<button class="sound" id="gs-'+i+'" data-src="'+grammarAudio(l,i)+'" data-fkey="gs-'+i+'" aria-label="اسمع المثال '+(i+1)+'" aria-pressed="false" onclick="playAudio(\''+grammarAudio(l,i)+'\',this)">▶</button></div>').join('')
       +'</details>';
     }
-    if(e.exercises&&e.exercises.length)h+='<button type="button" class="qaTestBtn" onclick="openGrammarTest()">🏆 ادخل اختبار القاعدة مباشرة <span>'+e.exercises.length+' سؤال</span></button>';
+    if(e.exercises&&e.exercises.length)h+='<button type="button" class="qaTestBtn" onclick="openGrammarTest()">ادخل اختبار القاعدة مباشرة <span>'+e.exercises.length+' سؤال</span></button>';
   }
   return h;
 }
@@ -2030,7 +2353,8 @@ function grammarTestHtml(l){
   let h='<div class="gtCard"><h2>اختبار القاعدة</h2>'
     +'<p class="gtEn">'+esc(titleEn)+'</p>'
     +(titleAr?'<p lang="ar">'+esc(titleAr)+'</p>':'')
-    +'<p>'+e.exercises.length+' سؤال · اختر الإجابة الصحيحة، والتصحيح فوري مع الشرح · أفضل نتيجة بتديك 1 XP لكل إجابة صح · 5 أسئلة في كل صفحة</p></div>'
+    +'<p>'+e.exercises.length+' سؤال · تصحيح فوري مع الشرح · 5 أسئلة في كل صفحة</p>'
+    +'<details class="moreInfo"><summary>تفاصيل XP</summary><p>أفضل نتيجة بتديك 1 XP لكل إجابة صح، وإعادة الاختبار بتحسّن نتيجتك من غير تكرار للمكافأة.</p></details></div>'
     +'<span class="scoreChip" aria-live="polite" id="grammarExScore">'+scoreText('grammarEx',sc)+'</span>'
     +mcqHtml(e.exercises,'grammarEx',l.id,{pageSize:5})
     +'<button class="doneBtn" id="grammarFinishBtn" data-fkey="grammarFinishBtn" onclick="finishGrammarTest()">🏁 خلّص اختبار القاعدة</button>'
@@ -2139,9 +2463,9 @@ function mcqHtml(qs,store,lessonId,opts){
       +'</div>';
   }).join('');
   const pager=pageSize&&pages>1
-    ?'<nav class="pager" aria-label="التنقل بين صفحات الأسئلة"><button '+(page===0?'disabled':'')+' onclick="quizPageGo(\''+store+'\',-1)">‹ السابق</button>'
+    ?'<nav class="pager" aria-label="التنقل بين صفحات الأسئلة"><button '+(page===0?'disabled':'')+' onclick="quizPageGo(\''+store+'\',-1)">'+ARROW_RIGHT+' السابق</button>'
       +'<span>صفحة '+(page+1)+' من '+pages+'</span>'
-      +'<button '+(page>=pages-1?'disabled':'')+' onclick="quizPageGo(\''+store+'\',1)">التالي ›</button></nav>':'';
+      +'<button '+(page>=pages-1?'disabled':'')+' onclick="quizPageGo(\''+store+'\',1)">التالي '+ARROW_LEFT+'</button></nav>':'';
   if(pageSize)setTimeout(bindStickyCompact,0);
   return controls+'<div class="qGrid">'+(cards||'<p class="countLine">مفيش أخطاء تراجعها، برافو 🎉</p>')+'</div>'+pager;
 }
@@ -2191,10 +2515,8 @@ function answerQ(store,qi,oi,btn){
   }
   save();
   if(xpGain)toast('أفضل نتيجة جديدة! +'+xpGain+' XP ⚡');
-  if(PAGINATED[store]||s.answered===s.total){
-    rerenderInPlace(s.answered===s.total&&(store==='quiz'||store==='unitQuiz')
-      ?(store==='quiz'?'finishBtn':'unitFinishBtn'):store+'-why-'+qi);return;
-  }
+  if(PAGINATED[store]){updateAnsweredDom(store,qi,oi,qs,l,s);return;}
+  if(s.answered===s.total){rerenderInPlace(store+'-why-'+qi);return;}
   const box=document.getElementById(store+'-q-'+qi);
   if(box){
     box.querySelectorAll('.opt').forEach(b=>{
@@ -2211,6 +2533,76 @@ function answerQ(store,qi,oi,btn){
   if(bar){const rb=reviewBtnHtml(store,qs,l.id);bar.innerHTML=rb?'<div class="reviewBar">'+rb+'</div>':'';}
   const next=[...document.querySelectorAll('.q .opt:not(:disabled)')][0];
   if(next)next.focus({preventScroll:false});
+}
+/* v3.5: paginated answers update in place — answered question, sticky
+   stats/progress/dots/review control, score chip and finish hint — with
+   no DOM replacement, so the compact sticky bar and the question's
+   viewport position never move. */
+function updateAnsweredDom(store,qi,oi,qs,l,s){
+  const box=document.getElementById(store+'-q-'+qi);
+  if(box){
+    box.querySelectorAll('.opt').forEach(b=>{
+      b.disabled=true;
+      const boi=Number(b.dataset.oi);
+      if(boi===qs[qi].answer)b.classList.add('right');
+      else if(boi===oi)b.classList.add('wrong');
+    });
+    const why=box.querySelector('.why');if(why)why.hidden=false;
+  }
+  const answers=answersFor(store,l);
+  const display=displayQs(qs,store,l.id);
+  const list=reviewOnly[store]
+    ?display.filter(x=>answers[x.qi]!==undefined&&answers[x.qi]!==null&&answers[x.qi]!==x.q.answer)
+    :display;
+  const pages=Math.max(1,Math.ceil(list.length/5)),page=quizPage[store]||0;
+  const bar=document.getElementById(store+'Sticky');
+  if(bar){
+    const stats=bar.querySelector('.stickyStats');
+    if(stats)stats.textContent='جاوبت '+s.answered+' من '+s.total+' · الصح '+s.score+' · صفحة '+(page+1)+' من '+pages+(reviewOnly[store]?' · مراجعة أخطاء':'');
+    const fill=bar.querySelector('.bar i');
+    if(fill)fill.style.width=(s.total?Math.round(s.answered/s.total*100):0)+'%';
+    const dots=bar.querySelector('.pageDots');
+    if(dots)dots.innerHTML=Array.from({length:pages},(_,p)=>{
+      const items=list.slice(p*5,p*5+5);
+      const doneN=items.filter(x=>answers[x.qi]!==undefined&&answers[x.qi]!==null).length;
+      const cls='pageDot'+(p===page?' cur':'')+(items.length&&doneN===items.length?' done':'');
+      return '<button type="button" class="'+cls+'" data-fkey="pageDot-'+store+'-'+p+'" '+(p===page?'aria-current="true"':'')
+        +' aria-label="صفحة '+(p+1)+' من '+pages+'، جاوبت '+doneN+' من '+items.length+'" onclick="setQuizPage(\''+store+'\','+p+')">'+(p+1)
+        +(items.length&&doneN===items.length?'<small aria-hidden="true">✓</small>':'')+'</button>';
+    }).join('');
+    const extraRow=bar.querySelector('.stickyExtra .stickyRow');
+    if(extraRow){
+      const old=extraRow.querySelector('.reviewBtn');
+      const rb=reviewBtnHtml(store,qs,l.id);
+      if(old&&rb)old.outerHTML=rb;
+      else if(old&&!rb)old.remove();
+      else if(!old&&rb)extraRow.insertAdjacentHTML('beforeend',rb);
+    }
+  }
+  const chip=document.getElementById(store+'Score');
+  if(chip)chip.textContent=scoreText(store,s);
+  const allDone=s.answered===s.total;
+  const hint=document.getElementById(store==='quiz'?'finishHint':store==='unitQuiz'?'unitFinishHint':'grammarFinishHint');
+  if(hint)hint.textContent=allDone
+    ?(store==='grammarEx'?'خلّصت كل الأسئلة، دوس الزر عشان تأكد نتيجتك ⭐':'جاهز! دوس الزر وشوف نتيجتك ⭐')
+    :(store==='grammarEx'?'تقدر تخلّص في أي وقت، وهنحسب أفضل نتيجة ليك بس ('+s.answered+' من '+s.total+')'
+      :'لازم تجاوب الـ20 سؤال كلهم عشان النتيجة تتحسب ('+s.answered+' من '+s.total+')، وإجاباتك محفوظة لو خرجت ورجعت');
+  if(!document.querySelector('[data-fkey="resetBtn"]')){
+    const label=store==='quiz'?'↻ أعد التحدي من الأول':store==='unitQuiz'?'↻ أعد اختبار الوحدة من الأول':'↻ أعد الاختبار من الأول';
+    const anchor=hint||box;
+    if(anchor)anchor.insertAdjacentHTML('afterend','<button class="ghostBtn" data-fkey="resetBtn" onclick="resetAnswers(\''+store+'\')">'+label+'</button>');
+  }
+  if(allDone&&store==='grammarEx'&&!document.querySelector('.gtDone')){
+    const anchor=document.querySelector('[data-fkey="resetBtn"]')||hint;
+    if(anchor)anchor.insertAdjacentHTML('beforebegin','<div class="gtDone">🎉 خلّصت اختبار القاعدة: '+s.score+' من '+s.total+' · ارجع لشرح القاعدة لو عايز تراجع أي جزء.</div>');
+  }
+  if(allDone&&(store==='quiz'||store==='unitQuiz')){
+    const fb=document.getElementById(store==='quiz'?'finishBtn':'unitFinishBtn');
+    if(fb)fb.focus({preventScroll:true});
+  }else if(box){
+    const why=box.querySelector('.why');
+    if(why)why.focus({preventScroll:true});
+  }
 }
 function scoreText(store,s){
   return (store==='quiz'?'🎯 نتيجتك في تحدي الدرس: ':store==='unitQuiz'?'🏆 نتيجتك في اختبار الوحدة: ':store==='grammarEx'?'🧩 Grammar practice: ':store==='writingEx'?'✍️ نتيجتك في أسئلة الكتابة: ':'📖 نتيجتك: ')+s.score+' من '+s.total+' · جاوبت '+s.answered+' من '+s.total;
@@ -2302,12 +2694,12 @@ function highlightKeys(text,keys){
 }
 function readingHtml(l){
   const s=scoreOf('reading',l),e=(l.enrich&&l.enrich.reading)||null;
-  let h='<h2 class="en">📖 '+esc(l.reading.title)+'</h2>'
+  let h='<h2 class="en">'+esc(l.reading.title)+'</h2>'
     +'<div class="readHero"><img src="'+imgSrc(l)+'" alt=""><div class="cap en">'+esc(l.title)+'<br><small>Read the text, check the key words, then answer ✨</small></div></div>';
   const paras=(e&&e.paragraphs&&e.paragraphs.length)?e.paragraphs:[l.reading.summary];
   h+='<div class="readText en" lang="en">'+paras.map(p=>'<p>'+highlightKeys(p,e?e.keyWords:[])+'</p>').join('')+'</div>';
   if(e&&e.keyWords&&e.keyWords.length){
-    h+='<h3 class="keyTitle">⭐ أهم الكلمات</h3><div class="keyGrid">'+e.keyWords.map(k=>'<button class="keyChip en" lang="en" onclick="toast(\''+esc(k.w).replace(/'/g,"\\'")+' = '+esc(k.ar).replace(/'/g,"\\'")+'\')">'+esc(k.w)+'<small>'+esc(k.ar)+'</small></button>').join('')+'</div>';
+    h+='<h3 class="keyTitle">أهم الكلمات</h3><div class="keyGrid">'+e.keyWords.map(k=>'<button class="keyChip en" lang="en" onclick="toast(\''+esc(k.w).replace(/'/g,"\\'")+' = '+esc(k.ar).replace(/'/g,"\\'")+'\')">'+esc(k.w)+'<small>'+esc(k.ar)+'</small></button>').join('')+'</div>';
   }
   h+='<span class="scoreChip" aria-live="polite" id="readingScore">'+scoreText('reading',s)+'</span>'
     +mcqHtml(l.reading.questions,'reading',l.id)
@@ -2346,7 +2738,7 @@ function richWrite(text,phrases){
 function writingHtml(l){
   const w=l.writing,saved=state.writing[l.id]||'',det=l.writingDetail||null;
   const words=saved.trim()?saved.trim().split(/\s+/).length:0;
-  const WC=[['#0f766e','#ecf7f4'],['#2563eb','#eff6ff'],['#9333ea','#faf5ff'],['#ea580c','#fff7ed'],['#16a34a','#f0fdf4'],['#db2777','#fdf2f8'],['#b45309','#fffbeb']];
+  const WC=[['#0E7C6B','#E7F3EF'],['#0E7C6B','#E7F3EF'],['#0E7C6B','#E7F3EF'],['#0E7C6B','#E7F3EF'],['#0E7C6B','#E7F3EF'],['#0E7C6B','#E7F3EF'],['#0E7C6B','#E7F3EF']]; /* locked palette v3.5 */
   const points=det?det.points:w.points;
   const doneParts=points.filter((_,i)=>state.writingChecks[l.id+':w'+i]).length;
   const cards=points.map((p,i)=>{
@@ -2370,7 +2762,7 @@ function writingHtml(l){
       +'</div></section>';
   }).join('');
   const noWriting=NO_WRITING.test(w.title);
-  return '<h2>✍️ Writing Skills</h2>'
+  return '<h2 class="en">Writing Skills</h2>'
     +(noWriting?'<section class="noGrammar noWriting"><div class="ngIcon" aria-hidden="true">✍️</div>'
       +'<h3>الدرس ده ملهوش قسم كتابة مستقل</h3>'
       +'<p>الكتاب مفيهوش Writing Skill جديدة في الدرس ده، فاللي تحت ده تطبيق ومراجعة على مهارة اتعلمتها قبل كده، مش درس كتابة جديد. ركّز على التطبيق والنموذج وأسئلة الاختبار.</p></section>':'')
@@ -2378,7 +2770,7 @@ function writingHtml(l){
     +'<h3 dir="auto">'+esc(writingTitle(w))+'</h3>'
     +'<p>كل جزء مشروح لوحده بالإنجليزي وترجمته بالعربي، وعلّم على كل جزء تفهمه ✅</p></div></div>'
     +(det&&det.introEn?'<div class="wIntro"><div class="enTxt">'+esc(det.introEn)+'</div>'+(det.introAr?'<div class="arTxt" lang="ar">'+esc(det.introAr)+'</div>':'')+'</div>':'')
-    +'<div class="wRoad" aria-hidden="true">'+points.map((_,i)=>'<i class="'+(state.writingChecks[l.id+':w'+i]?'on':'')+'"></i>').join('')+'<span>'+doneParts+'/'+points.length+' أجزاء ⭐</span></div>'
+    +'<div class="wRoad" aria-hidden="true">'+points.map((_,i)=>'<i class="'+(state.writingChecks[l.id+':w'+i]?'on':'')+'"></i>').join('')+'<span>'+doneParts+' / '+points.length+' أجزاء ⭐</span></div>'
     +cards
     +'<button class="ghostBtn" data-fkey="modelBtn" aria-expanded="'+showModel+'" onclick="toggleModel()">'+(showModel?'🙈 اخفي النموذج':'👀 شوف نموذج إجابة جميل')+'</button>'
     +(showModel?'<div class="wModel"><h3>📄 نموذج إجابة — اقرأه كأنه صفحة في مذكرتك</h3><div class="page en">'+esc(w.model)+'</div></div>':'')
@@ -2429,10 +2821,11 @@ function challengeBreakdown(qs){
 function quizHtml(l){
   const qs=lessonChallengeQs(l),s=scoreOf('quiz',l),d=lessonChallengeOf(l),allAnswered=s.answered===s.total;
   const noG=NO_GRAMMAR.includes(l.id);
-  return '<h2>🎯 تحدي الدرس</h2>'
-    +'<p class="countLine">'+s.total+' سؤال على الدرس ده بس ('+challengeBreakdown(qs)+') · 5 أسئلة في كل صفحة.'
+  return '<h2>تحدي الدرس</h2>'
+    +'<p class="countLine">'+s.total+' سؤال على الدرس ده بس ('+challengeBreakdown(qs)+') · النجاح من '+PASS_SCORE+' من 20</p>'
+    +'<details class="moreInfo"><summary>تفاصيل النجوم وXP</summary><p>5 أسئلة في كل صفحة.'
     +(noG?' الدرس ده ملهوش قاعدة في الكتاب، فالأسئلة من كلماته وقراءته وكتابته بس.':'')
-    +' النجاح من '+PASS_SCORE+' من 20 · 17–20 صح = ⭐⭐⭐ · 12–16 = ⭐⭐ · النجوم وXP (حتى +50) من أفضل نتيجة ناجحة بس، وإعادة التحدي بتحسّن نتيجتك من غير ما تكرر المكافأة.</p>'
+    +' 17–20 صح = 3 نجوم · 12–16 = نجمتين · النجوم وXP (حتى +50) من أفضل نتيجة ناجحة بس، وإعادة التحدي بتحسّن نتيجتك من غير ما تكرر المكافأة.</p></details>'
     +'<span class="scoreChip" aria-live="polite" id="quizScore">'+scoreText('quiz',s)+'</span>'
     +mcqHtml(qs,'quiz',l.id,{pageSize:5})
     +'<button class="doneBtn" id="finishBtn" data-fkey="finishBtn" onclick="finishStation()">'
@@ -2445,10 +2838,10 @@ function unitTestHtml(){
   const u=UNITS[view.u],l=u.lessons[0],qs=unitChallengeQs(l),s=scoreOf('unitQuiz',l),d=challengeOf(u);
   const allAnswered=s.answered===s.total,passed=unitTestPassed(u);
   return '<div class="head secHead">'+backBtn('backToUnit()','رجوع لخريطة العالم')
-    +'<div><h1>🏆 اختبار الوحدة</h1><p>عالم '+u.unit+' · <span dir="ltr">'+esc(u.title)+'</span></p></div></div>'
-    +'<section class="panel" id="panel"><h2>🏆 اختبار الوحدة '+u.unit+'</h2>'
-    +'<p class="countLine">'+s.total+' سؤال على الوحدة كلها ('+challengeBreakdown(qs)+') · 5 أسئلة في كل صفحة.'
-    +' النجاح من '+PASS_SCORE+' من 20 · 17–20 صح = ⭐⭐⭐ · 12–16 = ⭐⭐ · النجوم وXP (حتى +50) من أفضل نتيجة ناجحة بس، وإعادة الاختبار بتحسّن نتيجتك من غير ما تكرر المكافأة.</p>'
+    +'<div><h1>اختبار الوحدة</h1><p>عالم '+u.unit+' · محطة اختبار الوحدة · <span dir="ltr" lang="en">'+esc(u.title)+'</span></p></div></div>'
+    +'<section class="panel" id="panel"><h2>اختبار الوحدة '+u.unit+'</h2>'
+    +'<p class="countLine">'+s.total+' سؤال على الوحدة كلها ('+challengeBreakdown(qs)+') · النجاح من '+PASS_SCORE+' من 20</p>'
+    +'<details class="moreInfo"><summary>تفاصيل النجوم وXP</summary><p>5 أسئلة في كل صفحة. 17–20 صح = 3 نجوم · 12–16 = نجمتين · النجوم وXP (حتى +50) من أفضل نتيجة ناجحة بس، وإعادة الاختبار بتحسّن نتيجتك من غير ما تكرر المكافأة.</p></details>'
     +'<span class="scoreChip" aria-live="polite" id="unitQuizScore">'+scoreText('unitQuiz',s)+'</span>'
     +mcqHtml(qs,'unitQuiz',l.id,{pageSize:5})
     +'<button class="doneBtn" id="unitFinishBtn" data-fkey="unitFinishBtn" onclick="finishUnitTest()">'
@@ -2457,7 +2850,7 @@ function unitTestHtml(){
     +(s.answered?'<button class="ghostBtn" data-fkey="resetBtn" onclick="resetAnswers(\'unitQuiz\')">↻ أعد اختبار الوحدة من الأول</button>':'')
     +(d?'<p class="hint">أفضل نتيجة ليك في اختبار الوحدة دي: '+d.score+' من '+d.total+(passed?' · '+starsHtml(d.stars)+' · +'+d.xp+' XP · ✓ محطة اختبار الوحدة كاملة':' · لسه محتاج '+PASS_SCORE+' عشان تنجح')+'</p>':'')
     +'</section>'
-    +'<button class="ghostBtn" onclick="backToUnit()">‹ رجوع لخريطة العالم '+u.unit+'</button>';
+    +'<button class="ghostBtn" onclick="backToUnit()">'+ARROW_RIGHT+' رجوع لخريطة العالم '+u.unit+'</button>';
 }
 function panelHtml(l){
   if(tab==='arena')return arenaHtml(l);
@@ -2535,7 +2928,7 @@ function rewardHtml(){
   const nextBtn=isUnit
     ?'<button class="primary" id="rewardPrimary" data-fkey="rewardPrimary" onclick="rewardGoUnit()">رجوع لخريطة العالم 🗺️</button>'
     :r.next
-      ?'<button class="primary" id="rewardPrimary" data-fkey="rewardPrimary" onclick="rewardGoLesson('+r.next.u+','+r.next.l+')">الدرس التالي ▶</button>'
+      ?'<button class="primary" id="rewardPrimary" data-fkey="rewardPrimary" onclick="rewardGoLesson('+r.next.u+','+r.next.l+')">الدرس التالي</button>'
       :'<button class="primary" id="rewardPrimary" data-fkey="rewardPrimary" onclick="rewardGoUnit()">رجوع لخريطة العالم 🗺️</button>';
   const store=isUnit?'unitQuiz':'quiz';
   const ctxLesson=UNITS[view.u].lessons[isUnit?0:view.l];
@@ -2564,26 +2957,26 @@ function progressHtml(){
   const badges=[
     ['🚀','أول درس ناجح',done>=1],['🔥','5 دروس ناجحة',done>=5],['💪','10 دروس ناجحة',done>=10],
     ['🏆','كل الدروس',done>=total],['📚','50 كلمة',known>=50],['🧠','200 كلمة',known>=200],
-    ['🎯','تحدي كامل 20/20',perfect],['⭐','12 نجمة',totalStars()>=12],['👑','عالم كامل',fullUnits>=1],
-    ['◆','100 كلمة متقنة',arenaMasteredCount()>=100],['◆','250 كلمة متقنة',arenaMasteredCount()>=250],['◆','500 كلمة متقنة',arenaMasteredCount()>=500]
+    ['🎯','تحدي كامل 20 / 20',perfect],['⭐','12 نجمة',totalStars()>=12],['👑','عالم كامل',fullUnits>=1],
+    ['★','100 كلمة متقنة',arenaMasteredCount()>=100],['★','250 كلمة متقنة',arenaMasteredCount()>=250],['★','500 كلمة متقنة',arenaMasteredCount()>=500]
   ];
   return '<div class="head">'+backBtn("backToHome()")+'<div><h1>تقدمي 📈</h1><p>نجومك ومستواك وشاراتك · '+streakText()+' متتالية.</p></div></div>'
     +hudHtml()
-    +'<div class="lessonTools">'+soundBtnHtml()+darkBtnHtml()+'<button class="shareBtn" onclick="shareProgress()">📤 شارك تقدمك</button></div>'
+    +'<div class="lessonTools progressTools">'+soundBtnHtml()+darkBtnHtml()+'<button class="shareBtn" onclick="shareProgress()">شارك تقدمك</button></div>'
     +'<section class="levelCard"><h2>🏆 المستوى '+level()+'</h2>'
     +'<p>فاضلك '+(200-intoLevel)+' نقطة XP وتوصل للمستوى '+(level()+1)+'</p>'
     +'<span class="bar"><i style="width:'+Math.round(intoLevel/200*100)+'%"></i></span></section>'
     +'<div class="stats">'
-    +'<div class="stat"><b>'+done+'/'+total+'</b><span>درس ناجح في تحديه</span></div>'
+    +'<div class="stat"><b>'+done+' / '+total+'</b><span>درس ناجح في تحديه</span></div>'
     +'<div class="stat"><b>'+totalStars()+'/75</b><span>نجمة تحديات واختبارات ⭐</span></div>'
     +'<div class="stat"><b>'+known+'</b><span>كلمة عارفها من '+totalVocab+'</span></div>'
     +'<div class="stat"><b>'+xp()+'</b><span>نقطة XP ⚡</span></div></div>'
-    +'<p class="countLine">اختبارات وحدات ناجحة: '+challengesDone+' من '+UNITS.length
-    +' · الدرس بيكمل بالنجاح في تحدي الدرس ('+PASS_SCORE+'/20)، وXP النجوم من أفضل نتيجة ناجحة بس من غير تكرار، غير XP أفضل نتائج الاختبارات وعلامات «عارفها/فهمت» بحد أقصى.'
-    +(state.legacyXpBonus?' · شاملة '+state.legacyXpBonus+' XP مكافأة نقل من النظام القديم.':'')+'</p>'
+    +'<p class="countLine">اختبارات وحدات ناجحة: '+challengesDone+' من '+UNITS.length+' · اللي جاي: كمّل درسك الحالي من الرئيسية.</p>'
+    +'<details class="moreInfo"><summary>إزاي XP بيتحسب؟</summary><p>الدرس بيكمل بالنجاح في تحدي الدرس ('+PASS_SCORE+' / 20)، وXP النجوم من أفضل نتيجة ناجحة بس من غير تكرار، غير XP أفضل نتائج الاختبارات وعلامات «عارفها/فهمت» بحد أقصى.'
+    +(state.legacyXpBonus?' شاملة '+state.legacyXpBonus+' XP مكافأة نقل من النظام القديم.':'')+'</p></details>'
     +arenaProgressHtml()
     +'<div class="sectionTitle"><h2>شاراتي 🏅</h2><span>'+badges.filter(b=>b[2]).length+' من '+badges.length+'</span></div>'
-    +'<div class="badges">'+badges.map(b=>'<div class="badge'+(b[2]?'':' locked')+'"><span aria-hidden="true">'+b[0]+'</span>'+b[1]+'</div>').join('')+'</div>'
+    +'<div class="badges">'+badges.map(b=>'<div class="badge'+(b[2]?'':' locked')+'" aria-label="شارة '+b[1]+': '+(b[2]?'مفتوحة':'مقفولة، لسه ما حققتهاش')+'"><span aria-hidden="true">'+b[0]+'</span>'+b[1]+'<span class="bState">'+(b[2]?'✓ مفتوحة':'مقفولة')+'</span></div>').join('')+'</div>'
     +'<div class="sectionTitle"><h2>تقدم العوالم 🗺️</h2></div>'
     +'<div class="unitsGrid">'+UNITS.map(unitCard).join('')+'</div>'
     +'<section class="backupBox"><h2>💾 نسخة احتياطية من تقدمك</h2>'
@@ -2618,14 +3011,17 @@ function importProgress(input){
 }
 function resetProgress(){
   if(!confirm('متأكد؟ تصفير التقدم هيمسح النجوم وXP والكلمات والكتابة المحفوظة على الجهاز ده، ومش هينفع يرجع إلا من نسخة احتياطية.'))return;
-  const keepInstall=state.installLater,keepDark=state.dark,keepUiSound=state.uiSound!==false;
-  state=sanitizeState({});delete state._wasV2;delete state._wasV3;state.installLater=keepInstall;state.dark=keepDark;state.uiSound=keepUiSound;applyDark();
+  const keepInstall=state.installLater,keepDark=state.dark,keepDarkSet=state.darkSet,keepUiSound=state.uiSound!==false;
+  state=sanitizeState({});delete state._wasV2;delete state._wasV3;state.installLater=keepInstall;state.dark=keepDark;state.darkSet=keepDarkSet;state.uiSound=keepUiSound;applyDark();
   reward=null;lastReward=null;save();rerenderInPlace();
   toast('اتصفّر التقدم، بداية جديدة 💪');
 }
 /* ---------- render ---------- */
 function renderNav(){
-  const items=[['home','⌂','الرئيسية'],['units','▦','الوحدات'],['progress','◔','تقدمي']];
+  const ico=p=>'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="'+p+'" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const items=[['home',ico('M4 11 12 4l8 7v9h-6v-6H10v6H4z'),'الرئيسية'],
+    ['units',ico('M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'),'الوحدات'],
+    ['progress',ico('M4 20V10M10 20V4M16 20v-8M22 20H2'),'تقدمي']];
   navEl.innerHTML=items.map(x=>{
     const on=view.name===x[0]||(x[0]==='units'&&(view.name==='unit'||view.name==='unitTest'||view.name==='lesson'||view.name==='section'));
     return '<button class="'+(on?'on':'')+'" aria-current="'+(on?'page':'false')+'" onclick="go(\''+x[0]+'\')"><i aria-hidden="true">'+x[1]+'</i>'+x[2]+'</button>';
