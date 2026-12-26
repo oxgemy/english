@@ -889,7 +889,7 @@ function rewardReviewMistakes(){
   if(histDepth>0)history.back();else{reward=null;rerenderInPlace();}
 }
 /* ---------- v2.6: offline unit download (Cache Storage) ---------- */
-const OFFLINE_CACHE='bac2-v18-runtime';
+const OFFLINE_CACHE='bac2-v19-runtime';
 let offlineStatus={},manifestCache=null;
 const fmtBytes=b=>!b?'':b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
 function manifestEntry(manifest,unit){
@@ -2024,7 +2024,7 @@ function dismissInstall(){state.installLater=Date.now();save();rerenderInPlace()
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
 }
-/* ---------- init: async boot from data/unitN.json ---------- */
+/* ---------- init: async boot from data/unitN.js (APK-safe script load) ---------- */
 function normalizeUnit(data,n){
   if(Array.isArray(data)){
     const hit=data.find(x=>x&&x.unit===n)||data[n-1]||data[0];
@@ -2033,15 +2033,32 @@ function normalizeUnit(data,n){
   if(data&&Array.isArray(data.units))return data.units.find(x=>x&&x.unit===n)||data.units[n-1];
   return data;
 }
+function loadUnitScript(n){
+  return new Promise((resolve,reject)=>{
+    window.__BAC2_UNITS=window.__BAC2_UNITS||{};
+    if(window.__BAC2_UNITS[n])return resolve(window.__BAC2_UNITS[n]);
+    const sc=document.createElement('script');
+    sc.src='data/unit'+n+'.js';
+    sc.onload=()=>window.__BAC2_UNITS[n]?resolve(window.__BAC2_UNITS[n]):reject(new Error('unit'+n+' empty'));
+    sc.onerror=()=>reject(new Error('unit'+n+' script'));
+    document.head.appendChild(sc);
+  });
+}
+async function loadUnitData(n){
+  // Script-tag loading works from file:///android_asset in the APK,
+  // where fetch() of a sibling JSON file is blocked by WebView CORS.
+  try{return normalizeUnit(await loadUnitScript(n),n);}
+  catch(e){
+    const r=await fetch('data/unit'+n+'.json');
+    if(!r.ok)throw new Error('unit'+n+' '+r.status);
+    return normalizeUnit(await r.json(),n);
+  }
+}
 async function boot(){
   app.innerHTML='<div class="bootBox" role="status" aria-live="polite"><div class="bootSpin" aria-hidden="true">⭐</div><h1>إنجليزي 2 بكالوريا</h1><p>جاري تحميل المنهج…</p></div>';
   navEl.innerHTML='';
   try{
-    const units=await Promise.all([1,2,3,4,5].map(async n=>{
-      const r=await fetch('data/unit'+n+'.json');
-      if(!r.ok)throw new Error('unit'+n+' '+r.status);
-      return normalizeUnit(await r.json(),n);
-    }));
+    const units=await Promise.all([1,2,3,4,5].map(loadUnitData));
     if(units.some(u=>!u||!Array.isArray(u.lessons)||!u.lessons.length))throw new Error('bad unit data');
     UNITS=units.slice().sort((a,b)=>(a.unit||0)-(b.unit||0));
     if(!migrated){state=migrateState(state);migrated=true;seedReviewForKnown();applyDark();save();}
