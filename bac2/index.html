@@ -819,6 +819,9 @@ body.dark .nav button{color:#B7CDC4}body.dark .nav button.on{color:#5EEAD4;backg
 .stickyBar{border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lift);padding:12px}
 .stickyBar.compact{padding:6px 12px;border-radius:12px}
 .stickyBar.noTrans,.stickyBar.noTrans .stickyExtra{transition:none!important}
+/* v3.9 page-number crash fix: instant sticky height, non-sticky anchor */
+.stickyBar,.stickyBar .stickyExtra{transition:none!important}
+.quizAnchor{height:0;scroll-margin-top:8px}
 .stickyStats{font-size:13px;font-weight:700;color:var(--primary-dark)}
 .timerTxt{background:var(--tint);color:var(--primary-dark);font-size:13px}
 .timerBtn{min-height:44px;border:1px solid var(--border);color:var(--primary-dark);font-size:13px}
@@ -1460,13 +1463,54 @@ function bindStickyCompact(){
   window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
   window.addEventListener('resize',update);
 }
-function toggleReview(store){reviewOnly[store]=!reviewOnly[store];quizPage[store]=0;rerenderInPlace('reviewBtn-'+store);}
-function setQuizPage(store,p){
-  quizPage[store]=Math.max(0,p);rerenderInPlace('pageDot-'+store+'-'+quizPage[store]);
-  const bar=document.getElementById(store+'Sticky');
-  if(bar)requestAnimationFrame(()=>bar.scrollIntoView({block:'start'}));
+/* v3.9: quiz page nav updates in place (no full rerender, no scrollIntoView on sticky bar — that froze the test). Pager scrolls to non-sticky anchor. */
+function quizLessonFor(store){return store==='unitQuiz'?UNITS[view.u].lessons[0]:UNITS[view.u].lessons[view.l];}
+function refreshQuizDom(store,focusKey){
+ try{
+  const l=quizLessonFor(store),qs=qsForStore(store,l);
+  const tpl=document.createElement('template');
+  tpl.innerHTML=mcqHtml(qs,store,l.id,{pageSize:5});
+  const newBar=tpl.content.querySelector('.stickyBar');
+  const oldBar=document.getElementById(store+'Sticky');
+  const newGrid=tpl.content.querySelector('.qGrid');
+  const oldGrid=document.getElementById(store+'QGrid');
+  const newPager=tpl.content.querySelector('.pager');
+  const oldPager=document.getElementById(store+'Pager');
+  if(!newBar||!oldBar||!newGrid||!oldGrid)return false;
+  const stats=oldBar.querySelector('.stickyStats'),newStats=newBar.querySelector('.stickyStats');
+  if(stats&&newStats)stats.textContent=newStats.textContent;
+  const fill=oldBar.querySelector('.bar i'),newFill=newBar.querySelector('.bar i');
+  if(fill&&newFill)fill.style.width=newFill.style.width;
+  const dots=oldBar.querySelector('.pageDots'),newDots=newBar.querySelector('.pageDots');
+  if(dots&&newDots)dots.innerHTML=newDots.innerHTML;
+  const extraRow=oldBar.querySelector('.stickyExtra .stickyRow');
+  const newExtraRow=newBar.querySelector('.stickyExtra .stickyRow');
+  if(extraRow&&newExtraRow){
+    const old=extraRow.querySelector('.reviewBtn'),rb=newExtraRow.querySelector('.reviewBtn');
+    if(old&&rb)old.outerHTML=rb.outerHTML;
+    else if(old&&!rb)old.remove();
+    else if(!old&&rb)extraRow.insertAdjacentHTML('beforeend',rb.outerHTML);
+  }
+  oldGrid.replaceWith(newGrid);
+  if(oldPager&&newPager)oldPager.replaceWith(newPager);
+  else if(oldPager&&!newPager)oldPager.remove();
+  else if(!oldPager&&newPager)newGrid.insertAdjacentElement('afterend',newPager);
+  const pd=document.getElementById('partialDialog');if(pd)pd.remove();
+  if(focusKey){const f=document.querySelector('[data-fkey="'+focusKey+'"]');
+    if(f&&!f.disabled)f.focus({preventScroll:true});}
+  return true;
+ }catch(e){return false;}
 }
-function quizPageGo(store,d){setQuizPage(store,(quizPage[store]||0)+d);}
+function toggleReview(store){reviewOnly[store]=!reviewOnly[store];quizPage[store]=0;
+  if(!refreshQuizDom(store,'reviewBtn-'+store))rerenderInPlace('reviewBtn-'+store);}
+function setQuizPage(store,p,fromPager){
+  quizPage[store]=Math.max(0,p);
+  if(!refreshQuizDom(store,'pageDot-'+store+'-'+quizPage[store])){
+    rerenderInPlace('pageDot-'+store+'-'+quizPage[store]);return;}
+  if(fromPager){const a=document.getElementById(store+'QuizAnchor');
+    if(a)a.scrollIntoView({block:'start',behavior:'auto'});}
+}
+function quizPageGo(store,d){setQuizPage(store,(quizPage[store]||0)+d,true);}
 function fmtTime(sec){sec=Math.max(0,sec);return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
 function stopTimer(store){
   const t=timerState[store];
@@ -1497,19 +1541,21 @@ function jumpToQuestion(store,qi){
   const disp=displayQs(qs,store,l.id),item=disp.find(x=>x.qi===qi);
   partialDialog=null;reviewOnly[store]=false;
   quizPage[store]=item&&PAGINATED[store]?Math.floor(item.di/5):0;
-  rerenderInPlace();
+  if(!refreshQuizDom(store))rerenderInPlace();
   const box=document.getElementById(store+'-q-'+qi);
   if(box){box.classList.add('flashQ');requestAnimationFrame(()=>box.scrollIntoView({block:'center'}));
     setTimeout(()=>box.classList.remove('flashQ'),2600);}
 }
 function closePartial(){const st=partialDialog&&partialDialog.store;partialDialog=null;
-  rerenderInPlace(st==='grammarEx'?'grammarFinishBtn':'finishBtn');}
+  const pd=document.getElementById('partialDialog');if(pd)pd.remove();
+  const f=document.querySelector('[data-fkey="'+(st==='grammarEx'?'grammarFinishBtn':'finishBtn')+'"]');
+  if(f)f.focus({preventScroll:true});}
 function partialHtml(){
   if(!partialDialog)return '';
   const store=partialDialog.store,l=UNITS[view.u].lessons[view.l],qs=qsForStore(store,l);
   const s=scoreOf(store,l),a=answersFor(store,l);
   const unanswered=displayQs(qs,store,l.id).filter(x=>a[x.qi]===undefined||a[x.qi]===null);
-  return '<div class="celebrate" role="dialog" aria-modal="true" aria-label="ملخص قبل الإنهاء">'
+  return '<div class="celebrate" id="partialDialog" role="dialog" aria-modal="true" aria-label="ملخص قبل الإنهاء">'
     +'<div class="celebrateCard partialCard"><h2>لسه فيه أسئلة فاضية 📝</h2>'
     +'<p>جاوبت '+s.answered+' من '+s.total+' · الصح لحد دلوقتي '+s.score+' · فاضل '+unanswered.length+' سؤال.</p>'
     +(store==='grammarEx'
@@ -1522,9 +1568,10 @@ function partialHtml(){
 }
 function finishAnyway(){
   const store=partialDialog&&partialDialog.store;partialDialog=null;
-  if(store==='quiz'||store==='unitQuiz'){rerenderInPlace(store==='quiz'?'finishBtn':'unitFinishBtn');
+  if(store==='quiz'||store==='unitQuiz'){const pd=document.getElementById('partialDialog');if(pd)pd.remove();
     toast('لازم تجاوب الـ20 سؤال كلهم عشان النتيجة تتحسب 📝');return;}
-  recordGrammarBest();stopTimer('grammarEx');rerenderInPlace('reviewBtn-grammarEx');
+  recordGrammarBest();stopTimer('grammarEx');
+  if(!refreshQuizDom('grammarEx','reviewBtn-grammarEx'))rerenderInPlace('reviewBtn-grammarEx');
   toast('اتحسبت أفضل نتيجة ليك في اختبار القاعدة 🏁');
 }
 function recordGrammarBest(){
@@ -1541,7 +1588,7 @@ function rewardReviewMistakes(){
   if(histDepth>0)history.back();else{reward=null;rerenderInPlace();}
 }
 /* ---------- v2.6: offline unit download (Cache Storage) ---------- */
-const OFFLINE_CACHE='bac2-v29-runtime';
+const OFFLINE_CACHE='bac2-v30-runtime';
 let offlineStatus={},manifestCache=null;
 const fmtBytes=b=>!b?'':b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
 function manifestEntry(manifest,unit){
@@ -1878,7 +1925,7 @@ function homeHtml(){
     +'<div class="topActions">'+soundBtnHtml()+darkBtnHtml()+'<div class="avatar" aria-hidden="true"><img src="icons/icon-192.png" alt=""></div></div></div>'
     +'<h1 dir="ltr">2Bac<span class="gold">إنجليزي تانية بكالوريا</span></h1>'
     +'<p class="heroSub">رحلة من خمسة عوالم… كل محطة تقربك من الامتحان</p>'
-    +'<p class="heroBrand">Mr. Mohamed Gamal · v3.8</p></div></section>'
+    +'<p class="heroBrand">Mr. Mohamed Gamal · v3.9</p></div></section>'
     +nextHtml
     +'<div class="homeHud">'+hudHtml()+'</div>'
     +dueReviewHtml()+installCardHtml()
@@ -2575,7 +2622,7 @@ function mcqHtml(qs,store,lessonId,opts){
         +' aria-label="صفحة '+(p+1)+' من '+pages+'، جاوبت '+doneN+' من '+items.length+'" onclick="setQuizPage(\''+store+'\','+p+')">'+(p+1)
         +(items.length&&doneN===items.length?'<small aria-hidden="true">✓</small>':'')+'</button>';
     }).join('');
-    controls='<div class="stickyBar" id="'+store+'Sticky"><div class="stickyRow">'
+    controls='<div class="quizAnchor" id="'+store+'QuizAnchor" aria-hidden="true"></div><div class="stickyBar" id="'+store+'Sticky"><div class="stickyRow">'
       +'<span class="stickyStats" aria-live="polite">جاوبت '+s.answered+' من '+s.total+' · الصح '+s.score+' · صفحة '+(page+1)+' من '+pages+(reviewOnly[store]?' · مراجعة أخطاء':'')+'</span>'
       +'<span class="timerTxt'+(t.on?'':'')+'" id="'+store+'Timer">⏱ '+(t.left?fmtTime(t.left):fmtTime(s.total*60))+'</span>'
       +'<button type="button" class="timerBtn'+(t.on?' on':'')+'" id="timerBtn-'+store+'" data-fkey="timerBtn-'+store+'" aria-pressed="'+!!t.on+'" onclick="toggleTimer(\''+store+'\','+s.total+')">'+(t.on?'⏸ وقّف المؤقّت':'⏱ شغّل المؤقّت')+'</button>'
@@ -2603,11 +2650,11 @@ function mcqHtml(qs,store,lessonId,opts){
       +'</div>';
   }).join('');
   const pager=pageSize&&pages>1
-    ?'<nav class="pager" aria-label="التنقل بين صفحات الأسئلة"><button '+(page===0?'disabled':'')+' onclick="quizPageGo(\''+store+'\',-1)">'+ARROW_RIGHT+' السابق</button>'
+    ?'<nav class="pager" id="'+store+'Pager" aria-label="التنقل بين صفحات الأسئلة"><button '+(page===0?'disabled':'')+' onclick="quizPageGo(\''+store+'\',-1)">'+ARROW_RIGHT+' السابق</button>'
       +'<span>صفحة '+(page+1)+' من '+pages+'</span>'
       +'<button '+(page>=pages-1?'disabled':'')+' onclick="quizPageGo(\''+store+'\',1)">التالي '+ARROW_LEFT+'</button></nav>':'';
   if(pageSize)setTimeout(bindStickyCompact,0);
-  return controls+'<div class="qGrid">'+(cards||'<p class="countLine">مفيش أخطاء تراجعها، برافو 🎉</p>')+'</div>'+pager;
+  return controls+'<div class="qGrid" id="'+store+'QGrid">'+(cards||'<p class="countLine">مفيش أخطاء تراجعها، برافو 🎉</p>')+'</div>'+pager;
 }
 const unitOf=l=>UNITS.find(u=>u.lessons.some(x=>x.id===l.id))||UNITS[view.u];
 const unitChallengeQs=l=>{const u=unitOf(l);return (u&&u.unitChallenge&&u.unitChallenge.length)?u.unitChallenge:[];};
