@@ -1034,6 +1034,22 @@ body.dark .qaPoint,body.dark .qaExItem{background:#10201A}
 .arenaMode.mode-match{background:linear-gradient(180deg,rgba(6,48,42,.82),rgba(6,48,42,.36) 46%,rgba(6,48,42,.88)),var(--amImg,none) center/cover}
 .arenaMode.mode-sentence{background:linear-gradient(180deg,rgba(11,43,39,.82),rgba(11,43,39,.36) 46%,rgba(11,43,39,.88)),var(--amImg,none) center/cover}
 .arenaMode.mode-hard{background:linear-gradient(180deg,rgba(59,36,4,.8),rgba(59,36,4,.34) 46%,rgba(59,36,4,.88)),var(--amImg,none) center/cover}
+
+/* ===== v3.7 stat cards design C: full cartoon image + dark gradient ===== */
+.hud{gap:10px}
+.hud .pill.statArt{position:relative;height:196px;padding:0;overflow:hidden;border:0;border-radius:16px;background:#06302A;color:#fff;box-shadow:var(--shadow-lift);text-align:center;white-space:normal}
+.hud .pill.statArt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}
+.hud .pill.statArt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,35,32,0) 42%,rgba(4,35,32,.88) 100%)}
+.hud .statArtTxt{position:absolute;z-index:2;left:6px;right:6px;bottom:12px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.hud .statArtTxt b{display:block;font-size:22px;font-weight:800;line-height:1.25;color:#fff}
+.hud .statArtTxt span{display:block;font-size:13px;font-weight:800;line-height:1.5;color:#FFDC96}
+.hud .pill.statWide{height:168px}
+.hud .pill.statWide img{object-position:center 42%}
+.hud .pill.statWide .statArtTxt{left:auto;right:22px;text-align:right}
+.hud .pill.statWide .statArtTxt b{font-size:32px}
+.hud .pill.statWide .statArtTxt span{font-size:16px}
+@media(max-width:380px){.hud .pill.statArt{height:178px}.hud .pill.statWide{height:152px}.hud .statArtTxt b{font-size:19px}.hud .pill.statWide .statArtTxt b{font-size:28px}}
+@media(min-width:700px){.hud .pill.statArt{height:224px}.hud .pill.statWide{height:190px}}
 </style>
 </head>
 <body>
@@ -1467,7 +1483,7 @@ function rewardReviewMistakes(){
   if(histDepth>0)history.back();else{reward=null;rerenderInPlace();}
 }
 /* ---------- v2.6: offline unit download (Cache Storage) ---------- */
-const OFFLINE_CACHE='bac2-v27-runtime';
+const OFFLINE_CACHE='bac2-v28-runtime';
 let offlineStatus={},manifestCache=null;
 const fmtBytes=b=>!b?'':b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
 function manifestEntry(manifest,unit){
@@ -1749,11 +1765,13 @@ function rerenderInPlace(focusKey){
 }
 /* ---------- shared pieces ---------- */
 function hudHtml(){
+  const streak=currentStreak();
+  const card=(art,value,label,wide)=>'<div class="pill statArt'+(wide?' statWide':'')+'" role="img" aria-label="'+label+': '+value+'"><img src="img/stat-'+art+'.webp" alt="" loading="lazy"><div class="statArtTxt"><b>'+value+'</b><span>'+label+'</span></div></div>';
   return '<div class="hud">'
-    +'<div class="pill">⭐ '+totalStars()+'<span>نجمة</span></div>'
-    +'<div class="pill">⚡ '+xp()+'<span>نقطة XP</span></div>'
-    +'<div class="pill">🏆 مستوى '+level()+'<span>المستوى</span></div>'
-    +'<div class="pill">'+streakText()+'<span>سلسلة أيام</span></div></div>';
+    +card('star',totalStars(),'نجمة')
+    +card('xp',xp(),'نقطة XP')
+    +card('level','مستوى '+level(),'المستوى')
+    +card('streak',streak+' '+(streak===1?'يوم':streak===2?'يومين':'أيام'),'سلسلة أيام',true)+'</div>';
 }
 function unitCard(u,i){
   const total=u.lessons.length+1,d=unitStationsDone(u),p=Math.round(d/total*100);
@@ -1802,7 +1820,7 @@ function homeHtml(){
     +'<div class="topActions">'+soundBtnHtml()+darkBtnHtml()+'<div class="avatar" aria-hidden="true"><img src="icons/icon-192.png" alt=""></div></div></div>'
     +'<h1 dir="ltr">2Bac<span class="gold">إنجليزي تانية بكالوريا</span></h1>'
     +'<p class="heroSub">رحلة من خمسة عوالم… كل محطة تقربك من الامتحان</p>'
-    +'<p class="heroBrand">Mr. Mohamed Gamal · v3.6</p></div></section>'
+    +'<p class="heroBrand">Mr. Mohamed Gamal · v3.7</p></div></section>'
     +nextHtml
     +'<div class="homeHud">'+hudHtml()+'</div>'
     +dueReviewHtml()+installCardHtml()
