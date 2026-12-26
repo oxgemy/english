@@ -1599,7 +1599,7 @@ function rewardReviewMistakes(){
   if(histDepth>0)history.back();else{reward=null;rerenderInPlace();}
 }
 /* ---------- v2.6: offline unit download (Cache Storage) ---------- */
-const OFFLINE_CACHE='bac2-v31-runtime';
+const OFFLINE_CACHE='bac2-v32-runtime';
 let offlineStatus={},manifestCache=null;
 const fmtBytes=b=>!b?'':b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
 function manifestEntry(manifest,unit){
@@ -1936,7 +1936,7 @@ function homeHtml(){
     +'<div class="topActions">'+soundBtnHtml()+darkBtnHtml()+'<div class="avatar" aria-hidden="true"><img src="icons/icon-192.png" alt=""></div></div></div>'
     +'<h1 dir="ltr">2Bac<span class="gold">إنجليزي تانية بكالوريا</span></h1>'
     +'<p class="heroSub">رحلة من خمسة عوالم… كل محطة تقربك من الامتحان</p>'
-    +'<p class="heroBrand">Mr. Mohamed Gamal · v3.10</p></div></section>'
+    +'<p class="heroBrand">Mr. Mohamed Gamal · v3.11</p></div></section>'
     +nextHtml
     +'<div class="homeHud">'+hudHtml()+'</div>'
     +dueReviewHtml()+installCardHtml()
@@ -2484,7 +2484,7 @@ function grammarHtml(l){
     return '<div class="qaHero"><img src="'+imgSrc(l)+'" alt="" loading="lazy"><div class="cap"><b class="en">'+esc(l.title)+'</b><span lang="ar">الدرس '+esc(l.id)+'</span></div></div>'
       +'<section class="noGrammar"><div class="ngIcon" aria-hidden="true">🧩</div>'
       +'<h3>الدرس ده ملهوش قاعدة</h3>'
-      +'<p>الكتاب مفيهوش Grammar Focus مستقل في الدرس ده، فمش هنخترع قاعدة من عندنا. ركّز على كلمات الدرس والقراءة والكتابة، والقاعدة الجاية هتلاقيها في درسها.</p>'
+      +'<p>الدرس ده مفيهوش Grammar Focus مستقل، فمش هنخترع قاعدة من عندنا. ركّز على كلمات الدرس والقراءة والكتابة، والقاعدة الجاية هتلاقيها في درسها.</p>'
       +'<div class="ngBtns"><button onclick="openSection(\'vocab\')">🔊 كلمات الدرس</button>'
       +'<button class="alt" onclick="openSection(\'writing\')">✍️ درس الكتابة</button></div></section>';
   }
@@ -2537,7 +2537,7 @@ function grammarTestHtml(l){
   if(NO_GRAMMAR.includes(l.id)||!e||!e.exercises||!e.exercises.length){
     return '<section class="noGrammar"><div class="ngIcon" aria-hidden="true">🏆</div>'
       +'<h3>الدرس ده ملهوش اختبار قاعدة</h3>'
-      +'<p>الدرس ده ملهوش قاعدة مستقلة في الكتاب، فمفيش اختبار قاعدة ليه. ارجع لشرح الدرس وكمل من هناك.</p></section>';
+      +'<p>الدرس ده ملهوش قاعدة مستقلة في المنهج، فمفيش اختبار قاعدة ليه. ارجع لشرح الدرس وكمل من هناك.</p></section>';
   }
   const sc=scoreOf('grammarEx',l);
   const titleParts=String(g.title).split('(');
@@ -2957,7 +2957,7 @@ function writingHtml(l){
   return '<h2 class="en">Writing Skills</h2>'
     +(noWriting?'<section class="noGrammar noWriting"><div class="ngIcon" aria-hidden="true">✍️</div>'
       +'<h3>الدرس ده ملهوش قسم كتابة مستقل</h3>'
-      +'<p>الكتاب مفيهوش Writing Skill جديدة في الدرس ده، فاللي تحت ده تطبيق ومراجعة على مهارة اتعلمتها قبل كده، مش درس كتابة جديد. ركّز على التطبيق والنموذج وأسئلة الاختبار.</p></section>':'')
+      +'<p>الدرس ده مفيهوش Writing Skill جديدة، فاللي تحت ده تطبيق ومراجعة على مهارة اتعلمتها قبل كده، مش درس كتابة جديد. ركّز على التطبيق والنموذج وأسئلة الاختبار.</p></section>':'')
     +'<div class="wHero"><img src="'+writingImg(l)+'" alt=""><div class="cap"><span class="kick">✍️ Writing Quest · '+points.length+' أجزاء</span>'
     +'<h3 dir="auto">'+esc(writingTitle(w))+'</h3>'
     +'<p>كل جزء مشروح لوحده بالإنجليزي وترجمته بالعربي، وعلّم على كل جزء تفهمه ✅</p></div></div>'
@@ -2978,7 +2978,7 @@ function writingQuizHtml(l){
   if(!qs.length)return '';
   const sc=scoreOf('writingEx',l);
   return '<section class="wQuizHead"><h3>📝 اختبر نفسك في درس الكتابة</h3>'
-    +'<p>'+qs.length+' أسئلة اختر بنفس نمط أسئلة الكتاب على درس الكتابة ده، والتصحيح فوري مع شرح بالعربي · أفضل نتيجة بتديك 1 XP لكل إجابة صح.</p></section>'
+    +'<p>'+qs.length+' أسئلة اختر بنفس نمط أسئلة الامتحان على درس الكتابة ده، والتصحيح فوري مع شرح بالعربي · أفضل نتيجة بتديك 1 XP لكل إجابة صح.</p></section>'
     +'<span class="scoreChip" aria-live="polite" id="writingExScore">'+scoreText('writingEx',sc)+'</span>'
     +mcqHtml(qs,'writingEx',l.id)
     +(sc.answered?'<button class="ghostBtn" data-fkey="resetBtn" onclick="resetAnswers(\'writingEx\')">↻ أعد أسئلة الكتابة</button>':'');
@@ -3016,7 +3016,7 @@ function quizHtml(l){
   return '<h2>تحدي الدرس</h2>'
     +'<p class="countLine">'+s.total+' سؤال على الدرس ده بس ('+challengeBreakdown(qs)+') · النجاح من '+PASS_SCORE+' من 20</p>'
     +'<details class="moreInfo"><summary>تفاصيل النجوم وXP</summary><p>5 أسئلة في كل صفحة.'
-    +(noG?' الدرس ده ملهوش قاعدة في الكتاب، فالأسئلة من كلماته وقراءته وكتابته بس.':'')
+    +(noG?' الدرس ده ملهوش قاعدة مستقلة، فالأسئلة من كلماته وقراءته وكتابته بس.':'')
     +' 17–20 صح = 3 نجوم · 12–16 = نجمتين · النجوم وXP (حتى +50) من أفضل نتيجة ناجحة بس، وإعادة التحدي بتحسّن نتيجتك من غير ما تكرر المكافأة.</p></details>'
     +'<span class="scoreChip" aria-live="polite" id="quizScore">'+scoreText('quiz',s)+'</span>'
     +mcqHtml(qs,'quiz',l.id,{pageSize:5})
